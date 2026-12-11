@@ -3,6 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google Analytics 4 (GA4) — 머니다람쥐 공식 홈페이지 · 측정 ID G-9B2VYRT2H4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9B2VYRT2H4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-9B2VYRT2H4');
+  /* 주요 전환 버튼 클릭 이벤트: 카카오톡 섭외 문의 / 프로그램 안내서(PDF) / 외부 링크 */
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var text = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 100);
+    var params = { link_url: href, link_text: text };
+    if (href.indexOf('open.kakao.com') > -1) {
+      params.link_domain = 'open.kakao.com';
+      gtag('event', 'contact_kakao', params);
+    } else if (href.indexOf('moneyballground-program-guide.pdf') > -1) {
+      params.link_domain = 'moneydaramg.github.io';
+      gtag('event', 'download_program_pdf', params);
+    } else if (/^https?:\/\//i.test(href) && href.indexOf('moneydaramg.github.io') === -1) {
+      try { params.link_domain = new URL(href).hostname; } catch (err) {}
+      gtag('event', 'click_outbound', params);
+    }
+  }, true);
+</script>
 <title>이수연(머니다람쥐) | 2030 재테크 크리에이터 · 금융강사 — 머니볼그라운드</title>
 <meta name="description" content="첫 월급부터 내집마련까지, 2030 실전 재테크. AI 활용 개인 재무관리. 기업·공공기관 신입사원·저연차 연수 금융교육을 2시간 단기 특강부터 4~8회기 다회기 과정(최대 15시간+)까지 탄력 운영. 머니볼그라운드 대표 이수연(머니다람쥐) 강사의 기업·기관 출강 안내.">
 <meta name="robots" content="index, follow, max-image-preview:large">
