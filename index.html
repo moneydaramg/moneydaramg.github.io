@@ -245,9 +245,11 @@
     .shell{display:grid; grid-template-columns:minmax(0,1fr) clamp(470px,34vw,540px); align-items:start}
     .pane{
       display:grid; grid-template-rows:1fr auto; align-items:center; justify-items:center;
-      position:sticky; top:0; height:100vh; overflow:hidden;
+      position:sticky; top:0; height:100vh;
       padding:clamp(28px,3.4vw,52px) clamp(26px,4vw,58px) clamp(26px,3vw,44px);
+      overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none;
     }
+    .pane::-webkit-scrollbar{display:none}
     .feed{min-height:100vh; border-left:1px solid var(--line-strong); box-shadow:-26px 0 50px -40px rgba(58,34,20,.4)}
     .feed-in{max-width:500px; padding-bottom:10px}
     .mbar{display:none !important}
@@ -309,6 +311,49 @@
   }
   .pane-hint .hand{font-size:15px; line-height:1.2; white-space:nowrap}
   .pane-hint svg{width:40px; height:24px; flex:none}
+
+  /* ───────── 동선 분기 (B2B / B2C) ───────── */
+  .pane-route{display:flex; flex-wrap:wrap; gap:7px; margin-top:clamp(14px,2vw,18px); max-width:360px}
+  .pane-route a{
+    display:inline-flex; align-items:center; gap:6px; text-decoration:none;
+    font-size:12.5px; font-weight:900; letter-spacing:-.02em; color:var(--espresso);
+    padding:8px 12px 9px; border:1.5px solid var(--espresso); border-radius:11px;
+    background:var(--card); box-shadow:2px 2px 0 rgba(58,34,20,.14);
+    transition:background .15s ease, transform .15s ease;
+  }
+  .pane-route a .e{font-size:13px; line-height:1; flex:none}
+  .pane-route a.me{background:var(--gold)}
+  .pane-route a:hover{transform:translateY(-1px)}
+  .routebar{
+    display:flex; gap:8px; padding:8px 14px 9px;
+    background:color-mix(in srgb, var(--frame) 92%, transparent);
+    border-bottom:1px solid var(--line);
+  }
+  .routebar a{
+    flex:1 1 0; min-width:0; display:flex; align-items:center; justify-content:center; gap:5px;
+    text-decoration:none; font-size:12.3px; font-weight:900; letter-spacing:-.03em;
+    color:var(--acorn); background:var(--card); border:1.5px solid var(--line-strong);
+    border-radius:99px; padding:7px 6px 8px; white-space:nowrap;
+  }
+  .routebar a .e{font-size:12.5px; line-height:1; flex:none}
+  .routebar a.me{background:var(--gold); border-color:var(--espresso); color:var(--espresso)}
+  @media (min-width:900px){ .routebar{display:none} }
+
+  /* 세로가 짧은 화면: 패널 장식 문구를 접고 간격을 좁혀 잘림을 막는다 */
+  @media (min-width:900px) and (max-height:960px){
+    .pane{padding-top:22px; padding-bottom:18px}
+    .wordmark{margin-top:16px}
+    .hand-line{margin-top:12px}
+    .one-liner{margin-top:12px}
+    .pane-route{margin-top:12px}
+    .pane-nav{margin-top:14px}
+    .pane-cta-wrap{margin-top:14px}
+    .pane-hint{display:none}
+    .pane-foot{margin-top:16px}
+  }
+  @media (min-width:900px) and (max-height:830px){
+    .hand-line{display:none}
+  }
   .pane-foot{margin-top:26px; font-size:11.5px; color:var(--muted); line-height:1.8}
   .pane-foot b{color:var(--acorn); font-weight:800}
   .pane-base{position:relative; z-index:1; display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-top:24px}
@@ -466,6 +511,22 @@
   .hero-more a:hover{color:var(--espresso); border-bottom-color:var(--espresso)}
   .hero-more span{color:var(--gold-deep)}
   .hero-note{margin-top:12px; font-size:11.5px; color:var(--muted)}
+
+  /* ───────── 개인 허브 (B2C) ───────── */
+  .hub-head{margin-bottom:2px}
+  .hub-head h3{margin:4px 0 0; font-size:15.5px; font-weight:900; letter-spacing:-.03em}
+  .hub-note{margin-top:9px; font-size:11.3px; color:var(--muted); line-height:1.65}
+  .hub-row{
+    display:flex; align-items:center; gap:10px; margin-top:10px; padding:10px 12px;
+    text-decoration:none; background:color-mix(in srgb, var(--card) 72%, transparent);
+    border:1px solid var(--line-strong); border-radius:12px;
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .hub-row:hover{border-color:var(--acorn-2); transform:translateY(-1px)}
+  .hub-row .r-t{flex:1; min-width:0}
+  .hub-row b{display:block; font-size:11.9px; font-weight:900; color:var(--espresso); line-height:1.35}
+  .hub-row small{display:block; font-size:10.3px; color:var(--muted); line-height:1.45; margin-top:2px}
+  .hub-row .r-go{flex:none; color:var(--gold-deep); font-weight:900; font-size:12px}
 
   /* 손그림 CTA 카드 */
   .cta{
@@ -750,18 +811,21 @@
 
   .links-grid{display:grid; gap:8px; grid-template-columns:1fr 1fr; margin-top:14px}
   .link-card{
-    display:flex; align-items:center; gap:9px; text-decoration:none;
+    display:flex; align-items:center; gap:9px; text-decoration:none; min-width:0;
     background:var(--card); border:1px solid var(--line); border-radius:13px; padding:10px 11px;
     transition:border-color .15s ease, transform .15s ease;
   }
+  .link-card > span{min-width:0}
   .link-card:hover{border-color:var(--acorn-2); transform:translateY(-1px)}
   .link-card .ic{
     width:27px; height:27px; border-radius:8px; flex:none; display:grid; place-items:center;
     background:var(--gold); color:#2A1A0E;
     font-family:var(--label); font-size:11px; font-weight:700; letter-spacing:.02em;
   }
-  .link-card b{display:block; font-size:11.8px; color:var(--espresso); font-weight:900; line-height:1.35}
+  .link-card b{display:block; font-size:11.8px; color:var(--espresso); font-weight:900; line-height:1.35; overflow-wrap:anywhere}
   .link-card small{display:block; font-size:10px; color:var(--muted); line-height:1.4; margin-top:1px}
+  .link-card.wide{grid-column:1 / -1}
+  .link-card .ic.emo{font-size:14px; line-height:1}
 
   .process{display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:14px}
   .process > div{background:var(--card-2); border:1px solid var(--line); border-radius:13px; padding:12px 12px 11px}
@@ -810,6 +874,12 @@
       <p class="hand-line">Small Habits, Big Wealth.</p>
       <p class="one-liner">첫 월급부터 <u>내집마련</u>까지,<br>2030 실전 재테크</p>
       <p class="one-sub">기업·공공기관 <b>신입사원·저연차 연수 금융교육</b>. 2시간 단기 특강부터 4~8회기 다회기 과정(최대 15시간+)까지 기관 일정에 맞춰 탄력 운영합니다.</p>
+
+      <nav class="pane-route" aria-label="동선 선택">
+        <a href="#curriculum"><span class="e" aria-hidden="true">🏢</span>기업·기관 출강</a>
+        <a class="me" href="#personal"><span class="e" aria-hidden="true">🌱</span>개인 클래스·무료 툴</a>
+      </nav>
+
       <nav class="pane-nav" aria-label="구역 바로가기">
         <a href="#about">소개</a>
         <a href="#audience">프로그램</a>
@@ -859,6 +929,7 @@
         <details class="menu">
           <summary aria-label="메뉴 열기"><span></span><span></span><span></span></summary>
           <nav>
+            <a href="#personal">🌱 개인 클래스·무료 툴</a>
             <a href="#about">강사 소개</a>
             <a href="#audience">대상별 프로그램</a>
             <a href="#curriculum">대표 커리큘럼</a>
@@ -870,6 +941,12 @@
           </nav>
         </details>
       </header>
+
+      <!-- 동선 분기: 기업·기관(B2B) vs 개인 클래스·무료 툴(B2C) -->
+      <nav class="routebar" aria-label="동선 선택">
+        <a href="#curriculum"><span class="e" aria-hidden="true">🏢</span>기업·기관 출강</a>
+        <a class="me" href="#personal"><span class="e" aria-hidden="true">🌱</span>개인 클래스·무료 툴</a>
+      </nav>
 
       <main id="top">
 
@@ -936,6 +1013,80 @@
               </div>
             </div>
             <p class="stats-note">2026년 12월 기준 · 기관 만족도 조사 및 출강 기록 집계</p>
+          </div>
+        </section>
+
+        <!-- ═══ 개인 · 2030 허브 (B2C 동선) ═══ -->
+        <section class="sec" id="personal">
+          <div class="wrap">
+            <header class="s-head rv">
+              <span class="s-no">🌱 개인</span>
+              <h2>2030을 위한 머니다람쥐</h2>
+              <p class="lede">강의에서 만났거나 유튜브·블로그로 오셨다면 이쪽입니다. 채널·클래스·무료 계산기를 한자리에 모았습니다. 기업·기관 출강 안내는 아래 01부터 이어집니다.</p>
+            </header>
+
+            <div class="card rv">
+              <div class="hub-head">
+                <span class="kicker">Follow</span>
+                <h3>채널에서 계속 보기</h3>
+              </div>
+              <div class="links-grid">
+                <a class="link-card" href="https://www.youtube.com/@%EB%A8%B8%EB%8B%88%EB%8B%A4%EB%9E%8C%EC%A5%90" target="_blank" rel="noopener">
+                  <span class="ic">YT</span>
+                  <span><b>유튜브</b><small>머니다람쥐 · 매주 재테크 영상</small></span>
+                </a>
+                <a class="link-card" href="https://blog.naver.com/money_daramg" target="_blank" rel="noopener">
+                  <span class="ic">BG</span>
+                  <span><b>네이버 블로그</b><small>머니다람쥐 · 강의 후기·돈 관리 글</small></span>
+                </a>
+                <a class="link-card" href="https://brunch.co.kr/@moneydaramg" target="_blank" rel="noopener">
+                  <span class="ic">BR</span>
+                  <span><b>브런치</b><small>@moneydaramg · 돈과 삶에 대한 글</small></span>
+                </a>
+                <a class="link-card" href="https://www.instagram.com/money_daramg/" target="_blank" rel="noopener">
+                  <span class="ic">IG</span>
+                  <span><b>인스타그램</b><small>@money_daramg · 짧은 돈 관리 팁</small></span>
+                </a>
+              </div>
+            </div>
+
+            <div class="card butter rv">
+              <div class="hub-head">
+                <span class="kicker">Class &amp; Funding</span>
+                <h3>개인 클래스 &amp; 펀딩</h3>
+              </div>
+              <a class="cta wavy" href="https://peterpanclass.com/free/?idx=44" target="_blank" rel="noopener">
+                <span class="ic" aria-hidden="true">🎉</span>
+                <span class="t"><b>12/29(화) 20:00 무료 라이브</b><small>내 연봉으로 가능한 내집마련 · 피터팬클래스에서 신청</small></span>
+                <svg class="arw" viewBox="0 0 34 22" fill="none" aria-hidden="true"><path d="M3.5 14.4c6.4 1.2 13.6-1 20-5.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M23.5 9l-6.1-1.1M23.5 9l-1.9 5.9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+              </a>
+              <p class="hub-note">무료 특강은 피터팬클래스에서 신청을 받습니다. 유료 클래스나 새 펀딩은 채널과 리틀리에서 먼저 알립니다.</p>
+              <a class="hub-row" href="https://www.wadiz.kr/web/campaign/detail/397137" target="_blank" rel="noopener">
+                <span class="r-t"><b>와디즈 · 부부 전용 돈관리 시스템</b><small>2026년 5월 펀딩 326% 달성 · 지금은 펀딩이 끝난 프로젝트</small></span>
+                <span class="r-go" aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <div class="card rv">
+              <div class="hub-head">
+                <span class="kicker">Free tools</span>
+                <h3>무료 웹툴 &amp; 템플릿</h3>
+              </div>
+              <div class="links-grid">
+                <a class="link-card" href="https://moneydaramg.github.io/special/" target="_blank" rel="noopener">
+                  <span class="ic emo" aria-hidden="true">🧮</span>
+                  <span><b>특판 · 선납이연 계산기</b><small>제2금융권 특판 금리·세금까지</small></span>
+                </a>
+                <a class="link-card" href="https://moneydaramg.github.io/cardtech/" target="_blank" rel="noopener">
+                  <span class="ic emo" aria-hidden="true">💳</span>
+                  <span><b>카드테크 캐시백 따라하기</b><small>이번 달 카드사 혜택 정리</small></span>
+                </a>
+                <a class="link-card wide" href="https://litt.ly/money_daramg" target="_blank" rel="noopener">
+                  <span class="ic emo" aria-hidden="true">📒</span>
+                  <span><b>2027 머니볼 엑셀 가계부 템플릿</b><small>리틀리에서 판매 · 2027년 버전</small></span>
+                </a>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -1578,15 +1729,16 @@
 (function(){
   "use strict";
 
-  // GA4: 서브페이지 '특판·선납이연 계산기'(/special/)로 나가는 클릭 — 이벤트 special_calc
+  // GA4: 서브페이지 '특판·선납이연 계산기'(/special/)·'카드테크'(/cardtech/)로 나가는 클릭 — 이벤트 special_calc·cardtech_click
   // (내부 페이지라 head의 click_outbound 조건에 걸리지 않으므로 여기서 따로 보낸다)
   document.addEventListener('click', function(e){
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
     if (!a) return;
     var href = a.getAttribute('href') || '';
-    if (href.indexOf('/special/') === -1) return;
+    var evt = href.indexOf('/special/') !== -1 ? 'special_calc' : (href.indexOf('/cardtech/') !== -1 ? 'cardtech_click' : '');
+    if (!evt) return;
     if (typeof window.gtag !== 'function') return;
-    window.gtag('event', 'special_calc', {
+    window.gtag('event', evt, {
       link_url: href,
       link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 100),
       link_domain: 'moneydaramg.github.io'
