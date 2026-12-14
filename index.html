@@ -299,6 +299,10 @@
     border-bottom:1.5px solid var(--line-strong); padding-bottom:1px;
   }
   .pane-pdf:hover{color:var(--espresso); border-bottom-color:var(--espresso)}
+  .pane-links{display:flex; flex-direction:column; align-items:flex-start; gap:9px; margin-top:11px}
+  .pane-links .pane-pdf{margin-top:0}
+  .pane-calc{color:var(--acorn-2)}
+  .pane-calc:hover{color:var(--espresso)}
   .pane-hint{
     display:flex; align-items:center; gap:8px; margin-top:16px;
     color:var(--acorn-2); transform:rotate(-2.2deg); transform-origin:left center;
@@ -442,6 +446,18 @@
   }
   .hero-sub{margin-top:10px; font-size:14px; line-height:1.78; color:var(--body)}
   .hero-sub b{font-weight:900; color:var(--espresso); background:linear-gradient(180deg, transparent 62%, rgba(253,224,103,.75) 62%); padding:0 1px}
+  /* 히어로 보조 도구 링크 — 특판·선납이연 계산기(서브페이지 /special/) */
+  .calc-link{
+    display:inline-flex; align-items:center; gap:7px; margin-top:14px;
+    padding:8px 14px 8px 12px; border:1.5px solid var(--line-strong); border-radius:99px;
+    background:color-mix(in srgb, var(--card) 82%, transparent);
+    font-size:12.4px; font-weight:900; letter-spacing:-.02em; color:var(--acorn); text-decoration:none;
+    transition:background .15s ease, border-color .15s ease, color .15s ease, transform .15s ease;
+  }
+  .calc-link .ic{font-size:14px; line-height:1; flex:none}
+  .calc-link .ext{color:var(--gold-deep); font-weight:900; flex:none}
+  .calc-link:hover{background:var(--gold); border-color:var(--espresso); color:var(--espresso); transform:translateY(-1px)}
+  .calc-link:active{transform:translateY(0)}
   .hero-more{margin-top:12px}
   .hero-more a{
     font-size:12.5px; font-weight:800; color:var(--acorn); text-decoration:none;
@@ -811,7 +827,10 @@
           <span class="t"><b>강의 문의하기</b><small>대상 · 일정 · 주제만 알려주세요</small></span>
           <svg class="arw" viewBox="0 0 34 22" fill="none" aria-hidden="true"><path d="M3.5 14.4c6.4 1.2 13.6-1 20-5.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M23.5 9l-6.1-1.1M23.5 9l-1.9 5.9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
         </a>
-        <a class="pane-pdf" href="https://moneydaramg.github.io/moneyballground-program-guide.pdf" target="_blank" rel="noopener">📘 프로그램 안내서 PDF ↗</a>
+        <div class="pane-links">
+          <a class="pane-pdf" href="https://moneydaramg.github.io/moneyballground-program-guide.pdf" target="_blank" rel="noopener">📘 프로그램 안내서 PDF ↗</a>
+          <a class="pane-pdf pane-calc" href="https://moneydaramg.github.io/special/" target="_blank" rel="noopener">🧮 특판 · 선납이연 계산기 ↗</a>
+        </div>
         <p class="pane-hint">
           <span class="hand">강의 소개는 이쪽에 차곡차곡</span>
           <svg viewBox="0 0 44 26" fill="none" aria-hidden="true"><path d="M3 18.5c8.5 3.4 18.6 1.6 26.8-5.1" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M30.4 13.6l-7.6.5M30.4 13.6l-1.2 7.4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
@@ -883,6 +902,11 @@
               <span class="ic" aria-hidden="true">📘</span>
               <span class="t"><b>프로그램 안내서 PDF</b><small>기업교육 커리큘럼 · 12쪽 안내서</small></span>
               <svg class="arw" viewBox="0 0 34 22" fill="none" aria-hidden="true"><path d="M3.5 14.4c6.4 1.2 13.6-1 20-5.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M23.5 9l-6.1-1.1M23.5 9l-1.9 5.9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+            </a>
+            <a class="calc-link" href="https://moneydaramg.github.io/special/" target="_blank" rel="noopener">
+              <span class="ic" aria-hidden="true">🧮</span>
+              <span>특판 · 선납이연 계산기</span>
+              <span class="ext" aria-hidden="true">↗</span>
             </a>
             <p class="hero-more"><a href="#curriculum">대표 커리큘럼 보기 <span aria-hidden="true">→</span></a></p>
             <p class="hero-note">머니볼그라운드 대표 · 이수연 (머니다람쥐) · 기업·기관 단위 출강</p>
@@ -1553,6 +1577,21 @@
 <script>
 (function(){
   "use strict";
+
+  // GA4: 서브페이지 '특판·선납이연 계산기'(/special/)로 나가는 클릭 — 이벤트 special_calc
+  // (내부 페이지라 head의 click_outbound 조건에 걸리지 않으므로 여기서 따로 보낸다)
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (href.indexOf('/special/') === -1) return;
+    if (typeof window.gtag !== 'function') return;
+    window.gtag('event', 'special_calc', {
+      link_url: href,
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 100),
+      link_domain: 'moneydaramg.github.io'
+    });
+  }, true);
 
   // 복사 버튼: 클립보드를 쓸 수 없는 화면(앱 미리보기)에서는 안내 문구로 대체
   function legacyCopy(text){
