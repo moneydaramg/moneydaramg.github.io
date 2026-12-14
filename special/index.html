@@ -43,7 +43,7 @@ function applyDealToCalc(rate, kind){
   "operatingSystem": "Web",
   "inLanguage": "ko-KR",
   "isAccessibleForFree": true,
-  "dateModified": "2026-12-14",
+  "dateModified": "2026-12-15",
   "description": "선납이연 계산기로 선납이연 1 6 5·6-1-5·1-11·6-6 방식의 세후 이자를 비교하고, 새마을금고·신협 특판 적금 목록, 신협 세금우대 1.4%·5.9%·9.5% 세율, 예금담보대출 이자와 지점 안전 신호등까지 한 화면에서 확인하는 예적금 도구입니다.",
   "featureList": [
     "선납이연 1 6 5·6-1-5·1-11·6-6 방식별 세후 이자 비교",
@@ -1768,6 +1768,21 @@ function applyDealToCalc(rate, kind){
 
   const DEFAULT_SPECIAL_RATES = [
     {
+      id: "yeongdeungpo-nh-2612",
+      name: "영등포농협 정기예금 특판",
+      branch: "영등포농협 (서울 영등포)",
+      type: "예금",
+      rate: "연 4.60%",
+      term: "9개월",
+      monthsList: [9],
+      channel: "비대면 (NH콕뱅크 / 이벤트)",
+      limit: "100만 ~ 5억 원 · 계좌수 제한 없음",
+      condition: "12/14 뽐뿌 등록 · 9개월 단기 고금리 특판 (한도 소진 시 조기 마감)",
+      grade: "1등급",
+      gradeLevel: "safe",
+      status: "open"
+    },
+    {
       id: "munnae-nh-2612",
       name: "문내농협 정기적금 특판",
       branch: "문내농협 (농축협)",
@@ -1978,7 +1993,7 @@ function applyDealToCalc(rate, kind){
   }
 
   function renderSpecialRates() {
-    const updatedAt = localStorage.getItem("special_updated_at") || "2026-12-14 16:50 KST";
+    const updatedAt = localStorage.getItem("special_updated_at") || "2026-12-15 00:08 KST";
     document.getElementById("specialUpdatedBadge").textContent = updatedAt;
 
     let list = DEFAULT_SPECIAL_RATES;
