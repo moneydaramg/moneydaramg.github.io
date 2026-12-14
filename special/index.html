@@ -1,0 +1,1962 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<!-- Google Analytics 4 (GA4) — 측정 ID G-9B2VYRT2H4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9B2VYRT2H4"></script>
+<script>
+
+function setQuickCash(man){
+  var el = document.getElementById('cmpCashMan');
+  if(el){ el.value = man; }
+  if(typeof calcCompare === 'function') calcCompare();
+}
+function applyDealToCalc(rate, kind){
+  var isSavings = /적금/.test(kind || '');
+  var depEl = document.getElementById('cmpDepRate');
+  var savEl = document.getElementById('cmpSavRate');
+  if(isSavings && savEl){ savEl.value = rate; }
+  else if(depEl){ depEl.value = rate; }
+  var calcTab = document.querySelector('[data-tab="calc"]');
+  if(calcTab) calcTab.click();
+  if(typeof calcCompare === 'function') calcCompare();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-9B2VYRT2H4');
+</script>
+<title>제2금융권 특판 · 선납이연 계산기</title>
+<meta name="description" content="제2금융권 고금리 특판 리스트, 선납이연 이자 비교 계산기, 지점 안전 신호등 판정까지 한 번에 확인하는 실전 저축 도구" />
+<meta name="theme-color" content="#FFF3C4" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#150E08" media="(prefers-color-scheme: dark)" />
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-soft: #f8fafc;
+    --ink: #0f172a;
+    --ink-muted: #526075;
+    --line: #e2e8f0;
+    --navy: #102a43;
+    --mint: #0d9488;
+    --mint-bg: #e6f7f5;
+    --amber: #d97706;
+    --amber-bg: #fef3c7;
+    --coral: #dc2626;
+    --coral-bg: #fee2e2;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    --radius: 16px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b111a;
+      --surface: #131c29;
+      --surface-soft: #192434;
+      --ink: #f1f5f9;
+      --ink-muted: #94a3b8;
+      --line: #243247;
+      --navy: #38bdf8;
+      --mint: #2dd4bf;
+      --mint-bg: rgba(45, 212, 191, 0.14);
+      --amber: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, 0.14);
+      --coral: #f87171;
+      --coral-bg: rgba(248, 113, 113, 0.14);
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+  }
+
+  header.hero {
+    background: linear-gradient(135deg, #0f2942 0%, #173f5f 100%);
+    color: #ffffff;
+    border-radius: 20px;
+    padding: 20px 20px 16px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  header.hero h1 {
+    margin: 0 0 4px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  header.hero p {
+    margin: 0;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 1 0 auto;
+    border: 0;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.86);
+    transition: all 0.15s ease;
+    font-family: inherit;
+  }
+  .tab-btn.active {
+    background: #ffffff;
+    color: #0f2942;
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  @media (min-width: 820px) {
+    .grid-2 {
+      grid-template-columns: 380px 1fr;
+      align-items: start;
+    }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+  .card + .card { margin-top: 14px; }
+  .card-title {
+    margin: 0 0 12px;
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  /* 1-2-3 Step cards */
+  .step-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 720px) {
+    .step-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .step-box {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 15px;
+    background: var(--surface-soft);
+  }
+  .step-num {
+    display: inline-block;
+    background: var(--navy);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  @media (prefers-color-scheme: dark) {
+    .step-num { color: #0b111a; }
+  }
+  .step-box h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+  }
+  .step-box p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  .sector-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 680px) {
+    .sector-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .sector-card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    background: var(--surface-soft);
+  }
+  .sector-card h4 {
+    margin: 0 0 6px;
+    font-size: 14.5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sector-card ul {
+    margin: 0;
+    padding-left: 16px;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+  .sector-card li + li { margin-top: 4px; }
+
+  .field { margin-bottom: 12px; }
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    margin-bottom: 5px;
+  }
+  .field input, .field select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    color: var(--ink);
+    font-size: 14px;
+    font-family: inherit;
+  }
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .seg {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .seg-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+  .seg button, .seg-2 button {
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 9px 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .seg button.active, .seg-2 button.active {
+    background: var(--navy);
+    color: #ffffff;
+    border-color: var(--navy);
+  }
+  @media (prefers-color-scheme: dark) {
+    .seg button.active, .seg-2 button.active { color: #0b111a; }
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (min-width: 540px) {
+    .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .kpi {
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .kpi .k-label {
+    font-size: 11px;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+  }
+  .kpi .k-val {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .kpi .k-sub {
+    font-size: 11px;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+  .kpi.highlight {
+    background: var(--mint-bg);
+    border-color: rgba(13, 148, 136, 0.3);
+  }
+  .kpi.highlight .k-val { color: var(--mint); }
+
+  .banner {
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 12.5px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .banner.ok { background: var(--mint-bg); color: var(--mint); }
+  .banner.warn { background: var(--amber-bg); color: var(--amber); }
+  .banner.danger { background: var(--coral-bg); color: var(--coral); }
+
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    min-width: 440px;
+  }
+  th, td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--line);
+    text-align: right;
+  }
+  th:first-child, td:first-child,
+  th:nth-child(2), td:nth-child(2),
+  th:nth-child(3), td:nth-child(3) {
+    text-align: left;
+  }
+  th {
+    background: var(--surface-soft);
+    color: var(--ink-muted);
+    font-weight: 600;
+    font-size: 11.5px;
+  }
+  tr:last-child td { border-bottom: 0; }
+  tr.active-pay td {
+    background: var(--mint-bg);
+    font-weight: 600;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 0;
+    border-radius: 12px;
+    padding: 11px 16px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    font-family: inherit;
+    width: 100%;
+  }
+  .btn-primary {
+    background: var(--navy);
+    color: #ffffff;
+  }
+  .btn-outline {
+    background: var(--surface-soft);
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  @media (prefers-color-scheme: dark) {
+    .btn-primary { color: #0b111a; }
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .badge.ok { background: var(--mint-bg); color: var(--mint); }
+  .badge.warn { background: var(--amber-bg); color: var(--amber); }
+  .badge.danger { background: var(--coral-bg); color: var(--coral); }
+
+  .portal-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .portal-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface-soft);
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .portal-item small {
+    display: block;
+    color: var(--ink-muted);
+    font-size: 11.5px;
+    margin-top: 2px;
+  }
+
+  .branch-item {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    background: var(--surface-soft);
+  }
+  .branch-item + .branch-item { margin-top: 10px; }
+  .branch-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .branch-name { font-weight: 700; font-size: 14.5px; }
+  .branch-meta {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px 12px;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+  @media (min-width: 520px) {
+    .branch-meta { grid-template-columns: repeat(4, 1fr); }
+  }
+  .branch-meta b { color: var(--ink); font-weight: 600; }
+
+  .del-btn {
+    border: 0;
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: 12px;
+    cursor: pointer;
+    padding: 2px 6px;
+  }
+
+
+  /* 머니볼그라운드 공홈 개편 디자인 토큰 — 도토리 브라운 + 버터크림 룩북 톤 */
+  :root {
+    --bg: #FFF3C4 !important;
+    --surface: #FFFDF7 !important;
+    --surface-soft: #FFF6D8 !important;
+    --ink: #3A2214 !important;
+    --body: #4A3728 !important;
+    --muted: #7C6350 !important;
+    --line: rgba(58,34,20,.15) !important;
+    --line-strong: rgba(58,34,20,.28) !important;
+    --brand: #5C3A21 !important;
+    --brand-dark: #3A2214 !important;
+    --brand-soft: #FFF6D8 !important;
+    --gold: #FDE067 !important;
+    --gold-deep: #9B6B14 !important;
+    --on-gold: #3A2214 !important;
+    --wave-bdr: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20400%20200%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M4.6%209.6Q4.5%204.5%209.6%204.9Q14.6%205.2%2019.6%205.5Q24.6%205.8%2029.6%205.4Q34.6%205.0%2039.6%204.1Q44.6%203.2%2049.7%203.3Q54.7%203.4%2059.7%204.9Q64.7%206.4%2069.7%205.8Q74.7%205.1%2079.7%205.0Q84.7%204.9%2089.7%203.4Q94.8%202.0%2099.8%203.8Q104.8%205.5%20109.8%205.5Q114.8%205.4%20119.8%205.6Q124.8%205.8%20129.8%204.3Q134.8%202.7%20139.9%203.1Q144.9%203.6%20149.9%204.6Q154.9%205.6%20159.9%205.6Q164.9%205.7%20169.9%205.2Q174.9%204.7%20180.0%203.5Q185.0%202.2%20190.0%203.7Q195.0%205.2%20200.0%205.1Q205.0%205.1%20210.0%205.8Q215.0%206.4%20220.0%204.5Q225.1%202.6%20230.1%203.3Q235.1%204.0%20240.1%204.3Q245.1%204.6%20250.1%205.5Q255.1%206.5%20260.1%205.5Q265.1%204.5%20270.2%203.6Q275.2%202.7%20280.2%203.6Q285.2%204.5%20290.2%204.9Q295.2%205.2%20300.2%205.9Q305.2%206.6%20310.3%204.7Q315.3%202.7%20320.3%203.4Q325.3%204.1%20330.3%204.0Q335.3%203.9%20340.3%205.5Q345.3%207.0%20350.3%205.6Q355.4%204.3%20360.4%203.8Q365.4%203.4%20370.4%203.5Q375.4%203.6%20380.4%204.4Q385.4%205.2%20390.4%204.9Q395.4%204.5%20395.9%209.6Q396.3%2014.6%20396.2%2019.6Q396.1%2024.6%20396.3%2029.7Q396.4%2034.7%20394.6%2039.7Q392.9%2044.7%20394.4%2049.8Q395.9%2054.8%20396.0%2059.8Q396.0%2064.8%20396.6%2069.9Q397.2%2074.9%20395.7%2079.9Q394.1%2084.9%20394.1%2090.0Q394.1%2095.0%20395.0%20100.0Q395.8%20105.0%20396.3%20110.0Q396.8%20115.1%20396.5%20120.1Q396.2%20125.1%20394.7%20130.1Q393.2%20135.2%20394.3%20140.2Q395.4%20145.2%20395.6%20150.2Q395.7%20155.3%20396.7%20160.3Q397.8%20165.3%20395.8%20170.3Q393.9%20175.4%20394.4%20180.4Q395.0%20185.4%20395.2%20190.4Q395.4%20195.4%20390.4%20196.1Q385.4%20196.7%20380.4%20196.3Q375.4%20195.9%20370.4%20194.9Q365.4%20193.9%20360.4%20194.4Q355.4%20194.8%20350.3%20195.3Q345.3%20195.8%20340.3%20196.8Q335.3%20197.8%20330.3%20196.0Q325.3%20194.1%20320.3%20194.5Q315.3%20194.9%20310.3%20194.5Q305.2%20194.2%20300.2%20196.0Q295.2%20197.9%20290.2%20196.7Q285.2%20195.6%20280.2%20195.2Q275.2%20194.8%20270.2%20194.4Q265.1%20194.0%20260.1%20195.0Q255.1%20196.0%20250.1%20196.7Q245.1%20197.3%20240.1%20196.1Q235.1%20194.9%20230.1%20194.7Q225.1%20194.5%20220.0%20194.2Q215.0%20193.9%20210.0%20195.8Q205.0%20197.7%20200.0%20196.6Q195.0%20195.5%20190.0%20195.4Q185.0%20195.3%20180.0%20194.3Q174.9%20193.3%20169.9%20194.8Q164.9%20196.2%20159.9%20196.5Q154.9%20196.7%20149.9%20196.2Q144.9%20195.7%20139.9%20195.0Q134.9%20194.3%20129.8%20194.1Q124.8%20194.0%20119.8%20195.6Q114.8%20197.3%20109.8%20196.6Q104.8%20195.9%2099.8%20195.9Q94.8%20195.9%2089.7%20194.4Q84.7%20193.0%2079.7%20194.7Q74.7%20196.5%2069.7%20196.3Q64.7%20196.2%2059.7%20196.4Q54.7%20196.6%2049.7%20195.2Q44.6%20193.7%2039.6%20194.1Q34.6%20194.5%2029.6%20195.5Q24.6%20196.6%2019.6%20196.3Q14.6%20196.1%209.6%20195.8Q4.5%20195.4%205.3%20190.4Q6.1%20185.4%205.0%20180.4Q4.0%20175.4%204.0%20170.3Q4.1%20165.3%203.4%20160.3Q2.7%20155.3%204.6%20150.2Q6.6%20145.2%205.9%20140.2Q5.3%20135.2%204.9%20130.1Q4.4%20125.1%203.6%20120.1Q2.8%20115.1%203.6%20110.0Q4.5%20105.0%205.4%20100.0Q6.3%2095.0%205.5%2090.0Q4.6%2084.9%204.2%2079.9Q3.9%2074.9%203.2%2069.9Q2.5%2064.8%204.5%2059.8Q6.4%2054.8%205.8%2049.8Q5.1%2044.7%205.1%2039.7Q5.0%2034.7%203.6%2029.7Q2.1%2024.6%203.4%2019.6Q4.7%2014.6%204.6%209.6Z%27%20fill%3D%27none%27%20stroke%3D%27%233A2214%27%20stroke-width%3D%272.2%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%20vector-effect%3D%27non-scaling-stroke%27%2F%3E%3C%2Fsvg%3E");
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #150E08 !important;
+      --surface: #251B11 !important;
+      --surface-soft: #2D2114 !important;
+      --ink: #F6E8D6 !important;
+      --body: #E7D6C2 !important;
+      --muted: #B49B82 !important;
+      --line: rgba(246,232,214,.15) !important;
+      --line-strong: rgba(246,232,214,.3) !important;
+      --brand: #FDE067 !important;
+      --brand-dark: #F6E8D6 !important;
+      --brand-soft: #2D2114 !important;
+      --on-gold: #2A1A0E !important;
+    }
+    body { background: #150E08 !important; color: #E7D6C2 !important; }
+    header.hero { background: #251B11 !important; color: #F6E8D6 !important; border-color: rgba(246,232,214,.25) !important; }
+    header.hero h1 { color: #F6E8D6 !important; }
+    header.hero p { color: #B49B82 !important; }
+    .tabs { background: #2D2114 !important; border-color: rgba(246,232,214,.2) !important; }
+    .tab-btn { color: #B49B82 !important; }
+    .tab-btn.active { background: #FDE067 !important; color: #2A1A0E !important; }
+    .btn-primary, button.btn-primary { background: #FDE067 !important; color: #2A1A0E !important; }
+    .card { background: #251B11 !important; border-color: rgba(246,232,214,.22) !important; }
+    .kpi.win { background: #2D2114 !important; border-color: #FDE067 !important; }
+    th { background: #2D2114 !important; color: #F6E8D6 !important; }
+  }
+  body {
+    background: var(--bg) !important;
+    color: var(--body) !important;
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif !important;
+  }
+  .wrap { background: #FFFBF0; min-height: 100vh; padding-top: 14px; border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+  @media (prefers-color-scheme: dark) { .wrap { background: #1C1309; } }
+  header.hero {
+    background: var(--surface) !important;
+    color: var(--ink) !important;
+    border: 2px solid var(--ink) !important;
+    border-radius: 18px !important;
+    box-shadow: 4px 4px 0 rgba(58,34,20,.14) !important;
+    position: relative;
+  }
+  header.hero::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 18px;
+    background-image: var(--wave-bdr);
+    background-size: 100% 100%;
+    pointer-events: none;
+    opacity: .65;
+  }
+  header.hero h1 { color: var(--ink) !important; }
+  header.hero p { color: var(--muted) !important; }
+  .card {
+    background: var(--surface) !important;
+    border: 1.5px solid var(--line-strong) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 12px 22px -18px rgba(58,34,20,.45) !important;
+  }
+  .card-title { color: var(--ink) !important; }
+  .tabs { background: var(--surface-soft) !important; border: 1.5px solid var(--line-strong) !important; padding: 5px !important; border-radius: 12px !important; }
+  .tab-btn { color: var(--muted) !important; background: transparent !important; font-weight: 700 !important; }
+  .tab-btn.active { background: var(--ink) !important; color: var(--gold) !important; box-shadow: 0 2px 8px rgba(58,34,20,.2) !important; }
+  .btn-primary, button.btn-primary { background: #5C3A21 !important; color: #FFF7E6 !important; border: 1.5px solid #3A2214 !important; }
+  .btn-gold { background: #FDE067 !important; color: #3A2214 !important; border: 1.5px solid #3A2214 !important; font-weight: 800 !important; }
+  .btn-outline { border-color: var(--line-strong) !important; color: var(--ink) !important; background: var(--surface) !important; }
+  .step-num { background: #3A2214 !important; color: #FDE067 !important; }
+  .badge { background: #FFF6D8 !important; color: #5C3A21 !important; border: 1px solid rgba(58,34,20,.25) !important; }
+  .kpi { border-color: var(--line-strong) !important; background: var(--surface) !important; }
+  .kpi.win { background: #FFF6D8 !important; border: 2px solid #8C5832 !important; box-shadow: 3px 3px 0 rgba(58,34,20,.15) !important; }
+  th { background: #FFF6D8 !important; color: #3A2214 !important; border-bottom: 1.5px solid var(--line-strong) !important; }
+  .chip { border-color: var(--line-strong) !important; color: var(--ink) !important; background: var(--surface) !important; }
+  .chip.active { background: #3A2214 !important; color: #FDE067 !important; border-color: #3A2214 !important; }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div style="display:inline-block;font-size:11px;font-weight:700;color:#5C3A21;background:#FDE067;border:1px solid #3A2214;padding:3px 9px;border-radius:999px;margin-bottom:8px">실전 예적금 · 선납이연 툴</div>
+    <h1>제2금융권 특판 · 선납이연 계산기</h1>
+    <p>가진 현금으로 예금만 들기 아깝다면? 내 자금에 딱 맞는 선납이연 이자 비교부터 오늘의 특판, 지점 안전 신호등까지 한 번에 확인하세요.</p>
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="calc">🧮 내 돈 계산</button>
+      <button class="tab-btn" data-tab="special">🔥 오늘의 특판</button>
+      <button class="tab-btn" data-tab="health">🚦 안전 판정</button>
+      <button class="tab-btn" data-tab="guide">🎬 초보 가이드</button>
+    </div>
+  </header>
+
+  <!-- TAB 1: 가입 순서 & 조합원 가이드 -->
+  <section id="tab-guide" class="panel">
+    <div class="card">
+      <h2 class="card-title">🎬 먼저 5분만 보고 따라 해보세요 <span class="badge">머니다람쥐 기초편</span></h2>
+      <p style="margin:0 0 10px;font-size:13px;color:var(--muted)">"이것 모르고 예적금 한다고?" — 선납이연 원리부터 실제 은행 앱 활용법까지 쉽게 풀어낸 설명 영상이에요.</p>
+      <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;background:#3A2214;border:1px solid var(--line)">
+        <iframe src="https://www.youtube.com/embed/SUIIiHe9I2E" title="머니다람쥐 선납이연 기초편" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="https://www.youtube.com/watch?v=SUIIiHe9I2E" target="_blank" rel="noopener noreferrer">▶ 유튜브에서 크게 보기</a>
+      </div>
+    </div>
+    <div class="card">
+      <h2 class="card-title">✅ 예적금 가입 권장 순서 (1 → 2 → 3)</h2>
+      <div class="step-grid">
+        <div class="step-box">
+          <span class="step-num">1순위</span>
+          <h3>🔥 고금리 특판 찾기</h3>
+          <p>높은 금리 특판 먼저 찾기 · 적금은 <strong>선납이연 가능 여부</strong>만 확인</p>
+        </div>
+        <div class="step-box">
+          <span class="step-num">2순위</span>
+          <h3>🏷️ 저율과세 3,000만 원 채우기</h3>
+          <p>전 상호금융 합산 3천 한도 우선 채우기 (2026년 <strong>1.4%</strong> · 7천 초과 <strong>5.9%</strong>)</p>
+        </div>
+        <div class="step-box">
+          <span class="step-num">3순위</span>
+          <h3>🛡️ 경영등급 2등급 이내 확인</h3>
+          <p><strong>경영등급 2등급 이내 · BIS 8%↑ · 고정이하 8%↓</strong> + 1억 원 한도 내 가입</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">
+        <span>📊 업권별 조합원 · 저율과세 한눈에 비교</span>
+        <input type="text" id="sectorFilter" placeholder="검색 (예: 수협, 비대면)" style="width:170px;max-width:46%;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface-soft);color:var(--ink);font-size:12.5px" />
+      </h2>
+      <div class="table-wrap" style="max-height:none">
+        <table>
+          <thead>
+            <tr>
+              <th>업권</th>
+              <th>지역 제한</th>
+              <th>비대면 앱</th>
+              <th>타 지점 호환</th>
+            </tr>
+          </thead>
+          <tbody id="sectorTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">📌 2026년 핵심 체크 2가지</h2>
+      <div class="banner ok">💡 <strong>한도 통합:</strong> 수협·신협·농축협·새마을금고·산림조합 모두 합쳐 <strong>1인당 원금 3,000만 원</strong>까지 저율과세 적용.</div>
+      <div class="banner warn">⚠️ <strong>출자금 주의:</strong> 조합원 출자금(1천~수만 원)은 <strong>예금자보호 제외</strong> · 세금우대 목적이면 최소 1좌만 납입.</div>
+    </div>
+  </section>
+
+  <!-- TAB 2: 선납이연 계산기 -->
+  <section id="tab-calc" class="panel active">
+    <div class="card" style="background:#FFF6D8;border-color:rgba(140,88,50,.45)">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <div style="flex:1;min-width:220px">
+          <div style="font-size:13.5px;font-weight:800;color:#3A2214;margin-bottom:3px">💡 선납이연, 딱 한 줄로 이해하기</div>
+          <div style="font-size:12.5px;color:#24313F;line-height:1.55">
+            적금을 매달 넣지 않고 <b>앞에 절반 미리(선납) · 뒤에 절반 나중에(이연)</b> 넣어서 내 현금을 두 군데서 동시에 굴리는 방법이에요.
+          </div>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="document.querySelector('[data-tab=guide]').click();window.scrollTo({top:0,behavior:'smooth'})">🎬 5분 설명 영상 보기</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2 class="card-title">
+        <span>💡 내 현금으로 1·2·3번 굴리면 이자가 얼마?</span>
+        <span class="badge ok" id="cmpWinnerBadge">-</span>
+      </h2>
+      <p style="margin:0 0 12px;font-size:13px;color:var(--ink-muted)">내 현금과 최대 개월 수를 넣고 <b>조회하기</b>를 누르면, 3가지 방법별 딱 맞는 예시와 총이자를 바로 보여드려요.</p>
+
+      <div class="field-row">
+        <div class="field">
+          <label>내 현금 (만 원)</label>
+          <input type="number" id="cmpPrincipalMan" value="3000" min="100" step="100" />
+        </div>
+        <div class="field">
+          <label>최대 개월 수 (개월)</label>
+          <input type="number" id="cmpMonths" value="12" min="6" max="60" step="1" />
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary" id="cmpRunBtn" style="margin-bottom:10px">🔍 나에게 가장 유리한 세트 찾기</button>
+
+      <details style="margin:0 0 12px;border:1px solid var(--border);border-radius:10px;padding:8px 10px;background:#fafcfb">
+        <summary style="cursor:pointer;font-size:12.5px;font-weight:700;color:var(--ink-muted)">⚙️ 금리 · 세율 · 예담대 직접 바꾸기 (기본: 예금4.5% · 적금5.0% · 저율1.4%)</summary>
+        <div class="field-row" style="margin-top:10px">
+          <div class="field">
+            <label>1번 단독 예금 금리 (%)</label>
+            <input type="number" id="cmpADepRate" value="4.5" step="0.1" />
+          </div>
+          <div class="field">
+            <label>2·3번 적금 금리 (%)</label>
+            <input type="number" id="cmpCSavRate" value="5.0" step="0.1" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>3번 병행 예금 금리 (%)</label>
+            <input type="number" id="cmpBDepRate" value="4.3" step="0.1" />
+          </div>
+          <div class="field">
+            <label>세금 유형</label>
+            <select id="cmpPrefRate">
+              <option value="0.014" selected>저율과세 1.4% (7천 이하)</option>
+              <option value="0.059">저율과세 5.9% (7천 초과)</option>
+              <option value="0.154">일반과세 15.4%</option>
+              <option value="0">비과세 0%</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row" style="margin-bottom:0">
+          <div class="field" style="margin-bottom:2px">
+            <label>예담대 금리 (연 %)</label>
+            <input type="number" id="cmpLoanRate" value="6.0" step="0.1" />
+          </div>
+          <div class="field" style="margin-bottom:2px">
+            <label>예담대 사용 일수</label>
+            <input type="number" id="cmpLoanDays" value="1" min="1" max="30" step="1" />
+          </div>
+        </div>
+      </details>
+
+      <div id="cmpCards" style="display:grid;gap:10px"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2 class="card-title">1. 적금 조건 &amp; 방식</h2>
+
+        <div class="field">
+          <label>선납이연 방식</label>
+          <div class="seg" id="methodSeg">
+            <button type="button" data-val="1-11" class="active">1-11</button>
+            <button type="button" data-val="6-1-5">6-1-5</button>
+            <button type="button" data-val="1-6-5">1-6-5</button>
+            <button type="button" data-val="6-6">6-6</button>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>적금 가입일 (오늘 자동)</label>
+            <input type="date" id="startDate" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label>계약 기간 (개월)</label>
+            <select id="months">
+              <option value="12" selected>12개월 (1년)</option>
+              <option value="24">24개월 (2년)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>월 납입액 (만 원)</label>
+            <input type="number" id="monthlyMan" value="250" min="1" step="10" />
+          </div>
+          <div class="field">
+            <label>적금 금리 (연 %)</label>
+            <input type="number" id="savRate" value="4.3" min="0.1" max="20" step="0.1" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>이자 과세 유형 (2026년 기준)</label>
+          <div class="seg-2" id="taxSeg">
+            <button type="button" data-val="0.014" class="active">저율 1.4% (7천 이하)</button>
+            <button type="button" data-val="0.059">저율 5.9% (7천 초과)</button>
+            <button type="button" data-val="0.154">일반과세 15.4%</button>
+            <button type="button" data-val="0">비과세 0%</button>
+          </div>
+        </div>
+
+        <div class="field" id="depRateField">
+          <label>병행 예금 금리 (연 %)</label>
+          <input type="number" id="depRate" value="3.2" min="0" max="15" step="0.1" />
+        </div>
+
+        <details style="margin:6px 0 12px;border:1px solid var(--border);border-radius:10px;padding:8px 10px;background:#fafcfb">
+          <summary style="cursor:pointer;font-size:12.5px;font-weight:700;color:var(--ink-muted)">⚙️ 예담대 · 올해 타 금융소득 상세 (선택)</summary>
+          <div class="field-row" style="margin-top:10px">
+            <div class="field" id="loanRateField" style="display:none">
+              <label>예담대 금리 (연 %)</label>
+              <input type="number" id="loanRate" value="5.3" min="0" max="20" step="0.1" />
+            </div>
+            <div class="field">
+              <label>예담대 사용 일수</label>
+              <input type="number" id="loanDays" value="1" min="1" max="30" />
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:2px">
+            <label>올해 다른 이자·배당 소득 (세전 · 만 원, 저율과세 제외)</label>
+            <input type="number" id="otherFinMan" value="0" min="0" step="50" />
+          </div>
+        </details>
+
+        <button type="button" class="btn btn-primary" id="savePlanBtn">📌 이 계산 결과 저장해 두기</button>
+        <div class="field-row" style="margin-top:8px">
+          <a class="btn btn-outline" id="downloadIcsBtn" download="선납이연_납입일정.ics" href="#">📅 캘린더 파일(.ics)</a>
+          <a class="btn btn-outline" id="gcalNextBtn" target="_blank" rel="noopener noreferrer" href="#">🗓️ 구글캘린더 추가</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2 class="card-title">
+            <span>2. 수익 &amp; 한도 시뮬레이션</span>
+            <span class="badge ok" id="netDelayBadge">순지연일수 0일</span>
+          </h2>
+
+          <div id="protectionBanner" class="banner ok"></div>
+          <div id="taxThresholdBanner" class="banner ok"></div>
+
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="k-label">총 납입 원금</div>
+              <div class="k-val mono" id="kpiPrincipal">-</div>
+              <div class="k-sub" id="kpiOwnCash">-</div>
+            </div>
+            <div class="kpi">
+              <div class="k-label">적금 세후 이자</div>
+              <div class="k-val mono" id="kpiSavInt">-</div>
+              <div class="k-sub" id="kpiTaxLabel">-</div>
+            </div>
+            <div class="kpi highlight">
+              <div class="k-label">선납이연 총 세후 이자</div>
+              <div class="k-val mono" id="kpiTotalInt">-</div>
+              <div class="k-sub" id="kpiExtraInt">-</div>
+            </div>
+          </div>
+
+          <div class="banner ok" id="methodTipBanner" style="margin-bottom:14px"></div>
+
+          <h3 style="margin:0 0 8px;font-size:13.5px;">📅 달력 기준 최적 납입 스케줄</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>회차</th>
+                  <th>원래 예정일</th>
+                  <th>실제 납입일</th>
+                  <th>납입액</th>
+                  <th>선납(-)/지연(+)</th>
+                </tr>
+              </thead>
+              <tbody id="scheduleBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" id="savedPlansCard" style="display:none">
+          <h2 class="card-title">📌 저장한 선납이연 플랜</h2>
+          <div id="planList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: 지점 건전성 판정 -->
+  <section id="tab-health" class="panel">
+    <div class="grid-2">
+      <div class="card">
+        <h2 class="card-title">1. 지점 건전성 조회</h2>
+        <p style="margin:0 0 10px;font-size:12.5px;color:var(--ink-muted)">지점명만 입력하고 조회 버튼을 누르면, 최신 경영등급·BIS·고정이하여신비율을 검색해서 판정해 드려요.</p>
+
+        <div class="field">
+          <label>조회할 지점명</label>
+          <input type="text" id="bName" placeholder="예: 문내농협, 화성한마음신협, 송도신협" />
+        </div>
+
+        <button type="button" class="btn btn-primary" id="healthLookupBtn" style="margin-bottom:8px">🔍 지점 건전성 바로 조회하기</button>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:10px">💡 목록에 없는 지점은 아래 중앙회 공시 링크에서 숫자를 확인해 직접 입력해 보세요.</div>
+
+        <details style="margin:0 0 12px;border:1px solid var(--border);border-radius:10px;padding:8px 10px;background:#fafcfb">
+          <summary style="cursor:pointer;font-size:12.5px;font-weight:700;color:var(--ink-muted)">⚙️ 공시 숫자 직접 입력해서 판정하기 (선택)</summary>
+          <div class="field-row" style="margin-top:10px">
+            <div class="field">
+              <label>업권</label>
+              <select id="bSector">
+                <option value="새마을금고">새마을금고</option>
+                <option value="신협">신협</option>
+                <option value="농협·축협">농협·축협</option>
+                <option value="수협">수협</option>
+                <option value="저축은행">저축은행</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>특판 금리 (연 %)</label>
+              <input type="number" id="bRate" value="4.3" min="0" max="20" step="0.1" />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label>경영실태평가 등급</label>
+              <select id="bGrade">
+                <option value="1">1등급 (우수)</option>
+                <option value="2" selected>2등급 (양호)</option>
+                <option value="3">3등급 (보통/주의)</option>
+                <option value="4">4등급 (취약/통폐합)</option>
+                <option value="5">5등급 (위험)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>BIS 자기자본비율 (%)</label>
+              <input type="number" id="bBis" value="12.5" step="0.1" />
+            </div>
+          </div>
+
+          <div class="field-row" style="margin-bottom:6px">
+            <div class="field">
+              <label>고정이하여신비율 (%)</label>
+              <input type="number" id="bNpl" value="4.2" step="0.1" />
+            </div>
+            <div class="field">
+              <label>연체율 (% · 선택)</label>
+              <input type="number" id="bDelinq" value="3.5" step="0.1" />
+            </div>
+          </div>
+          <button type="button" class="btn btn-outline" id="saveBranchBtn" style="width:100%">🛡️ 비교 목록에 저장하기</button>
+        </details>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2 class="card-title">
+            <span>2. 가입 권장 여부 판정</span>
+            <span class="badge ok" id="verdictBadge">🟢 가입 추천</span>
+          </h2>
+          <div id="trafficLightBox" style="display:flex;align-items:center;gap:14px;padding:10px 14px;border-radius:12px;background:#f8fafc;border:1px solid var(--line);margin-bottom:10px">
+            <div style="display:flex;align-items:center;gap:6px;background:#1e293b;padding:6px 10px;border-radius:999px;flex-shrink:0">
+              <span id="tlRed" style="width:16px;height:16px;border-radius:50%;background:#451a1a;display:inline-block;transition:all .2s"></span>
+              <span id="tlYellow" style="width:16px;height:16px;border-radius:50%;background:#422006;display:inline-block;transition:all .2s"></span>
+              <span id="tlGreen" style="width:16px;height:16px;border-radius:50%;background:#22c55e;box-shadow:0 0 10px #22c55e;display:inline-block;transition:all .2s"></span>
+            </div>
+            <div>
+              <div id="tlTitle" style="font-size:15px;font-weight:800;color:#15803d">가입 추천</div>
+              <div id="tlSub" style="font-size:12px;color:var(--ink-muted)">경영등급·BIS·고정이하여신 기준 모두 통과</div>
+            </div>
+          </div>
+          <div id="verdictBanner" class="banner ok"></div>
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="k-label">경영등급 (기준 ≤2등급)</div>
+              <div class="k-val mono" id="vGrade">2등급</div>
+              <div class="k-sub" id="vGradeSub">통과</div>
+            </div>
+            <div class="kpi">
+              <div class="k-label">BIS 비율 (기준 ≥8%)</div>
+              <div class="k-val mono" id="vBis">12.5%</div>
+              <div class="k-sub" id="vBisSub">충분</div>
+            </div>
+            <div class="kpi">
+              <div class="k-label">고정이하여신 (기준 ≤8%)</div>
+              <div class="k-val mono" id="vNpl">4.2%</div>
+              <div class="k-sub" id="vNplSub">양호</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="savedBranchesCard" style="display:none">
+          <h2 class="card-title">🏦 내가 비교 중인 지점 목록</h2>
+          <div id="branchList"></div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">🔗 업권별 전자공시 바로가기</h2>
+          <div class="portal-list" id="portalList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: 오늘의 고금리 특판 -->
+  <section id="tab-special" class="panel">
+    <div class="card">
+      <h2 class="card-title">
+        <span>🔥 오늘의 고금리 특판 리스트</span>
+        <span class="badge ok" id="specialUpdatedBadge">매일 00:00 · 12:00 자동 갱신</span>
+      </h2>
+      <p style="margin:0 0 10px;font-size:12.5px;color:var(--ink-muted)">뽐뿌·네이버 블로그·카페·금감원 공시 등에서 확인된 최신 제2금융권 특판입니다. 마감·한도소진 상품은 다음 업데이트 시 자동 마감 처리됩니다.</p>
+      <div class="seg" id="specialFilterSeg" style="margin-bottom:8px">
+        <button type="button" data-filter="all" class="active">전체</button>
+        <button type="button" data-filter="open">진행중만</button>
+        <button type="button" data-filter="safe">1·2등급만</button>
+        <button type="button" data-filter="적금">적금</button>
+        <button type="button" data-filter="예금">예금</button>
+      </div>
+      <div class="seg" id="specialTermSeg" style="margin-bottom:12px">
+        <button type="button" data-term="all" class="active">전체 기간</button>
+        <button type="button" data-term="short">~6개월</button>
+        <button type="button" data-term="mid">6~12개월</button>
+        <button type="button" data-term="long">13개월+</button>
+      </div>
+      <div id="specialRateList" style="display:grid;gap:10px"></div>
+    </div>
+  </section>
+
+  <footer style="margin-top:18px;padding:12px 4px 28px;font-size:11.5px;color:#5D6B7A;line-height:1.6">
+    <strong>안내 및 면책 고지:</strong> 본 페이지의 특판 금리·경영등급·이자 계산 결과는 참고용 정보이며, 실제 상품 가입 및 예치 판단에 대한 책임은 이용자 본인에게 있습니다. 특판은 한도 소진 시 조기 마감될 수 있으므로 가입 전 해당 금융기관 앱에서 최신 조건을 확인하세요.
+  </footer>
+</div>
+
+<script>
+  const SECTORS = [
+    {
+      name: "🐟 수협",
+      area: "제한 없음 (전국)",
+      app: "Sh수협파트너뱅크",
+      compat: "입출금 통장 1개로 전국 타 지점 특판 가능",
+      note: "출자·가입금 1천~1만 원 / 가입 후 15일 내 소급 전환 가능"
+    },
+    {
+      name: "🤝 신협",
+      area: "거주·직장 (공동유대)",
+      app: "신협ON뱅크",
+      compat: "1곳 가입 시 전국 타 지점 간주조합원 적용",
+      note: "출자금 5천~1만 원 / 타 지점 입출금 통장 별도 필요할 수 있음"
+    },
+    {
+      name: "🌾 농·축협",
+      area: "거주·직장 관할 지역",
+      app: "NH콕뱅크 (콕팜)",
+      compat: "단위농협 통장 1개로 전국 타 지역 가입 가능",
+      note: "가입금 1천~1만 원 / 'NH농협은행'(1금융) 제외, 지역명 농협만 해당"
+    },
+    {
+      name: "🏦 새마을금고",
+      area: "시·군·구 단위",
+      app: "창구 방문 중심 (등본·재직증명)",
+      compat: "같은 시군구 내 타 법인 호환 가능",
+      note: "상상모바일통장 전 금고 1계좌 제한 / 공시는 '새마을금고' 빼고 검색"
+    }
+  ];
+
+  // Tabs
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+    });
+  });
+
+  // Render sector comparison table
+  function renderSectors(q = "") {
+    const tbody = document.getElementById("sectorTableBody");
+    tbody.innerHTML = "";
+    const kw = q.trim().toLowerCase();
+    SECTORS.filter(s => !kw || [s.name, s.area, s.app, s.compat, s.note].some(v => v.toLowerCase().includes(kw)))
+      .forEach(s => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td style="font-weight:700;white-space:nowrap">${s.name}</td>
+          <td>${s.area}</td>
+          <td>${s.app}</td>
+          <td>${s.compat}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+  }
+  document.getElementById("sectorFilter").addEventListener("input", e => renderSectors(e.target.value));
+
+  // Date helpers
+  function fmtDate(d) {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+  function parseDate(s) {
+    const [y, m, d] = s.split("-").map(Number);
+    return new Date(y, m - 1, d);
+  }
+  function addMonths(d, n) {
+    const res = new Date(d.getFullYear(), d.getMonth() + n, d.getDate());
+    return res.getDate() !== d.getDate() ? new Date(d.getFullYear(), d.getMonth() + n + 1, 0) : res;
+  }
+  function addDays(d, n) {
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  }
+  function diffDays(a, b) {
+    return Math.round((a.getTime() - b.getTime()) / 86400000);
+  }
+  function fmtWon(n) {
+    return Math.round(n).toLocaleString("ko-KR") + "원";
+  }
+
+  let currentMethod = "1-11";
+  let currentTax = 0.014;
+  document.getElementById("startDate").value = fmtDate(new Date());
+
+  document.querySelectorAll("#methodSeg button").forEach(b => {
+    b.addEventListener("click", () => {
+      document.querySelectorAll("#methodSeg button").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      currentMethod = b.dataset.val;
+      const is111 = currentMethod === "1-11";
+      document.getElementById("depRateField").style.display = is111 ? "block" : "none";
+      document.getElementById("loanRateField").style.display = is111 ? "none" : "block";
+      calcAll();
+    });
+  });
+
+  document.querySelectorAll("#taxSeg button").forEach(b => {
+    b.addEventListener("click", () => {
+      document.querySelectorAll("#taxSeg button").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      currentTax = parseFloat(b.dataset.val);
+      calcAll();
+      calcCompare();
+    });
+  });
+
+  ["startDate", "months", "monthlyMan", "savRate", "depRate", "loanRate", "loanDays", "otherFinMan"].forEach(id => {
+    document.getElementById(id).addEventListener("input", calcAll);
+  });
+
+  function calcAll() {
+    const startStr = document.getElementById("startDate").value || fmtDate(new Date());
+    const start = parseDate(startStr);
+    const months = parseInt(document.getElementById("months").value, 10);
+    const monthly = (parseFloat(document.getElementById("monthlyMan").value) || 0) * 10000;
+    const savRate = (parseFloat(document.getElementById("savRate").value) || 0) / 100;
+    const depRate = (parseFloat(document.getElementById("depRate").value) || 0) / 100;
+    const loanRate = (parseFloat(document.getElementById("loanRate").value) || 0) / 100;
+    const loanDays = Math.max(1, parseInt(document.getElementById("loanDays").value, 10) || 1);
+
+    const maturity = addMonths(start, months);
+    const endMinus1 = addDays(maturity, -1);
+
+    const dues = [];
+    for (let i = 0; i < months; i++) dues.push(addMonths(start, i));
+
+    const paid = new Array(months);
+    const half = Math.floor(months / 2);
+
+    if (currentMethod === "1-11") {
+      paid[0] = start;
+      let candidate = dues[half];
+      for (let shift = 0; shift <= 15; shift++) {
+        const testDate = addDays(dues[half], -shift);
+        let sum = 0;
+        for (let i = 1; i < months; i++) sum += diffDays(testDate, dues[i]);
+        if (sum <= 0) { candidate = testDate; break; }
+      }
+      for (let i = 1; i < months; i++) paid[i] = candidate;
+    } else if (currentMethod === "6-1-5") {
+      for (let i = 0; i < half; i++) paid[i] = start;
+      for (let i = half + 1; i < months; i++) paid[i] = endMinus1;
+      let mid = dues[half];
+      for (let shift = 0; shift <= 30; shift++) {
+        const testDate = addDays(dues[half], -shift);
+        let sum = 0;
+        for (let i = 0; i < half; i++) sum += diffDays(paid[i], dues[i]);
+        sum += diffDays(testDate, dues[half]);
+        for (let i = half + 1; i < months; i++) sum += diffDays(paid[i], dues[i]);
+        if (sum <= 0) { mid = testDate; break; }
+      }
+      paid[half] = mid;
+    } else if (currentMethod === "1-6-5") {
+      paid[0] = start;
+      for (let i = half + 1; i < months; i++) paid[i] = endMinus1;
+      let m2 = dues[1];
+      for (let shift = -10; shift <= 30; shift++) {
+        const testDate = addDays(dues[1], -shift);
+        let sum = 0;
+        for (let i = 1; i <= half; i++) sum += diffDays(testDate, dues[i]);
+        for (let i = half + 1; i < months; i++) sum += diffDays(paid[i], dues[i]);
+        if (sum <= 0) { m2 = testDate; break; }
+      }
+      for (let i = 1; i <= half; i++) paid[i] = m2;
+    } else {
+      for (let i = 0; i < half; i++) paid[i] = start;
+      let tail = dues[months - 1];
+      for (let shift = 0; shift <= 30; shift++) {
+        const testDate = addDays(endMinus1, -shift);
+        let sum = 0;
+        for (let i = 0; i < half; i++) sum += diffDays(paid[i], dues[i]);
+        for (let i = half; i < months; i++) sum += diffDays(testDate, dues[i]);
+        if (sum <= 0) { tail = testDate; break; }
+      }
+      for (let i = half; i < months; i++) paid[i] = tail;
+    }
+
+    const principal = monthly * months;
+    const savGross = monthly * (months * (months + 1) / 2) * (savRate / 12);
+    const savNet = savGross * (1 - currentTax);
+
+    let extraNet = 0;
+    let depGross = 0;
+    let ownCash = principal;
+    let tipText = "";
+    const years = months / 12;
+
+    if (currentMethod === "1-11") {
+      const parked = monthly * (months - 1);
+      const parkDays = Math.max(0, diffDays(paid[1], start));
+      depGross = parked * depRate * (parkDays / 365);
+      extraNet = depGross * (1 - currentTax);
+      tipText = `첫 달 ${fmtWon(monthly)}만 넣고 남은 ${fmtWon(parked)}을 ${parkDays}일간 예금(${(depRate*100).toFixed(1)}%)에 굴리면 세후 ${fmtWon(extraNet)}을 추가로 받아요.`;
+    } else {
+      const tailCount = months - half - (currentMethod === "6-6" ? 0 : 1);
+      const loanAmt = monthly * tailCount;
+      ownCash = principal - loanAmt;
+      const loanCost = loanAmt * loanRate * (loanDays / 365);
+      extraNet = -loanCost;
+      tipText = `내 돈 ${fmtWon(ownCash)}만으로 ${fmtWon(principal)}짜리 적금에 가입하고, 만기 ${loanDays}일 전 나머지 ${fmtWon(loanAmt)}을 예담대로 채우면 대출이자 ${fmtWon(loanCost)}만 내고 전체 이자를 받아요.`;
+    }
+
+    const totalNet = savNet + extraNet;
+    const effAnnual = ownCash > 0 ? (totalNet / ownCash / years) * 100 : 0;
+
+    // 예금자보호 1억 원 한도 체크
+    const totalProtected = principal + savNet;
+    const pBanner = document.getElementById("protectionBanner");
+    if (totalProtected > 100000000) {
+      pBanner.className = "banner danger";
+      pBanner.textContent = `⚠️ 원금+이자 합산 ${fmtWon(totalProtected)}으로 예금자보호 한도(1억 원)를 넘어요. 지점을 나누거나 월 납입액을 줄이는 게 안전해요.`;
+    } else {
+      pBanner.className = "banner ok";
+      pBanner.textContent = `✅ 원금+이자 합산 ${fmtWon(totalProtected)} — 예금자보호 1억 원 한도 이내예요.`;
+    }
+
+    // 금융소득종합과세 2,000만 원 체크
+    const otherFin = (parseFloat(document.getElementById("otherFinMan").value) || 0) * 10000;
+    const taxableGross = currentTax === 0.154 ? (savGross + depGross) : 0;
+    const combinedFinIncome = otherFin + taxableGross;
+    const tBanner = document.getElementById("taxThresholdBanner");
+    if (currentTax !== 0.154) {
+      tBanner.className = "banner ok";
+      tBanner.textContent = `🧾 저율·비과세(${(currentTax*100).toFixed(1)}%)는 분리과세라서 금융소득종합과세(연 2,000만 원) 합산에서 제외돼요. (기존 합산 ${fmtWon(otherFin)})`;
+    } else if (combinedFinIncome > 20000000) {
+      tBanner.className = "banner danger";
+      tBanner.textContent = `🚨 세전 금융소득 합계 ${fmtWon(combinedFinIncome)} — 연 2,000만 원 초과! 금융소득종합과세 대상이 되니 만기 연도 분산이나 저율과세를 활용하세요.`;
+    } else if (combinedFinIncome > 10000000) {
+      tBanner.className = "banner warn";
+      tBanner.textContent = `⚠️ 세전 금융소득 합계 ${fmtWon(combinedFinIncome)} — 연 2,000만 원 이하라 종합과세는 아니지만, 1,000만 원 초과로 건보료 산정에 반영될 수 있어요.`;
+    } else {
+      tBanner.className = "banner ok";
+      tBanner.textContent = `✅ 세전 금융소득 합계 ${fmtWon(combinedFinIncome)} — 연 2,000만 원(종합과세)·1,000만 원(건보료) 기준 모두 여유 있어요.`;
+    }
+
+    const taxNames = { "0.014": "저율 1.4%", "0.059": "저율 5.9%", "0.154": "일반 15.4%", "0": "비과세 0%" };
+    document.getElementById("kpiPrincipal").textContent = fmtWon(principal);
+    document.getElementById("kpiOwnCash").textContent = `필요 자금 ${fmtWon(ownCash)}`;
+    document.getElementById("kpiSavInt").textContent = fmtWon(savNet);
+    document.getElementById("kpiTaxLabel").textContent = taxNames[String(currentTax)] || "과세";
+    document.getElementById("kpiTotalInt").textContent = fmtWon(totalNet);
+    document.getElementById("kpiExtraInt").textContent = `실효 세후 연 ${effAnnual.toFixed(2)}%`;
+    document.getElementById("methodTipBanner").textContent = tipText;
+
+    let sumDelay = 0;
+    const payMap = {};
+    for (let i = 0; i < months; i++) {
+      const k = fmtDate(paid[i]);
+      payMap[k] = (payMap[k] || 0) + monthly;
+    }
+
+    const tbody = document.getElementById("scheduleBody");
+    tbody.innerHTML = "";
+    const seenDates = new Set();
+
+    for (let i = 0; i < months; i++) {
+      const d = diffDays(paid[i], dues[i]);
+      sumDelay += d;
+      const pKey = fmtDate(paid[i]);
+      const isPayRow = !seenDates.has(pKey);
+      if (isPayRow) seenDates.add(pKey);
+
+      const tr = document.createElement("tr");
+      if (isPayRow) tr.className = "active-pay";
+      tr.innerHTML = `
+        <td>${i + 1}회</td>
+        <td class="mono">${fmtDate(dues[i])}</td>
+        <td class="mono">${pKey}</td>
+        <td class="mono">${isPayRow ? fmtWon(payMap[pKey]) : "-"}</td>
+        <td class="mono">${d > 0 ? "+" + d : d}일</td>
+      `;
+      tbody.appendChild(tr);
+    }
+
+    const badge = document.getElementById("netDelayBadge");
+    badge.textContent = `순지연일수 ${sumDelay}일`;
+    badge.className = sumDelay <= 0 ? "badge ok" : "badge danger";
+
+    const payEntries = Object.entries(payMap).map(([date, amount]) => ({ date, amount }));
+    window.__lastCalc = {
+      method: currentMethod,
+      startDate: fmtDate(start),
+      maturityDate: fmtDate(maturity),
+      months,
+      monthly,
+      principal,
+      savRate: +(savRate * 100).toFixed(2),
+      totalNet: Math.round(totalNet),
+      payDates: payEntries
+    };
+
+    // Build .ics download & Google Calendar link for next/main payment
+    updateCalendarLinks(payEntries, currentMethod, savRate, maturity);
+  }
+
+  function updateCalendarLinks(payEntries, method, savRate, maturity) {
+    // .ics with all payment dates + maturity
+    const lines = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//SeonnapYeon//KR"
+    ];
+    payEntries.forEach((p, idx) => {
+      const ymd = p.date.replace(/-/g, "");
+      const nextDay = fmtDate(addDays(parseDate(p.date), 1)).replace(/-/g, "");
+      lines.push(
+        "BEGIN:VEVENT",
+        `UID:sn-${ymd}-${idx}@seonnap`,
+        `DTSTART;VALUE=DATE:${ymd}`,
+        `DTEND;VALUE=DATE:${nextDay}`,
+        `SUMMARY:[선납이연 ${method}] 적금 납입 ${fmtWon(p.amount)}`,
+        `DESCRIPTION:적금 금리 ${(savRate * 100).toFixed(1)}% · 순지연일수 0일 맞춤 일정`,
+        "END:VEVENT"
+      );
+    });
+    const mYmd = fmtDate(maturity).replace(/-/g, "");
+    const mNext = fmtDate(addDays(maturity, 1)).replace(/-/g, "");
+    lines.push(
+      "BEGIN:VEVENT",
+      `UID:sn-mat-${mYmd}@seonnap`,
+      `DTSTART;VALUE=DATE:${mYmd}`,
+      `DTEND;VALUE=DATE:${mNext}`,
+      `SUMMARY:[선납이연 ${method}] 적금 만기 해지일`,
+      "END:VEVENT",
+      "END:VCALENDAR"
+    );
+    const icsBlob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+    if (window.__icsUrl) URL.revokeObjectURL(window.__icsUrl);
+    window.__icsUrl = URL.createObjectURL(icsBlob);
+    document.getElementById("downloadIcsBtn").href = window.__icsUrl;
+
+    // Google Calendar template link for the next delayed payment (2nd entry if exists, else 1st)
+    const target = payEntries[1] || payEntries[0];
+    if (target) {
+      const ymd = target.date.replace(/-/g, "");
+      const nextDay = fmtDate(addDays(parseDate(target.date), 1)).replace(/-/g, "");
+      const title = encodeURIComponent(`[선납이연 ${method}] 적금 납입 (${fmtWon(target.amount)})`);
+      const details = encodeURIComponent(
+        `전체 납입 일정:\n` +
+        payEntries.map(x => `• ${x.date}: ${fmtWon(x.amount)}`).join("\n") +
+        `\n• 만기일: ${fmtDate(maturity)}`
+      );
+      document.getElementById("gcalNextBtn").href =
+        `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${ymd}/${nextDay}&details=${details}`;
+    }
+  }
+
+  // Health evaluator
+  function evalHealth(grade, bis, npl) {
+    let issues = [];
+    let warns = [];
+    if (grade >= 4) issues.push("경영등급 4~5등급(통폐합 위험)");
+    else if (grade === 3) warns.push("경영등급 3등급(2등급 초과 · 주의)");
+
+    if (bis < 8) issues.push(`BIS ${bis}% (8% 미만)`);
+    else if (bis < 10) warns.push(`BIS ${bis}% (10% 미만 권고 근접)`);
+
+    if (npl > 8) issues.push(`고정이하여신 ${npl}% (8% 초과)`);
+    else if (npl > 6) warns.push(`고정이하여신 ${npl}% (6% 초과 관찰)`);
+
+    if (issues.length > 0) return { level: "danger", label: "가입 비권장", reasons: issues.concat(warns) };
+    if (warns.length > 0) return { level: "warn", label: "조건부 주의", reasons: warns };
+    return { level: "ok", label: "가입 권장", reasons: ["경영등급 2등급 이내 · BIS 8% 이상 · 고정이하여신 8% 이하 기준을 모두 충족합니다."] };
+  }
+
+  const DEFAULT_BRANCH_DB = [
+    { name: "화성한마음신협", sector: "신협", grade: 2, bis: 8.93, npl: 2.09, delinq: 3.19, asOf: "2026.06 공시", note: "순자본비율 6.30% · 유동성 101.19% · 총자산 2,820억 원 (가입 권장)" },
+    { name: "문내농협", sector: "농협·축협", grade: 1, bis: 8.67, npl: 2.00, delinq: 1.50, asOf: "2026.06 공시", note: "순자본비율 8.67% 양호 · 유동성 148.36% (가입 권장)" },
+    { name: "전주농협", sector: "농협·축협", grade: 1, bis: 9.09, npl: 2.21, delinq: 2.77, asOf: "2026.06 공시", note: "총자본비율 9.09% · 순자본 6.88% (자본 완충력 추이 체크)" },
+    { name: "삼천포수협", sector: "수협", grade: 2, bis: 8.50, npl: 2.74, delinq: 2.20, asOf: "2025 결산/2026.06", note: "2년 연속 흑자 · 연체율 2.20% 개선 (가입 권장)" },
+    { name: "모슬포수협", sector: "수협", grade: 3, bis: 8.00, npl: 1.69, delinq: 2.50, asOf: "2025 결산/2026.04", note: "반기 2등급→결산 3등급 혼재 · 최신 공시 확인 권장" },
+    { name: "도림신협", sector: "신협", grade: 3, bis: 11.80, npl: 19.58, delinq: 5.00, asOf: "2024 결산", note: "순고정이하여신비율 19.58%로 매우 높음 · 주의 필요" },
+    { name: "송도신협", sector: "신협", grade: 3, bis: 8.00, npl: 6.50, delinq: 4.50, asOf: "2026.12 제보", note: "경영실태평가 3등급 · 1억 원 한도 내 신중 접근" },
+    { name: "다온신협", sector: "신협", grade: 4, bis: 2.81, npl: 5.37, delinq: 5.50, asOf: "2025.12 공시", note: "경영등급 4등급 · 순자본비율 2.81% 취약 (비권장)" }
+  ];
+
+  function lookupBranchHealth(silentIfEmpty = false) {
+    const q = (document.getElementById("bName").value || "").trim().replace(/\s+/g, "");
+    if (!q) {
+      if (!silentIfEmpty) {
+        const banner = document.getElementById("verdictBanner");
+        banner.className = "banner warn";
+        banner.textContent = "조회할 지점명을 입력해 주세요. (예: 화성한마음, 문내농협)";
+      }
+      return;
+    }
+    let db = DEFAULT_BRANCH_DB;
+    try {
+      const extra = JSON.parse(localStorage.getItem("health_db_json") || "[]");
+      if (Array.isArray(extra) && extra.length) db = [...extra, ...DEFAULT_BRANCH_DB];
+    } catch {}
+
+    const found = db.find(b => b.name.replace(/\s+/g, "").includes(q) || q.includes(b.name.replace(/\s+/g, "").replace(/신협|농협|수협|새마을금고/g, "")));
+    if (found) {
+      document.getElementById("bSector").value = found.sector;
+      document.getElementById("bGrade").value = String(found.grade);
+      document.getElementById("bBis").value = found.bis;
+      document.getElementById("bNpl").value = found.npl;
+      document.getElementById("bDelinq").value = found.delinq;
+      updateHealthPreview(`${found.name} (${found.asOf}) — ${found.note}`);
+    } else if (!silentIfEmpty) {
+      const badge = document.getElementById("verdictBadge");
+      badge.className = "badge warn";
+      badge.textContent = "공시 미등록";
+      const banner = document.getElementById("verdictBanner");
+      banner.className = "banner warn";
+      banner.textContent = `'${document.getElementById("bName").value.trim()}'은(는) 내장 목록에 아직 없어요. 아래 전자공시 링크에서 숫자를 확인해 '직접 입력'에 넣거나, 피클 앱에서는 AI 검색을 눌러 주세요.`;
+    }
+  }
+
+  document.getElementById("healthLookupBtn").addEventListener("click", () => lookupBranchHealth(false));
+
+  function setTrafficLight(level) {
+    const r = document.getElementById("tlRed");
+    const y = document.getElementById("tlYellow");
+    const g = document.getElementById("tlGreen");
+    const title = document.getElementById("tlTitle");
+    const sub = document.getElementById("tlSub");
+    r.style.background = "#451a1a"; r.style.boxShadow = "none";
+    y.style.background = "#422006"; y.style.boxShadow = "none";
+    g.style.background = "#14532d"; g.style.boxShadow = "none";
+
+    if (level === "ok") {
+      g.style.background = "#22c55e"; g.style.boxShadow = "0 0 10px #22c55e";
+      title.style.color = "#15803d"; title.textContent = "🟢 가입 추천";
+      sub.textContent = "경영등급 2등급 이내 · BIS 8%↑ · 고정이하여신 8%↓ 통과";
+    } else if (level === "warn") {
+      y.style.background = "#facc15"; y.style.boxShadow = "0 0 10px #facc15";
+      title.style.color = "#a16207"; title.textContent = "🟡 주의 · 조건 확인";
+      sub.textContent = "1억 원 예금자보호 한도 내 소액 분산 또는 최신 공시 재확인";
+    } else {
+      r.style.background = "#ef4444"; r.style.boxShadow = "0 0 10px #ef4444";
+      title.style.color = "#b91c1c"; title.textContent = "🔴 가입 비추천";
+      sub.textContent = "경영등급 4~5등급 또는 재무 기준 미달 — 다른 지점 추천";
+    }
+  }
+
+  function updateHealthPreview(extraNote = "") {
+    const grade = parseInt(document.getElementById("bGrade").value, 10);
+    const bis = parseFloat(document.getElementById("bBis").value) || 0;
+    const npl = parseFloat(document.getElementById("bNpl").value) || 0;
+
+    const res = evalHealth(grade, bis, npl);
+    setTrafficLight(res.level);
+    const badge = document.getElementById("verdictBadge");
+    badge.className = `badge ${res.level}`;
+    badge.textContent = res.level === "ok" ? "🟢 가입 추천" : res.level === "warn" ? "🟡 주의" : "🔴 비추천";
+
+    const banner = document.getElementById("verdictBanner");
+    banner.className = `banner ${res.level}`;
+    banner.textContent = extraNote ? `${extraNote}` : res.reasons.join(" · ");
+
+    document.getElementById("vGrade").textContent = `${grade}등급`;
+    document.getElementById("vGradeSub").textContent = grade <= 2 ? "안전" : grade === 3 ? "주의" : "위험";
+    document.getElementById("vBis").textContent = `${bis.toFixed(1)}%`;
+    document.getElementById("vBisSub").textContent = bis >= 10 ? "우량" : bis >= 8 ? "통과" : "미달";
+    document.getElementById("vNpl").textContent = `${npl.toFixed(1)}%`;
+    document.getElementById("vNplSub").textContent = npl <= 5 ? "양호" : npl <= 8 ? "보통" : "위험";
+  }
+
+  ["bSector", "bRate", "bGrade", "bBis", "bNpl", "bDelinq"].forEach(id => {
+    document.getElementById(id).addEventListener("input", () => updateHealthPreview());
+  });
+
+  function getBranches() {
+    try { return JSON.parse(localStorage.getItem("saved_branches") || "[]"); } catch { return []; }
+  }
+  function getPlans() {
+    try { return JSON.parse(localStorage.getItem("saved_plans") || "[]"); } catch { return []; }
+  }
+
+  function renderSaved() {
+    const branches = getBranches();
+    const bCard = document.getElementById("savedBranchesCard");
+    const bList = document.getElementById("branchList");
+    bCard.style.display = branches.length ? "block" : "none";
+    bList.innerHTML = "";
+    branches.forEach((b, idx) => {
+      const res = evalHealth(b.grade, b.bis, b.npl);
+      const div = document.createElement("div");
+      div.className = "branch-item";
+      div.innerHTML = `
+        <div class="branch-head">
+          <span class="branch-name">[${b.sector}] ${b.name} ${b.rate ? `· 연 ${b.rate}%` : ""}</span>
+          <div style="display:flex;align-items:center;gap:6px">
+            <span class="badge ${res.level}">${res.label}</span>
+            <button class="del-btn" data-del-branch="${idx}">삭제</button>
+          </div>
+        </div>
+        <div class="branch-meta">
+          <div>경영등급 <b>${b.grade}등급</b></div>
+          <div>BIS <b>${b.bis}%</b></div>
+          <div>고정이하 <b>${b.npl}%</b></div>
+          <div>연체율 <b>${b.delinq ?? "-"}%</b></div>
+        </div>
+      `;
+      bList.appendChild(div);
+    });
+    bList.querySelectorAll("[data-del-branch]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const arr = getBranches();
+        arr.splice(parseInt(btn.dataset.delBranch, 10), 1);
+        localStorage.setItem("saved_branches", JSON.stringify(arr));
+        renderSaved();
+      });
+    });
+
+    const plans = getPlans();
+    const pCard = document.getElementById("savedPlansCard");
+    const pList = document.getElementById("planList");
+    pCard.style.display = plans.length ? "block" : "none";
+    pList.innerHTML = "";
+    plans.forEach((p, idx) => {
+      const div = document.createElement("div");
+      div.className = "branch-item";
+      div.innerHTML = `
+        <div class="branch-head">
+          <span class="branch-name">${p.method} · 월 ${Math.round(p.monthly/10000)}만 원 (${p.savRate}%)</span>
+          <button class="del-btn" data-del-plan="${idx}">삭제</button>
+        </div>
+        <div style="font-size:12.5px;color:var(--ink-muted)">
+          가입 ${p.startDate} → 만기 ${p.maturityDate} · 예상 세후총이자 <b style="color:var(--mint)">${fmtWon(p.totalNet)}</b>
+          <div style="margin-top:4px">${p.payDates.map(x => `${x.date} (${Math.round(x.amount/10000)}만)`).join(" → ")}</div>
+        </div>
+      `;
+      pList.appendChild(div);
+    });
+    pList.querySelectorAll("[data-del-plan]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const arr = getPlans();
+        arr.splice(parseInt(btn.dataset.delPlan, 10), 1);
+        localStorage.setItem("saved_plans", JSON.stringify(arr));
+        renderSaved();
+      });
+    });
+  }
+
+  document.getElementById("savePlanBtn").addEventListener("click", () => {
+    if (!window.__lastCalc) return;
+    const plans = getPlans();
+    plans.unshift(window.__lastCalc);
+    localStorage.setItem("saved_plans", JSON.stringify(plans.slice(0, 10)));
+    renderSaved();
+  });
+
+  document.getElementById("saveBranchBtn").addEventListener("click", () => {
+    const name = document.getElementById("bName").value.trim();
+    if (!name) { document.getElementById("bName").focus(); return; }
+    const arr = getBranches();
+    arr.unshift({
+      sector: document.getElementById("bSector").value,
+      name,
+      rate: parseFloat(document.getElementById("bRate").value) || null,
+      grade: parseInt(document.getElementById("bGrade").value, 10),
+      bis: parseFloat(document.getElementById("bBis").value) || 0,
+      npl: parseFloat(document.getElementById("bNpl").value) || 0,
+      delinq: parseFloat(document.getElementById("bDelinq").value) || null
+    });
+    localStorage.setItem("saved_branches", JSON.stringify(arr.slice(0, 20)));
+    renderSaved();
+  });
+
+  function renderPortals() {
+    const portals = (window.initialData && window.initialData.portals) || [];
+    const el = document.getElementById("portalList");
+    el.innerHTML = "";
+    portals.forEach(p => {
+      const a = document.createElement("a");
+      a.className = "portal-item";
+      a.href = p.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.innerHTML = `
+        <div>
+          <strong>[${p.sector}] ${p.name}</strong>
+          <small>${p.tip}</small>
+        </div>
+        <span>↗</span>
+      `;
+      el.appendChild(a);
+    });
+  }
+
+  document.getElementById("cmpRunBtn").addEventListener("click", calcCompare);
+  ["cmpPrincipalMan", "cmpMonths", "cmpPrefRate", "cmpADepRate", "cmpBDepRate", "cmpCSavRate", "cmpLoanRate", "cmpLoanDays"].forEach(id => {
+    document.getElementById(id).addEventListener("change", calcCompare);
+  });
+
+  function calcCompare() {
+    const Pman = Math.max(100, parseFloat(document.getElementById("cmpPrincipalMan").value) || 3000);
+    const P = Pman * 10000;
+    const M = Math.max(6, Math.min(60, parseInt(document.getElementById("cmpMonths").value, 10) || 12));
+    const aRate = (parseFloat(document.getElementById("cmpADepRate").value) || 4.5) / 100;
+    const bRate = (parseFloat(document.getElementById("cmpBDepRate").value) || 4.3) / 100;
+    const cRate = (parseFloat(document.getElementById("cmpCSavRate").value) || 5.0) / 100;
+    const loanRate = (parseFloat(document.getElementById("cmpLoanRate").value) || 6.0) / 100;
+    const loanDays = Math.max(1, parseInt(document.getElementById("cmpLoanDays").value, 10) || 1);
+    const tax = parseFloat(document.getElementById("cmpPrefRate").value);
+
+    const years = M / 12;
+    const half = Math.floor(M / 2);          // 예: 12개월이면 6
+    const tail = M - half - 1;               // 예: 12개월이면 5
+    const cashMonths2 = half + 1;            // 2번은 내 돈 (half+1)개월치로 가입 가능
+    const Wman = Math.max(10, Math.floor(Pman / cashMonths2 / 10) * 10 || Math.floor(Pman / cashMonths2));
+    const W = Wman * 10000;
+
+    // 1번: 내 현금 그대로 정기예금
+    const net1 = P * aRate * years * (1 - tax);
+
+    // 2번: (half-1-tail) + 예담대 (내 현금 전체를 half+1회분으로 쪼개서 월 납입액 극대화)
+    const savGross2 = W * (M * (M + 1) / 2) * (cRate / 12);
+    const savNet2 = savGross2 * (1 - tax);
+    const loanAmt2 = W * tail;
+    const loanCost2 = loanAmt2 * loanRate * (loanDays / 365);
+    const net2 = savNet2 - loanCost2;
+    const ownCash2 = W * cashMonths2;
+    const extraCash2 = Math.max(0, P - ownCash2);
+
+    // 3번: 1회차 W 넣고, half개월치(W*half)를 half개월 예금에 굴린 뒤 중도 납입 + 나머지 tail개월치 예담대
+    const parkPrincipal3 = W * half;
+    const depNet3 = parkPrincipal3 * bRate * (half / 12) * (1 - tax);
+    const net3 = savNet2 + depNet3 - loanCost2;
+    const ownCash3 = W + parkPrincipal3;
+
+    const items = [
+      {
+        num: 1,
+        title: `1번 · 그냥 예금 (${Pman.toLocaleString()}만 원 한 번에)`,
+        net: net1,
+        example: `내 돈 ${Pman.toLocaleString()}만 원을 연 ${(aRate*100).toFixed(1)}% 예금에 ${M}개월 그냥 넣어둠`,
+        detail: `신경 쓸 거 0개 · 세후 총이자 ${fmtWon(net1)}`
+      },
+      {
+        num: 2,
+        title: `2번 · ${half}-1-${tail} 적금 + 막판 대출`,
+        net: net2,
+        example: `월 ${Wman.toLocaleString()}만 원짜리 ${M}개월 적금(연 ${(cRate*100).toFixed(1)}%) 가입 → 처음에 ${half}달치(${(Wman*half).toLocaleString()}만) 넣고, ${half+1}달째에 1달치(${Wman.toLocaleString()}만) 넣고, 만기 전날 나머지 ${tail}달치(${(Wman*tail).toLocaleString()}만)는 은행 대출로 메꿈`,
+        detail: `내 현금 ${Math.round(ownCash2/10000).toLocaleString()}만 원 사용${extraCash2 >= 10000 ? ` (남는 ${Math.round(extraCash2/10000).toLocaleString()}만 여유)` : ""} · 대출이자 약 ${fmtWon(loanCost2)} 뺀 순이자 ${fmtWon(net2)}`
+      },
+      {
+        num: 3,
+        title: `3번 · 1-${half}-${tail} 예금 돌리고 적금 + 막판 대출`,
+        net: net3,
+        example: `처음엔 적금 1달치(${Wman.toLocaleString()}만)만 넣고, 남은 ${(Wman*half).toLocaleString()}만 원은 ${half}개월 예금(연 ${(bRate*100).toFixed(1)}%)으로 이자 먼저 챙긴 뒤 → ${half}개월 후 예금 찾아서 적금 ${half}달치 한 번에 납입 + 만기 전날 ${tail}달치는 대출`,
+        detail: `적금 + 예금 이자 둘 다 먹기! 내 현금 ${Math.round(ownCash3/10000).toLocaleString()}만 원으로 순이자 ${fmtWon(net3)}`
+      }
+    ];
+
+    const best = [...items].sort((a, b) => b.net - a.net)[0];
+    const wBadge = document.getElementById("cmpWinnerBadge");
+    wBadge.className = "badge ok";
+    wBadge.textContent = `${best.num}번 최고 수익`;
+
+    const wrap = document.getElementById("cmpCards");
+    wrap.innerHTML = items.map(it => {
+      const isBest = it.num === best.num;
+      return `
+        <div style="border:${isBest ? "2px solid var(--accent)" : "1px solid var(--border)"};border-radius:12px;padding:12px 14px;background:${isBest ? "#f2fbf8" : "#fff"}">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+            <strong style="font-size:14px">${it.title}</strong>
+            <span class="mono" style="font-size:16px;font-weight:800;color:${isBest ? "var(--accent-deep)" : "var(--ink)"}">${fmtWon(it.net)}</span>
+          </div>
+          <div style="font-size:12.5px;line-height:1.55;margin-bottom:4px">📌 <b>예시:</b> ${it.example}</div>
+          <div style="font-size:12px;color:var(--ink-muted)">${it.detail}${isBest ? ` · <b>1번보다 +${fmtWon(it.net - net1)} 더 받음!</b>` : ""}</div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  const DEFAULT_SPECIAL_RATES = [
+    {
+      id: "munnae-nh-2612",
+      name: "문내농협 정기적금 특판",
+      branch: "문내농협 (농축협)",
+      type: "적금",
+      rate: "연 5.10%",
+      term: "12개월",
+      monthsList: [12],
+      channel: "비대면 (NH콕뱅크)",
+      limit: "월 30~50만 원 · 총 10억/100좌",
+      condition: "가입대상 제한 없음 · 한도 소진 시 조기 마감 (~12/31)",
+      grade: "1등급",
+      gradeLevel: "safe",
+      status: "open"
+    },
+    {
+      id: "samcheonpo-sh-2612",
+      name: "삼천포수협 Sh얼쑤적금",
+      branch: "삼천포수협 (회원수협)",
+      type: "적금",
+      rate: "연 5.10%",
+      term: "12개월",
+      monthsList: [12],
+      channel: "비대면 (수협파트너뱅크)",
+      limit: "월 1~300만 원",
+      condition: "기본 2.8% + 특판 2.2% + 마케팅 동의 0.1% (~2027/01/06)",
+      grade: "2등급",
+      gradeLevel: "safe",
+      status: "open"
+    },
+    {
+      id: "moseulpo-sh-2612",
+      name: "모슬포수협 Sh얼쑤적금",
+      branch: "모슬포수협 (회원수협)",
+      type: "적금",
+      rate: "연 5.10%",
+      term: "12개월",
+      monthsList: [12],
+      channel: "비대면 (수협파트너뱅크)",
+      limit: "월 1~300만 원",
+      condition: "기본 4.0% + 특판 1.0% + 마케팅 동의 0.1% (~2027/01/06)",
+      grade: "2~3등급(확인필요)",
+      gradeLevel: "warn",
+      status: "open"
+    },
+    {
+      id: "dorim-cu-2612",
+      name: "도림신협 e-파란적금",
+      branch: "도림신협 (서울 영등포)",
+      type: "적금",
+      rate: "연 5.00%",
+      term: "12개월",
+      monthsList: [12],
+      channel: "비대면 (신협ON뱅크)",
+      limit: "월 50만 원 기준 공시",
+      condition: "12/14 공시 기준 · 조기 소진 여부 확인 필요",
+      grade: "3등급 주의",
+      gradeLevel: "warn",
+      status: "open"
+    },
+    {
+      id: "jeonju-nh-2612",
+      name: "전주농협 정기적금",
+      branch: "전주농협 (전북 전주)",
+      type: "적금",
+      rate: "연 4.80%",
+      term: "12개월",
+      monthsList: [12],
+      channel: "비대면 (NH콕뱅크)",
+      limit: "온라인 가입 가능",
+      condition: "12/14 공시 기준 농축협 상위 금리 (순자본 6.88%)",
+      grade: "1등급",
+      gradeLevel: "safe",
+      status: "open"
+    },
+    {
+      id: "hwaseong-cu-2612",
+      name: "화성한마음신협 정기예금",
+      branch: "화성한마음신협 (신협)",
+      type: "예금",
+      rate: "연 4.50%",
+      term: "6개월 / 10개월",
+      monthsList: [6, 10],
+      channel: "방문 / 비대면 확인",
+      limit: "한도 소진 시 종료",
+      condition: "2026.06 공시 양호 · 6개월 병행 예금 활용 주목",
+      grade: "2등급",
+      gradeLevel: "safe",
+      status: "open"
+    },
+    {
+      id: "gwangju-9m-2612",
+      name: "광주은행 58년 동행 더드림 예금",
+      branch: "광주은행 (1금융권)",
+      type: "예금",
+      rate: "연 4.05%",
+      term: "9개월 (12개월 4.0%)",
+      monthsList: [9],
+      channel: "비대면 (광주와뱅크)",
+      limit: "5,000억 한도 (~12/31)",
+      condition: "12개월보다 9개월 금리가 더 높은 단기 역전 특판",
+      grade: "1금융권",
+      gradeLevel: "safe",
+      status: "open"
+    },
+    {
+      id: "woori-vip-6m-2612",
+      name: "우리은행 우리VIP 정기예금",
+      branch: "우리은행 (1금융권)",
+      type: "예금",
+      rate: "연 4.00%",
+      term: "6개월 / 13개월",
+      monthsList: [6, 13],
+      channel: "비대면 / 영업점",
+      limit: "1억 ~ 3억 원 (3조 한도)",
+      condition: "카드·급여이체 조건 없는 단기 4% 목돈 예치용",
+      grade: "1금융권",
+      gradeLevel: "safe",
+      status: "open"
+    },
+    {
+      id: "mg-dongjak-6m-2612",
+      name: "MG동작새마을금고 정기예금",
+      branch: "MG동작새마을금고",
+      type: "예금",
+      rate: "연 4.00%",
+      term: "6개월",
+      monthsList: [6],
+      channel: "비대면 (MG더뱅킹)",
+      limit: "한도 소진 시 종료",
+      condition: "앱 비대면 가입 가능 · 6개월 단기 회전용",
+      grade: "공시 확인",
+      gradeLevel: "neutral",
+      status: "open"
+    },
+    {
+      id: "songdo-cu-2612",
+      name: "송도신협(부산) 유니온정기예금",
+      branch: "송도신협 (부산)",
+      type: "예금",
+      rate: "연 4.50%",
+      term: "12개월",
+      monthsList: [12],
+      channel: "방문 / 비대면 확인",
+      limit: "예금자보호 1억 내 주의",
+      condition: "경영실태평가 3등급이므로 건전성 유의",
+      grade: "3등급 주의",
+      gradeLevel: "warn",
+      status: "open"
+    },
+    {
+      id: "daon-cu-2612",
+      name: "다온신협 유니온정기예탁금",
+      branch: "다온신협 (신협)",
+      type: "예금",
+      rate: "연 4.40%",
+      term: "13개월 (12개월 4.1%)",
+      monthsList: [12, 13],
+      channel: "비대면 (신협ON뱅크)",
+      limit: "30만 원 이상 무제한 · 총 50억",
+      condition: "13개월 선택 시 4.4% · 2025.12 공시 4등급 주의!",
+      grade: "4등급 위험",
+      gradeLevel: "danger",
+      status: "open"
+    },
+    {
+      id: "dongyang-sb-2612",
+      name: "동양저축은행 정기예금",
+      branch: "동양저축은행 (저축은행)",
+      type: "예금",
+      rate: "연 4.35%",
+      term: "12개월",
+      monthsList: [12],
+      channel: "비대면 (앱/인터넷)",
+      limit: "우대조건 없음 · 복리",
+      condition: "조건 없이 4.35% · 단 저율과세(1.4%) 대상 아님",
+      grade: "저축은행(BIS)",
+      gradeLevel: "neutral",
+      status: "open"
+    }
+  ];
+
+  let specialFilter = "all";
+  let specialTerm = "all";
+  document.querySelectorAll("#specialFilterSeg button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#specialFilterSeg button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      specialFilter = btn.dataset.filter;
+      renderSpecialRates();
+    });
+  });
+  document.querySelectorAll("#specialTermSeg button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#specialTermSeg button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      specialTerm = btn.dataset.term;
+      renderSpecialRates();
+    });
+  });
+
+  function matchTerm(item, termKey) {
+    if (termKey === "all") return true;
+    const ms = Array.isArray(item.monthsList) && item.monthsList.length ? item.monthsList : [12];
+    if (termKey === "short") return ms.some(m => m <= 6);
+    if (termKey === "mid") return ms.some(m => m >= 6 && m <= 12);
+    if (termKey === "long") return ms.some(m => m >= 13);
+    return true;
+  }
+
+  function renderSpecialRates() {
+    const updatedAt = localStorage.getItem("special_updated_at") || "2026-12-14 16:50 KST";
+    document.getElementById("specialUpdatedBadge").textContent = updatedAt;
+
+    let list = DEFAULT_SPECIAL_RATES;
+    try {
+      const raw = localStorage.getItem("special_rates_json");
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) list = parsed;
+      }
+    } catch (e) {}
+
+    const filtered = list
+      .filter(item => {
+        if (specialFilter === "open" && item.status === "closed") return false;
+        if (specialFilter === "safe" && (item.status === "closed" || item.gradeLevel !== "safe")) return false;
+        if ((specialFilter === "적금" || specialFilter === "예금") && item.type !== specialFilter) return false;
+        return matchTerm(item, specialTerm);
+      })
+      .sort((a, b) => (a.status === "closed" ? 1 : 0) - (b.status === "closed" ? 1 : 0));
+
+    const el = document.getElementById("specialRateList");
+    if (!filtered.length) {
+      el.innerHTML = `<div class="banner warn">조건에 맞는 특판 상품이 없습니다.</div>`;
+      return;
+    }
+
+    el.innerHTML = filtered.map(item => {
+      const isClosed = item.status === "closed";
+      const badgeClass = isClosed ? "danger" : "ok";
+      const badgeText = isClosed ? "마감" : "진행중";
+      const typeColor = item.type === "적금" ? "#0f766e" : "#1d4ed8";
+      const gClass = item.gradeLevel === "safe" ? "ok" : item.gradeLevel === "danger" ? "danger" : item.gradeLevel === "warn" ? "warn" : "";
+      const tlIcon = item.gradeLevel === "safe" ? "🟢" : item.gradeLevel === "danger" ? "🔴" : item.gradeLevel === "warn" ? "🟡" : "⚪";
+      const gradeHtml = item.grade ? `<span class="badge ${gClass}" style="margin-left:4px">${tlIcon} ${item.grade}</span>` : "";
+      return `
+        <div style="border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:${isClosed ? "#f4f6f8" : "var(--surface-soft)"};opacity:${isClosed ? "0.62" : "1"}">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px">
+            <div>
+              <span style="display:inline-block;font-size:11px;font-weight:700;color:#fff;background:${isClosed ? "#64748b" : typeColor};padding:2px 7px;border-radius:999px;margin-right:4px">${item.type}</span>
+              <strong style="font-size:14.5px;${isClosed ? "text-decoration:line-through;" : ""}">${item.name}</strong>
+              ${gradeHtml}
+              <div style="font-size:12px;color:var(--ink-muted);margin-top:3px">${item.branch} · ${item.term} · ${item.channel}</div>
+            </div>
+            <div style="text-align:right;flex-shrink:0">
+              <div class="mono" style="font-size:16px;font-weight:800;color:${isClosed ? "var(--ink-muted)" : "var(--accent-deep)"}">${item.rate}</div>
+              <span class="badge ${badgeClass}" style="margin-top:3px;display:inline-block">${badgeText}</span>
+            </div>
+          </div>
+          <div style="font-size:12.5px;color:var(--ink-muted);line-height:1.5">
+            • <b>한도:</b> ${item.limit || "-"}<br/>
+            • <b>참고:</b> ${item.condition || "-"}
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  const bNameInput = document.getElementById("bName");
+  const savedHealthQ = localStorage.getItem("health_query_branch");
+  if (savedHealthQ) bNameInput.value = savedHealthQ;
+  bNameInput.addEventListener("input", e => {
+    localStorage.setItem("health_query_branch", e.target.value.trim());
+  });
+
+  renderSectors();
+  renderSpecialRates();
+  calcAll();
+  calcCompare();
+  updateHealthPreview();
+  if (savedHealthQ) lookupBranchHealth(true);
+  renderSaved();
+  renderPortals();
+</script>
+</body>
+</html>
