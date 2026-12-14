@@ -30,7 +30,7 @@ function applyDealToCalc(rate, kind){
 </script>
 <title>제2금융권 특판 · 선납이연 계산기</title>
 <meta name="description" content="제2금융권 고금리 특판 리스트, 선납이연 이자 비교 계산기, 지점 안전 신호등 판정까지 한 번에 확인하는 실전 저축 도구" />
-<meta name="theme-color" content="#FFF3C4" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#150E08" media="(prefers-color-scheme: dark)" />
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
 <style>
@@ -477,105 +477,93 @@ function applyDealToCalc(rate, kind){
   }
 
 
-  /* 머니볼그라운드 공홈 개편 디자인 토큰 — 도토리 브라운 + 버터크림 룩북 톤 */
+
+  /* 세부 메뉴(정보·도구)용 정돈된 라이트 톤 + 차분한 도토리 브라운 포인트 */
   :root {
-    --bg: #FFF3C4 !important;
-    --surface: #FFFDF7 !important;
-    --surface-soft: #FFF6D8 !important;
-    --ink: #3A2214 !important;
-    --body: #4A3728 !important;
-    --muted: #7C6350 !important;
-    --line: rgba(58,34,20,.15) !important;
-    --line-strong: rgba(58,34,20,.28) !important;
+    --bg: #FAFAFA !important;
+    --surface: #FFFFFF !important;
+    --surface-soft: #F5F2EE !important;
+    --ink: #221810 !important;
+    --body: #3A2E25 !important;
+    --muted: #6E6259 !important;
+    --line: rgba(58,34,20,.11) !important;
+    --line-strong: rgba(58,34,20,.18) !important;
     --brand: #5C3A21 !important;
     --brand-dark: #3A2214 !important;
-    --brand-soft: #FFF6D8 !important;
-    --gold: #FDE067 !important;
+    --brand-soft: #F7F3EE !important;
+    --gold: #D99B16 !important;
     --gold-deep: #9B6B14 !important;
-    --on-gold: #3A2214 !important;
-    --wave-bdr: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20400%20200%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M4.6%209.6Q4.5%204.5%209.6%204.9Q14.6%205.2%2019.6%205.5Q24.6%205.8%2029.6%205.4Q34.6%205.0%2039.6%204.1Q44.6%203.2%2049.7%203.3Q54.7%203.4%2059.7%204.9Q64.7%206.4%2069.7%205.8Q74.7%205.1%2079.7%205.0Q84.7%204.9%2089.7%203.4Q94.8%202.0%2099.8%203.8Q104.8%205.5%20109.8%205.5Q114.8%205.4%20119.8%205.6Q124.8%205.8%20129.8%204.3Q134.8%202.7%20139.9%203.1Q144.9%203.6%20149.9%204.6Q154.9%205.6%20159.9%205.6Q164.9%205.7%20169.9%205.2Q174.9%204.7%20180.0%203.5Q185.0%202.2%20190.0%203.7Q195.0%205.2%20200.0%205.1Q205.0%205.1%20210.0%205.8Q215.0%206.4%20220.0%204.5Q225.1%202.6%20230.1%203.3Q235.1%204.0%20240.1%204.3Q245.1%204.6%20250.1%205.5Q255.1%206.5%20260.1%205.5Q265.1%204.5%20270.2%203.6Q275.2%202.7%20280.2%203.6Q285.2%204.5%20290.2%204.9Q295.2%205.2%20300.2%205.9Q305.2%206.6%20310.3%204.7Q315.3%202.7%20320.3%203.4Q325.3%204.1%20330.3%204.0Q335.3%203.9%20340.3%205.5Q345.3%207.0%20350.3%205.6Q355.4%204.3%20360.4%203.8Q365.4%203.4%20370.4%203.5Q375.4%203.6%20380.4%204.4Q385.4%205.2%20390.4%204.9Q395.4%204.5%20395.9%209.6Q396.3%2014.6%20396.2%2019.6Q396.1%2024.6%20396.3%2029.7Q396.4%2034.7%20394.6%2039.7Q392.9%2044.7%20394.4%2049.8Q395.9%2054.8%20396.0%2059.8Q396.0%2064.8%20396.6%2069.9Q397.2%2074.9%20395.7%2079.9Q394.1%2084.9%20394.1%2090.0Q394.1%2095.0%20395.0%20100.0Q395.8%20105.0%20396.3%20110.0Q396.8%20115.1%20396.5%20120.1Q396.2%20125.1%20394.7%20130.1Q393.2%20135.2%20394.3%20140.2Q395.4%20145.2%20395.6%20150.2Q395.7%20155.3%20396.7%20160.3Q397.8%20165.3%20395.8%20170.3Q393.9%20175.4%20394.4%20180.4Q395.0%20185.4%20395.2%20190.4Q395.4%20195.4%20390.4%20196.1Q385.4%20196.7%20380.4%20196.3Q375.4%20195.9%20370.4%20194.9Q365.4%20193.9%20360.4%20194.4Q355.4%20194.8%20350.3%20195.3Q345.3%20195.8%20340.3%20196.8Q335.3%20197.8%20330.3%20196.0Q325.3%20194.1%20320.3%20194.5Q315.3%20194.9%20310.3%20194.5Q305.2%20194.2%20300.2%20196.0Q295.2%20197.9%20290.2%20196.7Q285.2%20195.6%20280.2%20195.2Q275.2%20194.8%20270.2%20194.4Q265.1%20194.0%20260.1%20195.0Q255.1%20196.0%20250.1%20196.7Q245.1%20197.3%20240.1%20196.1Q235.1%20194.9%20230.1%20194.7Q225.1%20194.5%20220.0%20194.2Q215.0%20193.9%20210.0%20195.8Q205.0%20197.7%20200.0%20196.6Q195.0%20195.5%20190.0%20195.4Q185.0%20195.3%20180.0%20194.3Q174.9%20193.3%20169.9%20194.8Q164.9%20196.2%20159.9%20196.5Q154.9%20196.7%20149.9%20196.2Q144.9%20195.7%20139.9%20195.0Q134.9%20194.3%20129.8%20194.1Q124.8%20194.0%20119.8%20195.6Q114.8%20197.3%20109.8%20196.6Q104.8%20195.9%2099.8%20195.9Q94.8%20195.9%2089.7%20194.4Q84.7%20193.0%2079.7%20194.7Q74.7%20196.5%2069.7%20196.3Q64.7%20196.2%2059.7%20196.4Q54.7%20196.6%2049.7%20195.2Q44.6%20193.7%2039.6%20194.1Q34.6%20194.5%2029.6%20195.5Q24.6%20196.6%2019.6%20196.3Q14.6%20196.1%209.6%20195.8Q4.5%20195.4%205.3%20190.4Q6.1%20185.4%205.0%20180.4Q4.0%20175.4%204.0%20170.3Q4.1%20165.3%203.4%20160.3Q2.7%20155.3%204.6%20150.2Q6.6%20145.2%205.9%20140.2Q5.3%20135.2%204.9%20130.1Q4.4%20125.1%203.6%20120.1Q2.8%20115.1%203.6%20110.0Q4.5%20105.0%205.4%20100.0Q6.3%2095.0%205.5%2090.0Q4.6%2084.9%204.2%2079.9Q3.9%2074.9%203.2%2069.9Q2.5%2064.8%204.5%2059.8Q6.4%2054.8%205.8%2049.8Q5.1%2044.7%205.1%2039.7Q5.0%2034.7%203.6%2029.7Q2.1%2024.6%203.4%2019.6Q4.7%2014.6%204.6%209.6Z%27%20fill%3D%27none%27%20stroke%3D%27%233A2214%27%20stroke-width%3D%272.2%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%20vector-effect%3D%27non-scaling-stroke%27%2F%3E%3C%2Fsvg%3E");
+    --on-gold: #241A00 !important;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #150E08 !important;
-      --surface: #251B11 !important;
-      --surface-soft: #2D2114 !important;
-      --ink: #F6E8D6 !important;
-      --body: #E7D6C2 !important;
-      --muted: #B49B82 !important;
-      --line: rgba(246,232,214,.15) !important;
-      --line-strong: rgba(246,232,214,.3) !important;
-      --brand: #FDE067 !important;
-      --brand-dark: #F6E8D6 !important;
-      --brand-soft: #2D2114 !important;
-      --on-gold: #2A1A0E !important;
+      --bg: #141210 !important;
+      --surface: #1D1916 !important;
+      --surface-soft: #26201C !important;
+      --ink: #F2ECE4 !important;
+      --body: #DDD4CA !important;
+      --muted: #A69A8E !important;
+      --line: rgba(242,236,228,.12) !important;
+      --line-strong: rgba(242,236,228,.22) !important;
+      --brand: #C89B6E !important;
+      --brand-dark: #F2ECE4 !important;
+      --brand-soft: #26201C !important;
+      --on-gold: #1D1916 !important;
     }
-    body { background: #150E08 !important; color: #E7D6C2 !important; }
-    header.hero { background: #251B11 !important; color: #F6E8D6 !important; border-color: rgba(246,232,214,.25) !important; }
-    header.hero h1 { color: #F6E8D6 !important; }
-    header.hero p { color: #B49B82 !important; }
-    .tabs { background: #2D2114 !important; border-color: rgba(246,232,214,.2) !important; }
-    .tab-btn { color: #B49B82 !important; }
-    .tab-btn.active { background: #FDE067 !important; color: #2A1A0E !important; }
-    .btn-primary, button.btn-primary { background: #FDE067 !important; color: #2A1A0E !important; }
-    .card { background: #251B11 !important; border-color: rgba(246,232,214,.22) !important; }
-    .kpi.win { background: #2D2114 !important; border-color: #FDE067 !important; }
-    th { background: #2D2114 !important; color: #F6E8D6 !important; }
+    body { background: #141210 !important; color: #DDD4CA !important; }
+    .wrap { background: #141210 !important; border: 0 !important; }
+    header.hero { background: #1D1916 !important; color: #F2ECE4 !important; border-color: rgba(242,236,228,.16) !important; }
+    .card { background: #1D1916 !important; border-color: rgba(242,236,228,.14) !important; }
+    .tabs { background: #26201C !important; border-color: rgba(242,236,228,.16) !important; }
+    .tab-btn { color: #A69A8E !important; }
+    .tab-btn.active { background: #5C3A21 !important; color: #FFFFFF !important; }
+    .btn-primary, button.btn-primary { background: #8C5832 !important; color: #FFFFFF !important; }
+    .kpi.win { background: #26201C !important; border-color: #C89B6E !important; }
+    th { background: #26201C !important; color: #F2ECE4 !important; }
   }
   body {
     background: var(--bg) !important;
     color: var(--body) !important;
     font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif !important;
   }
-  .wrap { background: #FFFBF0; min-height: 100vh; padding-top: 14px; border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
-  @media (prefers-color-scheme: dark) { .wrap { background: #1C1309; } }
+  .wrap { background: transparent; min-height: 100vh; padding-top: 14px; border: 0; }
   header.hero {
     background: var(--surface) !important;
     color: var(--ink) !important;
-    border: 2px solid var(--ink) !important;
-    border-radius: 18px !important;
-    box-shadow: 4px 4px 0 rgba(58,34,20,.14) !important;
-    position: relative;
-  }
-  header.hero::after {
-    content: "";
-    position: absolute;
-    inset: -2px;
-    border-radius: 18px;
-    background-image: var(--wave-bdr);
-    background-size: 100% 100%;
-    pointer-events: none;
-    opacity: .65;
+    border: 1px solid var(--line-strong) !important;
+    border-top: 3px solid #5C3A21 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 2px 10px rgba(34,24,16,.04) !important;
   }
   header.hero h1 { color: var(--ink) !important; }
   header.hero p { color: var(--muted) !important; }
   .card {
     background: var(--surface) !important;
-    border: 1.5px solid var(--line-strong) !important;
-    border-radius: 16px !important;
-    box-shadow: 0 12px 22px -18px rgba(58,34,20,.45) !important;
+    border: 1px solid var(--line-strong) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 2px 8px rgba(34,24,16,.03) !important;
   }
   .card-title { color: var(--ink) !important; }
-  .tabs { background: var(--surface-soft) !important; border: 1.5px solid var(--line-strong) !important; padding: 5px !important; border-radius: 12px !important; }
+  .tabs { background: var(--surface-soft) !important; border: 1px solid var(--line) !important; padding: 4px !important; border-radius: 11px !important; }
   .tab-btn { color: var(--muted) !important; background: transparent !important; font-weight: 700 !important; }
-  .tab-btn.active { background: var(--ink) !important; color: var(--gold) !important; box-shadow: 0 2px 8px rgba(58,34,20,.2) !important; }
-  .btn-primary, button.btn-primary { background: #5C3A21 !important; color: #FFF7E6 !important; border: 1.5px solid #3A2214 !important; }
-  .btn-gold { background: #FDE067 !important; color: #3A2214 !important; border: 1.5px solid #3A2214 !important; font-weight: 800 !important; }
-  .btn-outline { border-color: var(--line-strong) !important; color: var(--ink) !important; background: var(--surface) !important; }
-  .step-num { background: #3A2214 !important; color: #FDE067 !important; }
-  .badge { background: #FFF6D8 !important; color: #5C3A21 !important; border: 1px solid rgba(58,34,20,.25) !important; }
-  .kpi { border-color: var(--line-strong) !important; background: var(--surface) !important; }
-  .kpi.win { background: #FFF6D8 !important; border: 2px solid #8C5832 !important; box-shadow: 3px 3px 0 rgba(58,34,20,.15) !important; }
-  th { background: #FFF6D8 !important; color: #3A2214 !important; border-bottom: 1.5px solid var(--line-strong) !important; }
-  .chip { border-color: var(--line-strong) !important; color: var(--ink) !important; background: var(--surface) !important; }
-  .chip.active { background: #3A2214 !important; color: #FDE067 !important; border-color: #3A2214 !important; }
+  .tab-btn.active { background: #5C3A21 !important; color: #FFFFFF !important; box-shadow: 0 1px 4px rgba(58,34,20,.18) !important; }
+  .btn-primary, button.btn-primary { background: #5C3A21 !important; color: #FFFFFF !important; border: 1px solid #4A2E1A !important; }
+  .btn-gold { background: #5C3A21 !important; color: #FFFFFF !important; border: 1px solid #4A2E1A !important; font-weight: 700 !important; }
+  .btn-outline { border-color: var(--line-strong) !important; color: var(--brand-dark) !important; background: var(--surface) !important; }
+  .step-num { background: #5C3A21 !important; color: #FFFFFF !important; }
+  .badge { background: #F7F3EE !important; color: #5C3A21 !important; border: 1px solid rgba(92,58,33,.2) !important; }
+  .kpi { border: 1px solid var(--line-strong) !important; background: var(--surface) !important; }
+  .kpi.win { background: #FAF7F2 !important; border: 1.5px solid #5C3A21 !important; box-shadow: none !important; }
+  th { background: #F5F2EE !important; color: #221810 !important; border-bottom: 1px solid var(--line-strong) !important; }
+  .chip { border: 1px solid var(--line-strong) !important; color: var(--ink) !important; background: var(--surface) !important; }
+  .chip.active { background: #5C3A21 !important; color: #FFFFFF !important; border-color: #5C3A21 !important; }
 
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="hero">
-    <div style="display:inline-block;font-size:11px;font-weight:700;color:#5C3A21;background:#FDE067;border:1px solid #3A2214;padding:3px 9px;border-radius:999px;margin-bottom:8px">실전 예적금 · 선납이연 툴</div>
+    <div style="display:inline-block;font-size:11px;font-weight:700;color:#5C3A21;background:#F7F3EE;border:1px solid rgba(92,58,33,.22);padding:3px 9px;border-radius:999px;margin-bottom:8px">실전 예적금 · 선납이연 툴</div>
     <h1>제2금융권 특판 · 선납이연 계산기</h1>
     <p>가진 현금으로 예금만 들기 아깝다면? 내 자금에 딱 맞는 선납이연 이자 비교부터 오늘의 특판, 지점 안전 신호등까지 한 번에 확인하세요.</p>
     <div class="tabs" role="tablist">
@@ -609,7 +597,7 @@ function applyDealToCalc(rate, kind){
         <div class="step-box">
           <span class="step-num">2순위</span>
           <h3>🏷️ 저율과세 3,000만 원 채우기</h3>
-          <p>전 상호금융 합산 3천 한도 우선 채우기 (2026년 <strong>1.4%</strong> · 7천 초과 <strong>5.9%</strong>)</p>
+          <p>전 상호금융 합산 3천 한도 우선 채우기 (총급여 7천·종소 6천 이하 <strong>1.4%</strong> · 초과자 2026년 <strong>5.9%</strong> / 2027년~ <strong>9.5%</strong>)</p>
         </div>
         <div class="step-box">
           <span class="step-num">3순위</span>
@@ -642,13 +630,14 @@ function applyDealToCalc(rate, kind){
     <div class="card">
       <h2 class="card-title">📌 2026년 핵심 체크 2가지</h2>
       <div class="banner ok">💡 <strong>한도 통합:</strong> 수협·신협·농축협·새마을금고·산림조합 모두 합쳐 <strong>1인당 원금 3,000만 원</strong>까지 저율과세 적용.</div>
+      <div class="banner ok" style="margin-top:8px">🏷️ <strong>세금우대 세율 (조세특례제한법 제89조의3 · 2026~2027년):</strong><br>• <strong>1.4% (비과세·농특세 1.4%)</strong>: 직전 연도 총급여 7,000만 원 이하(근로자) 또는 종합소득금액 6,000만 원 이하(사업·프리랜서, 소득확인증명서 제출 시) 또는 농·수협·산림조합 조합원 (~2028년 가입분)<br>• <strong>5.9% (분리과세 5% + 농특세 0.9%)</strong>: 위 소득 기준 초과자의 <strong>2026년 가입분</strong><br>• <strong>9.5% (분리과세 9% + 농특세 0.5%)</strong>: 위 소득 기준 초과자의 <strong>2027년 가입분부터</strong> (연도별 단계 상향)</div>
       <div class="banner warn">⚠️ <strong>출자금 주의:</strong> 조합원 출자금(1천~수만 원)은 <strong>예금자보호 제외</strong> · 세금우대 목적이면 최소 1좌만 납입.</div>
     </div>
   </section>
 
   <!-- TAB 2: 선납이연 계산기 -->
   <section id="tab-calc" class="panel active">
-    <div class="card" style="background:#FFF6D8;border-color:rgba(140,88,50,.45)">
+    <div class="card" style="background:#FAF7F2;border-color:rgba(92,58,33,.22)">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
         <div style="flex:1;min-width:220px">
           <div style="font-size:13.5px;font-weight:800;color:#3A2214;margin-bottom:3px">💡 선납이연, 딱 한 줄로 이해하기</div>
@@ -699,8 +688,9 @@ function applyDealToCalc(rate, kind){
           <div class="field">
             <label>세금 유형</label>
             <select id="cmpPrefRate">
-              <option value="0.014" selected>저율과세 1.4% (7천 이하)</option>
-              <option value="0.059">저율과세 5.9% (7천 초과)</option>
+              <option value="0.014" selected>비과세·농특세 1.4% (총급여 7천/종소 6천 이하)</option>
+              <option value="0.059">분리과세 5.9% (초과자 · 2026년)</option>
+              <option value="0.095">분리과세 9.5% (초과자 · 2027년~)</option>
               <option value="0.154">일반과세 15.4%</option>
               <option value="0">비과세 0%</option>
             </select>
@@ -761,10 +751,11 @@ function applyDealToCalc(rate, kind){
         </div>
 
         <div class="field">
-          <label>이자 과세 유형 (2026년 기준)</label>
+          <label>이자 과세 유형 (조특법 제89조의3)</label>
           <div class="seg-2" id="taxSeg">
-            <button type="button" data-val="0.014" class="active">저율 1.4% (7천 이하)</button>
-            <button type="button" data-val="0.059">저율 5.9% (7천 초과)</button>
+            <button type="button" data-val="0.014" class="active">비과세 1.4% (7천/6천 이하)</button>
+            <button type="button" data-val="0.059">분리 5.9% (초과·2026년)</button>
+            <button type="button" data-val="0.095">분리 9.5% (초과·2027년~)</button>
             <button type="button" data-val="0.154">일반과세 15.4%</button>
             <button type="button" data-val="0">비과세 0%</button>
           </div>
@@ -1238,7 +1229,7 @@ function applyDealToCalc(rate, kind){
       tBanner.textContent = `✅ 세전 금융소득 합계 ${fmtWon(combinedFinIncome)} — 연 2,000만 원(종합과세)·1,000만 원(건보료) 기준 모두 여유 있어요.`;
     }
 
-    const taxNames = { "0.014": "저율 1.4%", "0.059": "저율 5.9%", "0.154": "일반 15.4%", "0": "비과세 0%" };
+    const taxNames = { "0.014": "비과세 1.4%", "0.059": "분리 5.9%", "0.095": "분리 9.5%", "0.154": "일반 15.4%", "0": "비과세 0%" };
     document.getElementById("kpiPrincipal").textContent = fmtWon(principal);
     document.getElementById("kpiOwnCash").textContent = `필요 자금 ${fmtWon(ownCash)}`;
     document.getElementById("kpiSavInt").textContent = fmtWon(savNet);
