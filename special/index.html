@@ -1768,6 +1768,51 @@ function applyDealToCalc(rate, kind){
 
   const DEFAULT_SPECIAL_RATES = [
     {
+      id: "hadong-geumo-nh-2612",
+      name: "하동금오농협 정기적금 특판",
+      branch: "하동금오농협 (농축협)",
+      type: "적금",
+      rate: "연 5.10%",
+      term: "12개월",
+      monthsList: [12],
+      channel: "비대면 (NH콕뱅크)",
+      limit: "월 10만~1,000만 원 (1인 10계좌 · 총 30억)",
+      condition: "12/14~12/24 판매 · 가입제한 없음 · 클린뱅크 금메달",
+      grade: "1등급",
+      gradeLevel: "safe",
+      status: "open"
+    },
+    {
+      id: "myeolchi-sh-2612",
+      name: "멸치권현망수협 Sh얼쑤적금",
+      branch: "멸치권현망수협 (회원수협)",
+      type: "적금",
+      rate: "연 5.10%",
+      term: "12개월",
+      monthsList: [12],
+      channel: "비대면 (수협파트너뱅크)",
+      limit: "월 1~300만 원",
+      condition: "기본 3.4% + 특판 1.6% + 마케팅 동의 0.1% (~2027/01/06)",
+      grade: "1등급",
+      gradeLevel: "safe",
+      status: "open"
+    },
+    {
+      id: "hayang-mg-2612",
+      name: "하양새마을금고 MG더뱅킹정기예금",
+      branch: "하양새마을금고 (경북 경산)",
+      type: "예금",
+      rate: "연 4.39%",
+      term: "12개월",
+      monthsList: [12],
+      channel: "비대면 (MG더뱅킹)",
+      limit: "100만~1억 원",
+      condition: "기본 4.09% + 우대 0.3%(PUSH·만기자동이체·이체 6회)",
+      grade: "2등급",
+      gradeLevel: "safe",
+      status: "open"
+    },
+    {
       id: "yeongdeungpo-nh-2612",
       name: "영등포농협 정기예금 특판",
       branch: "영등포농협 (서울 영등포)",
@@ -1993,7 +2038,7 @@ function applyDealToCalc(rate, kind){
   }
 
   function renderSpecialRates() {
-    const updatedAt = localStorage.getItem("special_updated_at") || "2026-12-15 00:08 KST";
+    const updatedAt = localStorage.getItem("special_updated_at") || "2026-12-15 12:06 KST";
     document.getElementById("specialUpdatedBadge").textContent = updatedAt;
 
     let list = DEFAULT_SPECIAL_RATES;
