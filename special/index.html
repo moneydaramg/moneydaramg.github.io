@@ -1800,6 +1800,21 @@ function applyDealToCalc(rate, kind){
 
   const DEFAULT_SPECIAL_RATES = [
     {
+      id: "cheongpa-mg-2612",
+      name: "청파새마을금고 꿈드림회전정기예탁금",
+      branch: "청파새마을금고 (서울 용산)",
+      type: "예금",
+      rate: "연 4.40%",
+      term: "12개월 이상",
+      monthsList: [12],
+      channel: "비대면 / 방문 (MG더뱅킹·영업점)",
+      limit: "회전식·월지급식 12개월 이상",
+      condition: "12/16 공시 기준 4.40% · 2026.06 공시 1등급 우수(순자본 10.42%)",
+      grade: "1등급",
+      gradeLevel: "safe",
+      status: "open"
+    },
+    {
       id: "hadong-geumo-nh-2612",
       name: "하동금오농협 정기적금 특판",
       branch: "하동금오농협 (농축협)",
@@ -2070,7 +2085,7 @@ function applyDealToCalc(rate, kind){
   }
 
   function renderSpecialRates() {
-    const updatedAt = localStorage.getItem("special_updated_at") || "2026-12-15 12:06 KST";
+    const updatedAt = localStorage.getItem("special_updated_at") || "2026-12-16 12:08 KST";
     document.getElementById("specialUpdatedBadge").textContent = updatedAt;
 
     let list = DEFAULT_SPECIAL_RATES;
