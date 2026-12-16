@@ -44,7 +44,7 @@ function applyDealToCalc(rate, kind){
   "operatingSystem": "Web",
   "inLanguage": "ko-KR",
   "isAccessibleForFree": true,
-  "dateModified": "2026-12-16",
+  "dateModified": "2026-12-17",
   "description": "선납이연 계산기로 선납이연 1 6 5·6-1-5·1-11·6-6 방식의 세후 이자를 비교하고, 새마을금고·신협 특판 적금 목록, 신협 세금우대 1.4%·5.9%·9.5% 세율, 예금담보대출 이자와 지점 안전 신호등까지 한 화면에서 확인하는 예적금 도구입니다.",
   "featureList": [
     "선납이연 1 6 5·6-1-5·1-11·6-6 방식별 세후 이자 비교",
@@ -2049,10 +2049,10 @@ function applyDealToCalc(rate, kind){
       monthsList: [12],
       channel: "비대면 (앱/인터넷)",
       limit: "우대조건 없음 · 복리",
-      condition: "조건 없이 4.35% · 단 저율과세(1.4%) 대상 아님",
+      condition: "4.35% 특판 종료 (12/16 공시 연 3.96%로 인하) · 저율과세 대상 아님",
       grade: "저축은행(BIS)",
       gradeLevel: "neutral",
-      status: "open"
+      status: "closed"
     }
   ];
 
@@ -2085,7 +2085,7 @@ function applyDealToCalc(rate, kind){
   }
 
   function renderSpecialRates() {
-    const updatedAt = localStorage.getItem("special_updated_at") || "2026-12-16 12:08 KST";
+    const updatedAt = localStorage.getItem("special_updated_at") || "2026-12-17 00:05 KST";
     document.getElementById("specialUpdatedBadge").textContent = updatedAt;
 
     let list = DEFAULT_SPECIAL_RATES;
