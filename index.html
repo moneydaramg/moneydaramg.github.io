@@ -520,7 +520,7 @@
   }
   .hero-sub{margin-top:10px; font-size:14px; line-height:1.85; color:var(--body)}
   .hero-sub b{font-weight:900; color:var(--espresso); background:linear-gradient(180deg, transparent 62%, rgba(253,224,103,.75) 62%); padding:0 1px}
-  /* 히어로 보조 도구 링크 — 특판·선납이연 계산기(서브페이지 /special/) */
+  /* 히어로 보조 도구 링크 — 머니볼 선납이연 계산기(서브페이지 /special/) */
   .calc-link{
     display:inline-flex; align-items:center; gap:7px; margin-top:14px;
     padding:8px 14px 8px 12px; border:1.5px solid var(--line-strong); border-radius:99px;
@@ -1018,7 +1018,7 @@
         </a>
         <div class="pane-links">
           <a class="pane-pdf" href="https://moneydaramg.github.io/moneyballground-program-guide.pdf" target="_blank" rel="noopener">📘 프로그램 안내서 PDF ↗</a>
-          <a class="pane-pdf pane-calc" href="https://moneydaramg.github.io/special/" target="_blank" rel="noopener">🧮 특판 · 선납이연 계산기 ↗</a>
+          <a class="pane-pdf pane-calc" href="https://moneydaramg.github.io/special/" target="_blank" rel="noopener">🧮 머니볼 선납이연 계산기 ↗</a>
         </div>
         <p class="pane-hint">
           <span class="hand">강의 소개는 이쪽에 차곡차곡</span>
@@ -1102,7 +1102,7 @@
             </a>
             <a class="calc-link" href="https://moneydaramg.github.io/special/" target="_blank" rel="noopener">
               <span class="ic" aria-hidden="true">🧮</span>
-              <span>특판 · 선납이연 계산기</span>
+              <span>머니볼 선납이연 계산기</span>
               <span class="ext" aria-hidden="true">↗</span>
             </a>
             <p class="hero-more"><a href="#curriculum">대표 커리큘럼 보기 <span aria-hidden="true">→</span></a></p>
@@ -1196,7 +1196,7 @@
               <div class="links-grid">
                 <a class="link-card" href="https://moneydaramg.github.io/special/" target="_blank" rel="noopener">
                   <span class="ic emo" aria-hidden="true">🧮</span>
-                  <span><b>특판 · 선납이연 계산기</b><small>제2금융권 특판 금리·세금까지</small></span>
+                  <span><b>머니볼 선납이연 계산기</b><small>제2금융권 특판 금리·세금까지</small></span>
                 </a>
                 <a class="link-card" href="https://moneydaramg.github.io/cardtech/" target="_blank" rel="noopener">
                   <span class="ic emo" aria-hidden="true">💳</span>
@@ -1950,7 +1950,7 @@
 (function(){
   "use strict";
 
-  // GA4: 서브페이지 '특판·선납이연 계산기'(/special/)·'카드테크'(/cardtech/)로 나가는 클릭 — 이벤트 special_calc·cardtech_click
+  // GA4: 서브페이지 '머니볼 선납이연 계산기'(/special/)·'카드테크'(/cardtech/)로 나가는 클릭 — 이벤트 special_calc·cardtech_click
   // (내부 페이지라 head의 click_outbound 조건에 걸리지 않으므로 여기서 따로 보낸다)
   document.addEventListener('click', function(e){
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
