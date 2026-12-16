@@ -239,21 +239,53 @@
   .feed{background:var(--frame); position:relative}
   .feed-in{max-width:560px; margin:0 auto}
   .pane{display:none}
+  /* 최상단 글로벌 메뉴 높이 (PC만 실제로 쓰임) */
+  :root{ --gtop-h:46px }
+  @media (max-width:899px){ :root{ --gtop-h:0px } }
 
+  /* ───────── 페이지 최상단 글로벌 메뉴 (PC 전용) — 강사 홈페이지와 분리된 무료 툴 바로가기 ───────── */
+  .gtop{display:none}
   @media (min-width:900px){
-    body{background:var(--page)}
+    body{background:var(--page); padding-top:var(--gtop-h)}
     .shell{display:grid; grid-template-columns:minmax(0,1fr) clamp(470px,34vw,540px); align-items:start}
+    .gtop{
+      display:block; position:fixed; inset:0 0 auto 0; z-index:60;
+      height:var(--gtop-h); background:var(--band-bg); color:var(--band-fg);
+      border-bottom:1px solid rgba(58,34,20,.22);
+    }
+    .gtop-in{
+      height:100%; display:flex; align-items:center; justify-content:space-between; gap:18px;
+      padding:0 clamp(26px,4vw,58px);
+    }
+    .gtop-kicker{
+      font-family:var(--label); font-size:11.5px; font-weight:700; letter-spacing:.16em;
+      text-transform:uppercase; opacity:.78; white-space:nowrap;
+    }
+    .gtop-links{display:flex; align-items:center; gap:2px; min-width:0}
+    .gtop-links a{
+      display:inline-flex; align-items:center; gap:6px; text-decoration:none;
+      font-size:12.4px; font-weight:900; letter-spacing:-.02em; color:inherit;
+      padding:6px 12px; border-radius:9px; white-space:nowrap;
+      transition:background .15s ease, opacity .15s ease;
+    }
+    .gtop-links a + a{position:relative}
+    .gtop-links a + a::before{
+      content:""; position:absolute; left:-1px; top:50%; transform:translateY(-50%);
+      width:1px; height:13px; background:currentColor; opacity:.28;
+    }
+    .gtop-links a:hover{background:color-mix(in srgb, var(--band-fg) 16%, transparent)}
+    .gtop-links a .e{font-size:13px; line-height:1; flex:none}
     .pane{
       display:grid; grid-template-rows:1fr auto; align-items:center; justify-items:center;
-      position:sticky; top:0; height:100vh;
+      position:sticky; top:var(--gtop-h); height:calc(100vh - var(--gtop-h));
       padding:clamp(28px,3.4vw,52px) clamp(26px,4vw,58px) clamp(26px,3vw,44px);
       overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none;
     }
     .pane::-webkit-scrollbar{display:none}
-    .feed{min-height:100vh; border-left:1px solid var(--line-strong); box-shadow:-26px 0 50px -40px rgba(58,34,20,.4)}
+    .feed{min-height:calc(100vh - var(--gtop-h)); border-left:1px solid var(--line-strong); box-shadow:-26px 0 50px -40px rgba(58,34,20,.4)}
     .feed-in{max-width:500px; padding-bottom:10px}
     .mbar{display:none !important}
-    section{scroll-margin-top:16px}
+    section{scroll-margin-top:calc(var(--gtop-h) + 14px)}
   }
 
   /* ───────── 왼쪽 고정 패널 (PC) ───────── */
@@ -303,8 +335,6 @@
   .pane-pdf:hover{color:var(--espresso); border-bottom-color:var(--espresso)}
   .pane-links{display:flex; flex-direction:column; align-items:flex-start; gap:9px; margin-top:11px}
   .pane-links .pane-pdf{margin-top:0}
-  .pane-calc{color:var(--acorn-2)}
-  .pane-calc:hover{color:var(--espresso)}
   .pane-hint{
     display:flex; align-items:center; gap:8px; margin-top:16px;
     color:var(--acorn-2); transform:rotate(-2.2deg); transform-origin:left center;
@@ -325,21 +355,6 @@
   .pane-route a.me{background:var(--gold)}
   .pane-route a:hover{transform:translateY(-1px)}
 
-  /* ───────── 무료 툴 바로가기 (머니볼 선납이연 계산기 · 오늘의 특판) ───────── */
-  .pane-tools{display:grid; gap:7px; margin-top:clamp(14px,2vw,18px); max-width:360px}
-  .pane-tools a{
-    display:flex; align-items:center; gap:8px; text-decoration:none;
-    font-size:12.8px; font-weight:900; letter-spacing:-.02em; color:var(--espresso);
-    padding:9px 12px; border:1.5px solid var(--espresso); border-radius:12px;
-    background:var(--card); box-shadow:2px 2px 0 rgba(58,34,20,.16);
-    transition:transform .15s ease, background .15s ease;
-  }
-  .pane-tools a.calc{background:var(--gold)}
-  .pane-tools a.deals{background:var(--card-2)}
-  .pane-tools a:hover{transform:translateY(-1px); background:var(--gold)}
-  .pane-tools a .e{font-size:14px; line-height:1; flex:none}
-  .pane-tools a .t{flex:1; min-width:0}
-  .pane-tools a .ext{font-size:11px; font-weight:800; color:var(--acorn-2); flex:none}
   .routebar{
     display:flex; gap:8px; padding:8px 14px 9px;
     background:color-mix(in srgb, var(--frame) 92%, transparent);
@@ -389,7 +404,7 @@
   /* ───────── 모바일 상단 바 + 메뉴 ───────── */
   .mbar{
     position:sticky; top:0; z-index:40;
-    display:flex; flex-wrap:wrap; align-items:center; gap:9px; padding:9px 14px;
+    display:flex; align-items:center; gap:9px; padding:9px 14px;
     background:color-mix(in srgb, var(--frame) 86%, transparent);
     backdrop-filter:saturate(1.3) blur(12px); -webkit-backdrop-filter:saturate(1.3) blur(12px);
     border-bottom:1px solid var(--line);
@@ -423,33 +438,9 @@
   .menu nav a.hl.cardtech{background:var(--card)}
   .menu nav .sep{height:1px; background:var(--line); margin:5px 6px}
 
-  /* ───────── 모바일 상단 바: 무료 툴 바로가기 (1줄 칩 바 · 넘치면 가로 스크롤) ───────── */
-  .mbar-tools{
-    display:flex; gap:6px; width:100%; order:10; margin-top:7px;
-    overflow-x:auto; overflow-y:hidden; scrollbar-width:none; -webkit-overflow-scrolling:touch;
-    scroll-snap-type:x proximity; padding:1px 2px 2px;
-    mask-image:linear-gradient(to right, #000 0, #000 94%, rgba(0,0,0,.35) 99%, transparent 100%);
-    -webkit-mask-image:linear-gradient(to right, #000 0, #000 94%, rgba(0,0,0,.35) 99%, transparent 100%);
-  }
-  .mbar-tools::-webkit-scrollbar{display:none}
-  .mbar-tools a{
-    display:flex; align-items:center; justify-content:center; gap:5px; flex:0 0 auto;
-    text-decoration:none; font-size:12.3px; font-weight:900; letter-spacing:-.03em; scroll-snap-align:start;
-    color:var(--espresso); padding:6px 12px 7px; border:1.5px solid var(--espresso);
-    border-radius:99px; background:var(--gold); box-shadow:1.5px 1.5px 0 rgba(58,34,20,.14);
-    white-space:nowrap;
-  }
-  .mbar-tools a.deals{background:var(--card-2)}
-  .mbar-tools a.cardtech{background:var(--card)}
-  .mbar-tools a .e{font-size:13px; line-height:1; flex:none}
-  @media (min-width:760px){
-    .mbar-tools{width:auto; order:0; margin-top:0; margin-left:auto; overflow:visible; padding:0; mask-image:none; -webkit-mask-image:none}
-    .mbar-tools a{font-size:12px; padding:7px 10px 8px}
-    .menu{margin-left:2px}
-  }
-  /* 다크 모드: 버터골드 바탕 위 글자는 진한 갈색으로 (기존 동선 버튼도 같이 다듬음) */
+  /* 다크 모드: 버터골드 바탕 위 글자는 진한 갈색으로 (동선 버튼도 같이 다듬음) */
   @media (prefers-color-scheme: dark){
-    .mbar-tools a.calc, .pane-tools a.calc, .menu nav a.hl, .routebar a.me{color:#3A2214}
+    .menu nav a.hl, .routebar a.me{color:#3A2214}
   }
 
   /* ───────── 공통 조각 ───────── */
@@ -568,18 +559,6 @@
   }
   .hero-sub{margin-top:10px; font-size:14px; line-height:1.85; color:var(--body)}
   .hero-sub b{font-weight:900; color:var(--espresso); background:linear-gradient(180deg, transparent 62%, rgba(253,224,103,.75) 62%); padding:0 1px}
-  /* 히어로 보조 도구 링크 — 머니볼 선납이연 계산기(서브페이지 /special/) */
-  .calc-link{
-    display:inline-flex; align-items:center; gap:7px; margin-top:14px;
-    padding:8px 14px 8px 12px; border:1.5px solid var(--line-strong); border-radius:99px;
-    background:color-mix(in srgb, var(--card) 82%, transparent);
-    font-size:12.4px; font-weight:900; letter-spacing:-.02em; color:var(--acorn); text-decoration:none;
-    transition:background .15s ease, border-color .15s ease, color .15s ease, transform .15s ease;
-  }
-  .calc-link .ic{font-size:14px; line-height:1; flex:none}
-  .calc-link .ext{color:var(--gold-deep); font-weight:900; flex:none}
-  .calc-link:hover{background:var(--gold); border-color:var(--espresso); color:var(--espresso); transform:translateY(-1px)}
-  .calc-link:active{transform:translateY(0)}
   .hero-more{margin-top:12px}
   .hero-more a{
     font-size:12.5px; font-weight:800; color:var(--acorn); text-decoration:none;
@@ -1030,8 +1009,19 @@
   <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.6" y="3.6" width="7.4" height="7.4" rx="1.8" fill="#FDE067" stroke="#3A2214" stroke-width="1.5"/><rect x="13" y="3.6" width="7.4" height="7.4" rx="1.8"/><rect x="3.6" y="13" width="7.4" height="7.4" rx="1.8"/><rect x="13" y="13" width="7.4" height="7.4" rx="1.8"/></symbol>
 </defs></svg>
 
-<div class="shell">
+<!-- ═══════════ 페이지 최상단 글로벌 메뉴 (PC 전용) — 무료 툴 3개만, 강사 홈페이지 본문과 분리 ═══════════ -->
+<nav class="gtop" aria-label="머니볼 무료 툴 바로가기">
+  <div class="gtop-in">
+    <span class="gtop-kicker">머니볼 무료 툴</span>
+    <div class="gtop-links">
+      <a href="https://moneydaramg.github.io/special/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🧮</span>머니볼 선납이연 계산기</a>
+      <a href="https://moneydaramg.github.io/special/?tab=special" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🔥</span>오늘의 특판</a>
+      <a href="https://moneydaramg.github.io/cardtech/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">💳</span>머니볼 카드테크 매니저</a>
+    </div>
+  </div>
+</nav>
 
+<div class="shell">
   <!-- ═══════════ PC 좌측 고정 패널 ═══════════ -->
   <aside class="pane" aria-label="머니다람쥐 소개">
     <div class="pane-bg" aria-hidden="true"></div>
@@ -1041,12 +1031,6 @@
       <p class="hand-line">Small Habits, Big Wealth.</p>
       <p class="one-liner">첫 월급부터 <u>내집마련</u>까지,<br>2030 실전 재테크</p>
       <p class="one-sub">기업·공공기관 <b>신입사원·저연차 연수 금융교육</b>. 2시간 특강부터 4~8회기 과정(최대 15시간+)까지, 기관 일정에 맞춰 운영합니다.</p>
-
-      <nav class="pane-tools" aria-label="무료 툴 바로가기">
-        <a class="calc" href="https://moneydaramg.github.io/special/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🧮</span><span class="t">머니볼 선납이연 계산기</span><span class="ext" aria-hidden="true">↗</span></a>
-        <a class="deals" href="https://moneydaramg.github.io/special/?tab=special" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🔥</span><span class="t">오늘의 특판</span><span class="ext" aria-hidden="true">↗</span></a>
-        <a class="cardtech" href="https://moneydaramg.github.io/cardtech/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">💳</span><span class="t">머니볼 카드테크 매니저</span><span class="ext" aria-hidden="true">↗</span></a>
-      </nav>
 
       <nav class="pane-route" aria-label="동선 선택">
         <a href="#curriculum"><span class="e" aria-hidden="true">🏢</span>기업·기관 출강</a>
@@ -1072,7 +1056,6 @@
         </a>
         <div class="pane-links">
           <a class="pane-pdf" href="https://moneydaramg.github.io/moneyballground-program-guide.pdf" target="_blank" rel="noopener">📘 프로그램 안내서 PDF ↗</a>
-          <a class="pane-pdf pane-calc" href="https://moneydaramg.github.io/special/" target="_blank" rel="noopener">🧮 머니볼 선납이연 계산기 ↗</a>
         </div>
         <p class="pane-hint">
           <span class="hand">강의 소개는 이쪽에 차곡차곡</span>
@@ -1099,11 +1082,6 @@
       <header class="mbar">
         <a class="mk" href="#top" role="img" aria-label="머니다람쥐 로고 · 맨 위로"></a>
         <a class="tb" href="#top" style="text-decoration:none"><b>머니다람쥐</b><span class="sub">머니볼그라운드 · 이수연 강사</span></a>
-        <div class="mbar-tools">
-          <a class="calc" href="https://moneydaramg.github.io/special/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🧮</span>머니볼 선납이연 계산기</a>
-          <a class="deals" href="https://moneydaramg.github.io/special/?tab=special" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🔥</span>오늘의 특판</a>
-          <a class="cardtech" href="https://moneydaramg.github.io/cardtech/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">💳</span>머니볼 카드테크 매니저</a>
-        </div>
         <details class="menu">
           <summary aria-label="메뉴 열기"><span></span><span></span><span></span></summary>
           <nav>
@@ -1162,11 +1140,6 @@
               <span class="ic" aria-hidden="true">📘</span>
               <span class="t"><b>프로그램 안내서 PDF</b><small>기업교육 커리큘럼 · 12쪽 안내서</small></span>
               <svg class="arw" viewBox="0 0 34 22" fill="none" aria-hidden="true"><path d="M3.5 14.4c6.4 1.2 13.6-1 20-5.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M23.5 9l-6.1-1.1M23.5 9l-1.9 5.9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
-            </a>
-            <a class="calc-link" href="https://moneydaramg.github.io/special/" target="_blank" rel="noopener">
-              <span class="ic" aria-hidden="true">🧮</span>
-              <span>머니볼 선납이연 계산기</span>
-              <span class="ext" aria-hidden="true">↗</span>
             </a>
             <p class="hero-more"><a href="#curriculum">대표 커리큘럼 보기 <span aria-hidden="true">→</span></a></p>
             <p class="hero-note">머니볼그라운드 대표 · 이수연 (머니다람쥐) · 기업·기관 단위 출강</p>
