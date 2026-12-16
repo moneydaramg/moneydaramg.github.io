@@ -331,9 +331,10 @@
     display:flex; align-items:center; gap:8px; text-decoration:none;
     font-size:12.8px; font-weight:900; letter-spacing:-.02em; color:var(--espresso);
     padding:9px 12px; border:1.5px solid var(--espresso); border-radius:12px;
-    background:var(--gold); box-shadow:2px 2px 0 rgba(58,34,20,.16);
+    background:var(--card); box-shadow:2px 2px 0 rgba(58,34,20,.16);
     transition:transform .15s ease, background .15s ease;
   }
+  .pane-tools a.calc{background:var(--gold)}
   .pane-tools a.deals{background:var(--card-2)}
   .pane-tools a:hover{transform:translateY(-1px); background:var(--gold)}
   .pane-tools a .e{font-size:14px; line-height:1; flex:none}
@@ -382,8 +383,7 @@
     -webkit-mask-image:radial-gradient(120% 80% at 78% 12%, #000 0%, transparent 62%);
   }
   @media (prefers-color-scheme: dark){
-    .pane-bg{background-image:radial-gradient(circle at 1px 1px, rgba(246,232,214,.18) 1px, transparent 0)}
-    .pane-mark{background-color:#FFF6DA}
+    .pane-bg{background-image:radial-gradient(circle at 1px 1px, rgba(246,232,214,.18) 1px, transparent 0)}    .pane-mark{background-color:#FFF6DA}
   }
 
   /* ───────── 모바일 상단 바 + 메뉴 ───────── */
@@ -420,24 +420,36 @@
   .menu nav a:hover{background:var(--gold); color:var(--espresso)}
   .menu nav a.hl{background:var(--gold); color:var(--espresso); border:1.5px solid var(--espresso)}
   .menu nav a.hl.deals{background:var(--card-2)}
+  .menu nav a.hl.cardtech{background:var(--card)}
   .menu nav .sep{height:1px; background:var(--line); margin:5px 6px}
 
-  /* ───────── 모바일 상단 바: 무료 툴 바로가기 (줄바꿈 배치) ───────── */
-  .mbar-tools{display:flex; gap:6px; width:100%; order:10; margin-top:7px}
+  /* ───────── 모바일 상단 바: 무료 툴 바로가기 (1줄 칩 바 · 넘치면 가로 스크롤) ───────── */
+  .mbar-tools{
+    display:flex; gap:6px; width:100%; order:10; margin-top:7px;
+    overflow-x:auto; overflow-y:hidden; scrollbar-width:none; -webkit-overflow-scrolling:touch;
+    scroll-snap-type:x proximity; padding:1px 2px 2px;
+    mask-image:linear-gradient(to right, #000 0, #000 94%, rgba(0,0,0,.35) 99%, transparent 100%);
+    -webkit-mask-image:linear-gradient(to right, #000 0, #000 94%, rgba(0,0,0,.35) 99%, transparent 100%);
+  }
+  .mbar-tools::-webkit-scrollbar{display:none}
   .mbar-tools a{
-    display:flex; align-items:center; justify-content:center; gap:5px;
-    min-width:0; text-decoration:none; font-size:12.3px; font-weight:900; letter-spacing:-.03em;
-    color:var(--espresso); padding:7px 8px 8px; border:1.5px solid var(--espresso);
+    display:flex; align-items:center; justify-content:center; gap:5px; flex:0 0 auto;
+    text-decoration:none; font-size:12.3px; font-weight:900; letter-spacing:-.03em; scroll-snap-align:start;
+    color:var(--espresso); padding:6px 12px 7px; border:1.5px solid var(--espresso);
     border-radius:99px; background:var(--gold); box-shadow:1.5px 1.5px 0 rgba(58,34,20,.14);
     white-space:nowrap;
   }
-  .mbar-tools a.calc{flex:1.55 1 0}
-  .mbar-tools a.deals{flex:1 1 0; background:var(--card-2)}
+  .mbar-tools a.deals{background:var(--card-2)}
+  .mbar-tools a.cardtech{background:var(--card)}
   .mbar-tools a .e{font-size:13px; line-height:1; flex:none}
-  @media (min-width:600px){
-    .mbar-tools{width:auto; order:0; margin-top:0; margin-left:auto}
-    .mbar-tools a{flex:0 0 auto; font-size:12px}
+  @media (min-width:760px){
+    .mbar-tools{width:auto; order:0; margin-top:0; margin-left:auto; overflow:visible; padding:0; mask-image:none; -webkit-mask-image:none}
+    .mbar-tools a{font-size:12px; padding:7px 10px 8px}
     .menu{margin-left:2px}
+  }
+  /* 다크 모드: 버터골드 바탕 위 글자는 진한 갈색으로 (기존 동선 버튼도 같이 다듬음) */
+  @media (prefers-color-scheme: dark){
+    .mbar-tools a.calc, .pane-tools a.calc, .menu nav a.hl, .routebar a.me{color:#3A2214}
   }
 
   /* ───────── 공통 조각 ───────── */
@@ -1033,6 +1045,7 @@
       <nav class="pane-tools" aria-label="무료 툴 바로가기">
         <a class="calc" href="https://moneydaramg.github.io/special/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🧮</span><span class="t">머니볼 선납이연 계산기</span><span class="ext" aria-hidden="true">↗</span></a>
         <a class="deals" href="https://moneydaramg.github.io/special/?tab=special" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🔥</span><span class="t">오늘의 특판</span><span class="ext" aria-hidden="true">↗</span></a>
+        <a class="cardtech" href="https://moneydaramg.github.io/cardtech/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">💳</span><span class="t">머니볼 카드테크 매니저</span><span class="ext" aria-hidden="true">↗</span></a>
       </nav>
 
       <nav class="pane-route" aria-label="동선 선택">
@@ -1089,12 +1102,14 @@
         <div class="mbar-tools">
           <a class="calc" href="https://moneydaramg.github.io/special/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🧮</span>머니볼 선납이연 계산기</a>
           <a class="deals" href="https://moneydaramg.github.io/special/?tab=special" target="_blank" rel="noopener"><span class="e" aria-hidden="true">🔥</span>오늘의 특판</a>
+          <a class="cardtech" href="https://moneydaramg.github.io/cardtech/" target="_blank" rel="noopener"><span class="e" aria-hidden="true">💳</span>머니볼 카드테크 매니저</a>
         </div>
         <details class="menu">
           <summary aria-label="메뉴 열기"><span></span><span></span><span></span></summary>
           <nav>
             <a class="hl" href="https://moneydaramg.github.io/special/" target="_blank" rel="noopener">🧮 머니볼 선납이연 계산기</a>
             <a class="hl deals" href="https://moneydaramg.github.io/special/?tab=special" target="_blank" rel="noopener">🔥 오늘의 특판</a>
+            <a class="hl cardtech" href="https://moneydaramg.github.io/cardtech/" target="_blank" rel="noopener">💳 머니볼 카드테크 매니저</a>
             <span class="sep" aria-hidden="true"></span>
             <a href="#personal">🌱 개인 클래스·무료 툴</a>
             <a href="#about">강사 소개</a>
@@ -1248,7 +1263,7 @@
                 </a>
                 <a class="link-card" href="https://moneydaramg.github.io/cardtech/" target="_blank" rel="noopener">
                   <span class="ic emo" aria-hidden="true">💳</span>
-                  <span><b>카드테크 캐시백 따라하기</b><small>이번 달 카드사 혜택 정리</small></span>
+                  <span><b>머니볼 카드테크 매니저</b><small>이번 달 카드사 캐시백 혜택 정리</small></span>
                 </a>
                 <a class="link-card wide" href="https://litt.ly/money_daramg" target="_blank" rel="noopener">
                   <span class="ic emo" aria-hidden="true">📒</span>
