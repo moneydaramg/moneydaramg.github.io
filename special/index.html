@@ -1134,8 +1134,39 @@ function applyDealToCalc(rate, kind){
       document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
       btn.classList.add("active");
       document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      syncTabToUrl(btn.dataset.tab);
     });
   });
+
+  // 탭 상태를 주소에 반영(새로고침·링크 공유 시 같은 탭 유지). 기본 탭(calc)은 주소를 깔끔하게 둔다.
+  function syncTabToUrl(tab){
+    if (!window.history || typeof history.replaceState !== "function") return;
+    try {
+      var target = window.location.pathname + ((!tab || tab === "calc") ? "" : "?tab=" + encodeURIComponent(tab));
+      var current = window.location.pathname + window.location.search;
+      if (current === target) return;
+      history.replaceState(null, "", target);
+    } catch (e) { /* 파일 미리보기 등 replaceState 불가 환경은 무시 */ }
+  }
+
+  // 공홈 상단 메뉴의 '🔥 오늘의 특판' 등에서 ?tab=special · #special 로 바로 들어올 때 해당 탭 열기
+  (function openTabFromUrl(){
+    var raw = "";
+    try {
+      raw = new URLSearchParams(window.location.search).get("tab") || "";
+    } catch (e) { raw = ""; }
+    if (!raw && window.location.hash) raw = window.location.hash.replace(/^#/, "");
+    raw = String(raw).toLowerCase().replace(/^tab-/, "");
+    if (!raw) return;
+    var btn = document.querySelector('.tab-btn[data-tab="' + raw + '"]');
+    if (!btn) return;
+    btn.click();
+    var tabsEl = document.querySelector(".tabs");
+    if (tabsEl) {
+      var y = tabsEl.getBoundingClientRect().top + (window.pageYOffset || 0) - 12;
+      window.scrollTo(0, Math.max(0, y));
+    }
+  })();
 
   // Render sector comparison table
   function renderSectors(q = "") {
