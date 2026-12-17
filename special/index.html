@@ -1800,6 +1800,21 @@ function applyDealToCalc(rate, kind){
 
   const DEFAULT_SPECIAL_RATES = [
     {
+      id: "jeonbuk-dentist-cu-2612",
+      name: "전북치과의사신협 e-파란적금",
+      branch: "전북치과의사신협 (전북 전주)",
+      type: "적금",
+      rate: "연 6.00%",
+      term: "12개월",
+      monthsList: [12],
+      channel: "비대면 (신협ON뱅크)",
+      limit: "월 100만 원 기준 공시 · 한도 소진 시 종료",
+      condition: "12/16 공시 전국 신협 1위 · 2026.06 공시 1등급 우수(순자본 10.73%)",
+      grade: "1등급",
+      gradeLevel: "safe",
+      status: "open"
+    },
+    {
       id: "cheongpa-mg-2612",
       name: "청파새마을금고 꿈드림회전정기예탁금",
       branch: "청파새마을금고 (서울 용산)",
@@ -2085,7 +2100,7 @@ function applyDealToCalc(rate, kind){
   }
 
   function renderSpecialRates() {
-    const updatedAt = localStorage.getItem("special_updated_at") || "2026-12-17 00:05 KST";
+    const updatedAt = localStorage.getItem("special_updated_at") || "2026-12-17 12:04 KST";
     document.getElementById("specialUpdatedBadge").textContent = updatedAt;
 
     let list = DEFAULT_SPECIAL_RATES;
