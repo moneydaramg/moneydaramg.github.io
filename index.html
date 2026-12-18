@@ -47,7 +47,7 @@
       "jobTitle": "2030 재테크 크리에이터 · 금융강사",
       "description": "기업·공공기관 신입사원·저연차 연수 금융교육과 AI 활용 개인 재무관리를 가르치는 금융강사. 기업 공채 출신으로 신입사원 연수교육을 직접 경험했습니다. 머니볼그라운드 대표.",
       "url": "https://moneydaramg.github.io/",
-      "image": "https://moneydaramg.github.io/og-image.jpg",
+      "image": "https://moneydaramg.github.io/assets/og-image-20261218.jpg",
       "worksFor": { "@id": "https://moneydaramg.github.io/#organization" },
       "knowsAbout": [
         "신입사원·저연차 연수 금융교육",
@@ -74,7 +74,7 @@
       "name": "머니볼그라운드",
       "url": "https://moneydaramg.github.io/",
       "logo": "https://moneydaramg.github.io/logo.png",
-      "image": "https://moneydaramg.github.io/og-image.jpg",
+      "image": "https://moneydaramg.github.io/assets/og-image-20261218.jpg",
       "email": "sooyeonly@naver.com",
       "founder": { "@id": "https://moneydaramg.github.io/#person" },
       "description": "경제·재무 교육 기업. 기업·공공기관 신입사원·저연차 연수 금융교육과 직장인·청년·신혼부부 재테크 교육을 진행합니다.",
@@ -142,7 +142,7 @@
 <meta property="og:title" content="이수연(머니다람쥐) | 2030 재테크 크리에이터 · 금융강사 — 머니볼그라운드">
 <meta property="og:description" content="첫 월급부터 내집마련까지, 2030 실전 재테크 &amp; AI 활용 개인 재무관리 — 기업·공공기관 신입사원·저연차 연수 금융교육, 임직원·청년·신혼부부 대상 출강. 신입사원 연수를 직접 받아 본 강사가 연수 현장 눈높이에 맞춰 진행합니다.">
 <meta property="og:url" content="https://moneydaramg.github.io/">
-<meta property="og:image" content="https://moneydaramg.github.io/og-image.jpg">
+<meta property="og:image" content="https://moneydaramg.github.io/assets/og-image-20261218.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -150,7 +150,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="이수연(머니다람쥐) | 2030 재테크 크리에이터 · 금융강사 — 머니볼그라운드">
 <meta name="twitter:description" content="첫 월급부터 내집마련까지, 2030 실전 재테크 &amp; AI 활용 개인 재무관리 — 기업·공공기관 신입사원·저연차 연수 금융교육, 임직원·청년·신혼부부 대상 출강. 신입사원 연수를 직접 받아 본 강사가 연수 현장 눈높이에 맞춰 진행합니다.">
-<meta name="twitter:image" content="https://moneydaramg.github.io/og-image.jpg">
+<meta name="twitter:image" content="https://moneydaramg.github.io/assets/og-image-20261218.jpg">
 <meta name="theme-color" content="#FFF7D6">
 <link rel="icon" type="image/png" href="./favicon.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -208,7 +208,9 @@ header.top.scrolled nav{background:rgba(255,250,238,.86);backdrop-filter:blur(16
 .nav-links a:after{content:"";position:absolute;left:0;right:100%;bottom:4px;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--yellow),#ffcf9e);transition:.3s}
 .nav-links a:hover:after{right:0}
 .burger{display:none;margin-left:auto;width:46px;height:46px;border:1.5px solid var(--line);border-radius:14px;background:rgba(255,255,255,.8);font-size:20px;color:var(--brown)}
-.mobile-menu{display:none;background:rgba(255,250,238,.97);backdrop-filter:blur(16px);box-shadow:0 24px 50px rgba(190,120,30,.2);border-radius:0 0 26px 26px;padding:10px 0 20px}
+.mobile-menu{display:none;background:rgba(255,250,238,.97);backdrop-filter:blur(16px);box-shadow:0 24px 50px rgba(190,120,30,.2);border-radius:0 0 26px 26px;padding:10px 0 20px;max-height:calc(100dvh - 104px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+body.menu-open .fab{opacity:0;pointer-events:none;transform:translateY(16px)}
+body.menu-open .fab a{pointer-events:none}
 .mobile-menu.open{display:block}
 .mobile-menu a{display:flex;justify-content:space-between;align-items:center;padding:15px 24px;font-weight:800;font-size:17px;border-bottom:1px dashed var(--line)}
 .mobile-menu a:last-child{border-bottom:0}
@@ -385,7 +387,7 @@ h2 .grad{background:linear-gradient(92deg,#eda83a,#ffa08a 55%,#ef8fb0);-webkit-b
 /* ABOUT */
 .about-grid{display:grid;grid-template-columns:.88fr 1.12fr;gap:56px;align-items:start}
 .portrait{position:relative;perspective:1000px}
-.portrait img{border-radius:34px;aspect-ratio:4/5;object-fit:cover;object-position:top;box-shadow:var(--shadow3d);width:100%;border:6px solid #fff;transform:rotate(-1.5deg)}
+.portrait img{display:block;border-radius:34px;aspect-ratio:4/5;height:auto;object-fit:cover;object-position:center top;box-shadow:var(--shadow3d);width:100%;border:6px solid #fff;transform:rotate(-1.5deg)}
 .portrait .sticker{position:absolute;left:-12px;top:28px;background:linear-gradient(145deg,#ffe066,var(--honey));color:#5a2f05;font-weight:800;padding:11px 17px;border-radius:999px;transform:rotate(-5deg);box-shadow:0 14px 28px rgba(220,160,60,.35);border:2px solid #fff;z-index:2}
 .portrait .ribbon{position:absolute;left:-8px;right:-8px;bottom:36px;background:linear-gradient(90deg,#ffe066,#ffcf5c);color:#5a2f05;padding:14px 20px;font-weight:750;letter-spacing:.02em;transform:rotate(-2deg);text-align:center;border-radius:14px;box-shadow:0 16px 32px rgba(90,53,23,.35)}
 .timeline{margin-top:34px;display:grid;gap:0}
@@ -417,10 +419,11 @@ h2 .grad{background:linear-gradient(92deg,#eda83a,#ffa08a 55%,#ef8fb0);-webkit-b
 .press-item span{font-size:13px;color:#a07a4e;font-weight:700}
 
 /* REVIEWS */
-.marquee{overflow:hidden;margin-top:48px;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.track{display:flex;gap:20px;width:max-content;animation:slide 44s linear infinite;padding:10px 0}
-.marquee:hover .track{animation-play-state:paused}
-@keyframes slide{to{transform:translateX(-50%)}}
+.marquee{overflow-x:auto;overflow-y:hidden;margin-top:48px;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-overflow-scrolling:touch;scrollbar-width:none;cursor:grab}
+.marquee::-webkit-scrollbar{display:none}
+.track{display:flex;gap:20px;width:max-content;animation:slide var(--dur,90s) linear infinite;padding:10px 0;will-change:transform}
+.marquee:hover .track,.marquee:focus-within .track,.marquee.is-paused .track{animation-play-state:paused}
+@keyframes slide{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(-50% - 10px),0,0)}}
 .review{width:370px;border:1px solid rgba(255,255,255,.9);border-radius:26px;padding:28px;flex:none;box-shadow:var(--shadow3d)}
 .review:nth-child(odd){background:linear-gradient(150deg,#fff,#fff3d9);transform:rotate(-.6deg)}
 .review:nth-child(even){background:linear-gradient(150deg,#fff,#ffeaf1);transform:rotate(.6deg)}
@@ -751,7 +754,7 @@ h2 .grad{background:linear-gradient(92deg,#c98f00,#e8b400 60%,#f5c518);-webkit-b
  border-radius:38px;background:linear-gradient(150deg,#ffe873,#ffd93d);transform:rotate(2.5deg);
  box-shadow:0 24px 48px rgba(232,180,0,.28)}
 .profile-photo{position:relative;border-radius:27px;overflow:hidden;background:#fff8dc}
-.profile-photo img{width:100%;aspect-ratio:4/4.35;object-fit:cover;object-position:50% 12%}
+.profile-photo img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;object-position:center}
 .profile-sticker{position:absolute;left:16px;top:16px;background:linear-gradient(145deg,#ffe873,#ffd93d);
  color:#5a4300;font-weight:800;font-size:13.5px;padding:9px 15px;border-radius:999px;
  transform:rotate(-4deg);box-shadow:0 12px 24px rgba(200,150,30,.3);border:2px solid rgba(255,255,255,.9)}
@@ -797,9 +800,8 @@ h2 .grad{background:linear-gradient(92deg,#c98f00,#e8b400 60%,#f5c518);-webkit-b
 
 @media(max-width:900px){
 .hero-in{grid-template-columns:1fr;gap:36px;padding:164px 0 72px}
-.profile-card{order:-1;position:static;max-width:560px;width:100%}
+.profile-card{order:-1;position:relative;max-width:560px;width:100%}
 .profile-card:before{inset:20px -10px -10px 20px}
-.profile-photo img{aspect-ratio:5/3.7;object-position:50% 14%}
 .hero-copy{padding-top:0;max-width:640px}
 .hero h1{font-size:40px}
 }
@@ -838,7 +840,6 @@ section{padding:104px 0}
 .hero-sub-links a{padding:6px 0;border-bottom:1.5px solid rgba(200,160,60,.45);transition:.2s}
 .hero-sub-links a:hover{color:#8a6500;border-color:var(--honey)}
 .profile-card{top:104px}
-.profile-photo img{aspect-ratio:4/4.1}
 
 /* proof: dark charcoal-brown scene */
 .proof-dark{background:linear-gradient(160deg,#2e2118,#241a12 58%,#1d150e);color:#f5ead2;margin:0 14px;border-radius:44px;padding:104px 0}
@@ -936,8 +937,7 @@ section{padding:104px 0}
 @media(max-width:900px){
 .hero-in{grid-template-columns:1fr;gap:40px;padding:128px 0 72px}
 .hero-copy{order:1}
-.profile-card{order:2;position:static;max-width:560px}
-.profile-photo img{aspect-ratio:5/3.9;object-position:50% 14%}
+.profile-card{order:2;position:relative;max-width:560px}
 section{padding:80px 0}
 .proof-dark{margin:0 10px;border-radius:34px;padding:76px 0}
 .cta{margin:0 10px 10px}
@@ -1061,7 +1061,8 @@ section{padding:80px 0}
 /* bottom fixed inquiry pill */
 .fab{right:18px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));opacity:0;transform:translateY(16px);transition:opacity .3s,transform .3s}
 .fab.show2{opacity:1;transform:none}
-.fab:not(.show2) a{pointer-events:none}
+.fab.fab-down{opacity:0;transform:translateY(16px);pointer-events:none}
+.fab:not(.show2) a,.fab.fab-down a{pointer-events:none}
 .fab a{width:auto;height:auto;border-radius:999px;display:inline-flex;align-items:center;gap:10px;padding:10px 20px 10px 11px;font-weight:800;font-size:16px;color:#5a4300}
 .fab a img{width:38px;height:38px}
 .fab a:after{display:none}
@@ -1082,24 +1083,27 @@ body{padding-bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom
  .acc2-body{padding:2px 18px 20px}
  .review-detail{padding:24px 20px}
  .fab{right:14px;left:auto;align-items:flex-end}
- .fab a{justify-content:center;padding:10px 18px 10px 10px}
+ .fab a{justify-content:center;padding:8px 14px 8px 8px;font-size:14.5px;gap:7px}
+ .fab a img{width:32px;height:32px}
  .lb-meta{padding:15px 16px}.lb-btns{margin-left:0}
  .logo-wall.broadcast a{font-size:20px}
 }
 
-/* 2026-12-18 개선: 툴바 상시 노출 · 카운터 줄바꿈 방지 · 모바일 툴바 가로 스크롤 */
+/* 2026-12-18 개선: 툴바 상시 노출 · 카운터 줄바꿈 방지 · 모바일 툴바 3버튼 한줄 배치 */
 .type-wall button b{white-space:nowrap;display:inline-flex;align-items:baseline;gap:2px}
 .toolbar .tb-label,.toolbar a{white-space:nowrap}
 .toolbar-in>*{flex:none}
-#brief .cred-table th{width:118px}
+.tb-short{display:none}
+#about .cred-table th{width:118px}
 @media(max-width:640px){
-  .toolbar-in{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:6px}
-  .toolbar-in::-webkit-scrollbar{display:none}
+  .toolbar-in{flex-wrap:nowrap;overflow:visible;gap:5px;padding:6px 0}
   .toolbar-in>*{flex:none}
   .toolbar .tb-label{display:none}
-  .toolbar a{white-space:nowrap}
-  #brief .cred-table th{width:82px;padding:13px 10px}
-  #brief .cred-table td{padding:13px 10px;font-size:14px}
+  .toolbar a{white-space:nowrap;flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;padding:5px 4px;font-size:11px;letter-spacing:-.04em;text-align:center}
+  .toolbar a .tb-full{display:none}
+  .toolbar a .tb-short{display:inline}
+  #about .cred-table th{width:80px;padding:13px 8px;font-size:13px;letter-spacing:-.04em;white-space:nowrap}
+  #about .cred-table td{padding:13px 10px;font-size:14px}
 }
 
 /* 2026-12-18 원문 복원 보완 */
@@ -1124,6 +1128,12 @@ body{padding-bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom
 .curri.static article{padding:26px;overflow:visible}
 .svc.noimg{grid-template-columns:1fr}
 @media(max-width:760px){.why-grid,.flow-grid,.curr-grid{grid-template-columns:1fr}}
+
+/* 2026-12-18 모바일 후기 마퀴: 카드 블러 제거(끊김 방지) · 불투명 배경 · 모션 최소화 설정 시 정지 */
+.review{backdrop-filter:none;-webkit-backdrop-filter:none}
+.review:nth-child(odd){background:linear-gradient(150deg,#fffef9,#fff3d9)}
+.review:nth-child(even){background:linear-gradient(150deg,#fffef9,#ffeef4)}
+@media(prefers-reduced-motion:reduce){.track{animation:none!important}.marquee{cursor:default}}
 </style>
 </head>
 
@@ -1133,9 +1143,9 @@ body{padding-bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom
   <div class="toolbar">
     <div class="wrap toolbar-in">
       <span class="tb-label">머니볼 무료 툴</span>
-      <a href="https://moneydaramg.github.io/special/" target="_blank" rel="noopener">🧮 머니볼 선납이연 계산기</a>
-      <a href="https://moneydaramg.github.io/special/?tab=special" target="_blank" rel="noopener">🔥 오늘의 특판</a>
-      <a href="https://moneydaramg.github.io/cardtech/" target="_blank" rel="noopener">💳 머니볼 카드테크 매니저</a>
+      <a href="https://moneydaramg.github.io/special/" target="_blank" rel="noopener"><span class="tb-full">🧮 머니볼 선납이연 계산기</span><span class="tb-short">🧮 선납이연 계산기</span></a>
+      <a href="https://moneydaramg.github.io/special/?tab=special" target="_blank" rel="noopener"><span class="tb-full">🔥 오늘의 특판</span><span class="tb-short">🔥 오늘의 특판</span></a>
+      <a href="https://moneydaramg.github.io/cardtech/" target="_blank" rel="noopener"><span class="tb-full">💳 머니볼 카드테크 매니저</span><span class="tb-short">💳 카드테크 매니저</span></a>
     </div>
   </div>
   <nav>
@@ -1288,7 +1298,7 @@ body{padding-bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom
         <span class="why-n">03</span>
         <h3>자격과 이력</h3>
         <p>금융 현장과 교육 현장을 모두 거쳤습니다. 기획자 출신답게 자료를 구조화하고, 강의도 같은 방식으로 운영합니다.</p>
-        <ul><li>손해보험·제3보험 설계사 자격 (2025.05)</li><li>서울 공공 청년기관 전문강사 양성과정 1기 수료 (2024.06)</li><li>현) 서울경제진흥원 크리에이티브포스 2기</li><li>현) 에듀이너스 2030 재테크·청년정책 파트너강사</li><li>전) NHN KCP · ㈜한솔교육</li></ul>
+        <ul><li>현) 머니볼그라운드 대표 · 유튜브 &lt;머니다람쥐&gt; 운영 (구독자 9,000명)</li><li>현) 에듀이너스 2030 재테크·청년정책 파트너강사</li><li>현) 서울경제진흥원 크리에이티브포스 2기</li><li>전) NHN KCP · ㈜한솔교육</li><li>손해보험·제3보험 설계사 자격 (2025.05)</li><li>서울 공공 청년기관 전문강사 양성과정 1기 수료 (2024.06)</li></ul>
       </article>
     </div>
   </div>
@@ -1385,9 +1395,9 @@ body{padding-bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom
         <p class="lead reveal">기업 공채로 입사해 신입사원 연수교육을 직접 받았습니다. 연수 첫날의 분위기, 첫 월급 명세서를 앞에 두고 사회초년생이 막히는 지점을 몸으로 겪었기에, 그 자리에 앉아 있는 사람의 눈높이로 강의합니다.</p>
         <table class="cred-table reveal">
           <tbody>
-            <tr><th scope="row">현직</th><td>현) 2030 재테크 유튜브 채널 &lt;머니다람쥐&gt; 기획·편집·운영 (구독자 9,000명)<br>현) 서울경제진흥원 크리에이티브포스 2기<br>현) 에듀이너스 2030 재테크·청년정책 파트너강사<br>현) 네이버 공식 클립 크리에이터 · S&amp;A엔터테인먼트 파트너 크리에이터</td></tr>
-            <tr><th scope="row">자격 · 수료</th><td>손해보험·제3보험 설계사 자격 (2025.05)<br>서울 공공 청년기관 전문강사 양성과정 1기 수료 (2024.06)</td></tr>
+            <tr><th scope="row">현직</th><td>현) 머니볼그라운드 대표 · 2030 재테크 유튜브 채널 &lt;머니다람쥐&gt; 기획·편집·운영 (구독자 9,000명)<br>현) 에듀이너스 2030 재테크·청년정책 파트너강사<br>현) 서울경제진흥원 크리에이티브포스 2기<br>현) 네이버 공식 클립 크리에이터 · S&amp;A엔터테인먼트 파트너 크리에이터</td></tr>
             <tr><th scope="row">전직</th><td>전) NHN KCP 모바일결제 서비스기획자<br>전) ㈜한솔교육 마케터</td></tr>
+            <tr><th scope="row">자격·수료</th><td>손해보험·제3보험 설계사 자격 (2025.05)<br>서울 공공 청년기관 전문강사 양성과정 1기 수료 (2024.06)</td></tr>
             <tr><th scope="row">학력</th><td>서울과학기술대학교 문예창작학과 · 글로벌경영학과 졸업</td></tr>
           </tbody>
         </table>
@@ -1613,12 +1623,13 @@ addEventListener('scroll',function(){$('#topbar').classList.toggle('scrolled',sc
 var burger=$('#burger'),mm=$('#mobileMenu');
 burger.onclick=function(){
   var open=mm.classList.toggle('open');
+  document.body.classList.toggle('menu-open',open);
   burger.textContent=open?'✕':'☰';
   burger.setAttribute('aria-expanded',open);
   burger.setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기');
 };
 $$('#mobileMenu a').forEach(function(a){a.addEventListener('click',function(){
-  mm.classList.remove('open');burger.textContent='☰';burger.setAttribute('aria-expanded','false');
+  mm.classList.remove('open');document.body.classList.remove('menu-open');burger.textContent='☰';burger.setAttribute('aria-expanded','false');
 })});
 
 /* ripple */
@@ -1737,6 +1748,36 @@ var reviews=[
 ];
 var rhtml=reviews.map(function(r,i){return '<article class="review" tabindex="0" role="button" aria-pressed="false" data-r="'+i+'" aria-label="후기 크게 보기: '+r[1]+'"><div class="stars">★★★★★</div><p>“'+r[0]+'”</p><footer>'+r[1]+'</footer></article>'}).join('');
 $('#reviewTrack').innerHTML=rhtml+rhtml;
+
+/* 후기 마퀴: 읽기 편한 일정 속도(px/s) · 끊김 없는 순환 · 터치/호버/스크롤 시 일시정지 */
+var mq=$('.marquee'), mqTrack=$('#reviewTrack');
+function sizeMarquee(){
+  if(!mqTrack)return;
+  var half=(mqTrack.scrollWidth-20)/2+10; /* 한 세트 + 카드 사이 간격 */
+  var speed=innerWidth<=640?30:42; /* px/s */
+  mqTrack.style.setProperty('--dur',Math.max(45,half/speed).toFixed(1)+'s');
+}
+sizeMarquee();
+addEventListener('resize',sizeMarquee,{passive:true});
+if(mq){
+  var mqTimer;
+  function mqPause(){mq.classList.add('is-paused')}
+  function mqResume(d){clearTimeout(mqTimer);mqTimer=setTimeout(function(){mq.classList.remove('is-paused')},d||3000)}
+  mq.addEventListener('pointerdown',function(){mqPause()});
+  addEventListener('pointerup',function(){if(mq.classList.contains('is-paused'))mqResume(3500)});
+  mq.addEventListener('touchstart',function(){mqPause()},{passive:true});
+  mq.addEventListener('touchend',function(){mqResume(4500)},{passive:true});
+  mq.addEventListener('touchcancel',function(){mqResume(4500)},{passive:true});
+  mq.addEventListener('mouseenter',function(){mqPause()});
+  mq.addEventListener('mouseleave',function(){mqResume(150)});
+  mq.addEventListener('focusin',function(){mqPause()});
+  mq.addEventListener('focusout',function(){mqResume(150)});
+  mq.addEventListener('scroll',function(){mqPause();mqResume(4500)},{passive:true});
+  var mqDrag=false,mqX=0,mqL=0;
+  mq.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;mqDrag=true;mqX=e.clientX;mqL=mq.scrollLeft});
+  addEventListener('pointermove',function(e){if(!mqDrag)return;mq.scrollLeft=mqL-(e.clientX-mqX)});
+  addEventListener('pointerup',function(){mqDrag=false});
+}
 
 /* HISTORY accordion */
 var hist=[
@@ -1885,9 +1926,14 @@ $$('.review').forEach(function(el){
 });
 showReview(0);
 /* bottom inquiry pill: show after scroll, hide at contact/footer */
-var fab=$('#fab'),fabHidden=false;
-function fabUpdate(){fab.classList.toggle('show2',!fabHidden)}
-addEventListener('scroll',fabUpdate,{passive:true});
+var fab=$('#fab'),fabHidden=false,fabDown=false,lastY=scrollY,downAcc=0,upAcc=0;
+function fabUpdate(){fab.classList.toggle('show2',!fabHidden);fab.classList.toggle('fab-down',fabDown&&!fabHidden)}
+addEventListener('scroll',function(){
+  var y=scrollY,d=y-lastY;lastY=y;
+  if(d>0){downAcc+=d;upAcc=0;if(downAcc>60&&y>420){fabDown=true;downAcc=0}}
+  else if(d<0){upAcc-=d;downAcc=0;if(upAcc>30){fabDown=false;upAcc=0}}
+  fabUpdate();
+},{passive:true});
 var fabIO=new IntersectionObserver(function(es){es.forEach(function(e){fabHidden=e.isIntersecting;fabUpdate()})},{threshold:.12});
 ['contact'].forEach(function(id){var el=document.getElementById(id);if(el)fabIO.observe(el)});
 var foot=document.querySelector('.site-foot'); if(foot)fabIO.observe(foot);
