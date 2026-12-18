@@ -44,7 +44,7 @@ function applyDealToCalc(rate, kind){
   "operatingSystem": "Web",
   "inLanguage": "ko-KR",
   "isAccessibleForFree": true,
-  "dateModified": "2026-12-17",
+  "dateModified": "2026-12-19",
   "description": "선납이연 계산기로 선납이연 1 6 5·6-1-5·1-11·6-6 방식의 세후 이자를 비교하고, 새마을금고·신협 특판 적금 목록, 신협 세금우대 1.4%·5.9%·9.5% 세율, 예금담보대출 이자와 지점 안전 신호등까지 한 화면에서 확인하는 예적금 도구입니다.",
   "featureList": [
     "선납이연 1 6 5·6-1-5·1-11·6-6 방식별 세후 이자 비교",
@@ -1800,6 +1800,51 @@ function applyDealToCalc(rate, kind){
 
   const DEFAULT_SPECIAL_RATES = [
     {
+      id: "jinyoung-nh-2612",
+      name: "진영농협 정기적금 특판",
+      branch: "진영농협 (경남 김해)",
+      type: "적금",
+      rate: "연 5.10%",
+      term: "18개월",
+      monthsList: [18],
+      channel: "비대면 (NH콕뱅크)",
+      limit: "월 10만 원 이상 무제한 (1인 5계좌 · 총 100억)",
+      condition: "12/17~1/15 판매 · 가입제한 없음 · 2026.06 공시 3등급 주의(순자본 8.93%)",
+      grade: "3등급 주의",
+      gradeLevel: "warn",
+      status: "open"
+    },
+    {
+      id: "cheongdo-ch-2612",
+      name: "청도축산농협 정기예탁금 특판",
+      branch: "청도축산농협 (경북 청도)",
+      type: "예금",
+      rate: "연 4.50%",
+      term: "5개월",
+      monthsList: [5],
+      channel: "비대면 / 방문 (NH콕뱅크·영업점)",
+      limit: "100만~1억 원 (최대 3좌)",
+      condition: "12/18 농협 특판 1위 (~12/28 예정 · 한도 소진 시 종료)",
+      grade: "공시 확인",
+      gradeLevel: "neutral",
+      status: "open"
+    },
+    {
+      id: "baekam-nh-2612",
+      name: "백암농협 다같이동행예금",
+      branch: "백암농협 (경기 용인)",
+      type: "예금",
+      rate: "연 4.45%",
+      term: "8개월",
+      monthsList: [8],
+      channel: "비대면 / 방문 (NH콕뱅크·영업점)",
+      limit: "100만~3억 원 (최대 3좌)",
+      condition: "12/18 농협 특판 2위 · 기본 2.784% + 특판 1.666%p (~12/31)",
+      grade: "공시 확인",
+      gradeLevel: "neutral",
+      status: "open"
+    },
+    {
       id: "jeonbuk-dentist-cu-2612",
       name: "전북치과의사신협 e-파란적금",
       branch: "전북치과의사신협 (전북 전주)",
@@ -1884,10 +1929,10 @@ function applyDealToCalc(rate, kind){
       monthsList: [9],
       channel: "비대면 (NH콕뱅크 / 이벤트)",
       limit: "100만 ~ 5억 원 · 계좌수 제한 없음",
-      condition: "12/14 뽐뿌 등록 · 9개월 단기 고금리 특판 (한도 소진 시 조기 마감)",
+      condition: "12/18 특판 종료(목록 제외 확인) · 9개월 단기 4.60% 마감",
       grade: "1등급",
       gradeLevel: "safe",
-      status: "open"
+      status: "closed"
     },
     {
       id: "munnae-nh-2612",
@@ -2100,7 +2145,7 @@ function applyDealToCalc(rate, kind){
   }
 
   function renderSpecialRates() {
-    const updatedAt = localStorage.getItem("special_updated_at") || "2026-12-17 12:04 KST";
+    const updatedAt = localStorage.getItem("special_updated_at") || "2026-12-19 00:05 KST";
     document.getElementById("specialUpdatedBadge").textContent = updatedAt;
 
     let list = DEFAULT_SPECIAL_RATES;
