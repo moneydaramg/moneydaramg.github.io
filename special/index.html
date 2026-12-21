@@ -44,7 +44,7 @@ function applyDealToCalc(rate, kind){
   "operatingSystem": "Web",
   "inLanguage": "ko-KR",
   "isAccessibleForFree": true,
-  "dateModified": "2026-12-21",
+  "dateModified": "2026-12-22",
   "description": "선납이연 계산기로 선납이연 1 6 5·6-1-5·1-11·6-6 방식의 세후 이자를 비교하고, 새마을금고·신협 특판 적금 목록, 신협 세금우대 1.4%·5.9%·9.5% 세율, 예금담보대출 이자와 지점 안전 신호등까지 한 화면에서 확인하는 예적금 도구입니다.",
   "featureList": [
     "선납이연 1 6 5·6-1-5·1-11·6-6 방식별 세후 이자 비교",
@@ -1637,6 +1637,81 @@ function applyDealToCalc(rate, kind){
 
   const DEFAULT_SPECIAL_RATES = [
     {
+      id: "bukyung-nh-2612",
+      name: "부경양돈농협 정기적금 특판",
+      branch: "부경양돈농협 (경남 김해)",
+      type: "적금",
+      rate: "연 5.30%",
+      term: "14개월",
+      monthsList: [14],
+      channel: "비대면 (NH콕뱅크)",
+      limit: "월 10만~1,000만 원 (1인 10계좌 · 총 1만 좌/140억)",
+      condition: "12/21~1/20 판매 · 가입제한 없음 · 2025년 자본 2,212억(경남 1위)·2등급(순자본 11.20%)",
+      grade: "2등급",
+      gradeLevel: "safe",
+      status: "open"
+    },
+    {
+      id: "pyeongchang-nh-2612",
+      name: "평창영월정선축산농협 정기예탁금 특판",
+      branch: "평창영월정선축산농협 (강원 평창)",
+      type: "예금",
+      rate: "연 4.45%",
+      term: "기간·조건 공시 확인",
+      monthsList: [12],
+      channel: "비대면 / 방문 (NH콕뱅크·영업점 확인)",
+      limit: "12/31까지 (D-9 · 한도 소진 시 종료)",
+      condition: "12/21 농협 금융상품몰 특판 공시 · 경영등급 공시 확인",
+      grade: "공시 확인",
+      gradeLevel: "neutral",
+      status: "open"
+    },
+    {
+      id: "guryongpo-sh-2612",
+      name: "구룡포수협 Sh얼쑤적금",
+      branch: "구룡포수협 (경북 포항)",
+      type: "적금",
+      rate: "연 5.10%",
+      term: "12개월",
+      monthsList: [12],
+      channel: "비대면 (수협파트너뱅크)",
+      limit: "월 1~300만 원 (한도 소진 시 종료)",
+      condition: "12/21 신규 확인 · 2026.06 공시 4등급 위험(신용사업 자본잠식 -154억·순자본 0.37%·연체율 5.58%)",
+      grade: "4등급 위험",
+      gradeLevel: "danger",
+      status: "open"
+    },
+    {
+      id: "giheung-nh-2612",
+      name: "기흥농협 정기예탁금 특판",
+      branch: "기흥농협 (경기 용인)",
+      type: "예금",
+      rate: "연 4.50%",
+      term: "9~10개월",
+      monthsList: [9, 10],
+      channel: "비대면 / 방문 (NH콕뱅크·인터넷·영업점)",
+      limit: "100만 원 이상 (D-9 · 한도 소진 시 종료)",
+      condition: "12/21 신규 · 기본 2.883%+특판 1.517%p+비대면 0.10%p(창구 4.40%) · 2024년말 수신 9,136억 · 경영등급 공시 확인",
+      grade: "공시 확인",
+      gradeLevel: "neutral",
+      status: "open"
+    },
+    {
+      id: "yulmyeon-nh-2612",
+      name: "율면농협 정기예탁금 특판",
+      branch: "율면농협 (경기 이천)",
+      type: "예금",
+      rate: "연 4.40%",
+      term: "4개월",
+      monthsList: [4],
+      channel: "비대면 / 방문 (NH콕뱅크·영업점)",
+      limit: "한도 소진 시 종료 (D-3)",
+      condition: "12/21 신규 · 4개월 단기 연 4.40% (1,000만 원 세후 약 12.4만 원) · 경영등급 공시 확인",
+      grade: "공시 확인",
+      gradeLevel: "neutral",
+      status: "open"
+    },
+    {
       id: "cheonho-mg-2612",
       name: "천호새마을금고 정기예탁금 특판",
       branch: "천호새마을금고 (서울 강동)",
@@ -1660,7 +1735,7 @@ function applyDealToCalc(rate, kind){
       term: "4개월",
       monthsList: [4],
       channel: "비대면 / 방문 (NH콕뱅크·영업점)",
-      limit: "한도 소진 시 종료 (D-8)",
+      limit: "한도 소진 시 종료 (D-6)",
       condition: "12/20 NH콕뱅크 특판 1위 · 2025년말 1등급(순자본 8.12%·유동성 100.27%)",
       grade: "1등급",
       gradeLevel: "safe",
@@ -1691,7 +1766,7 @@ function applyDealToCalc(rate, kind){
       monthsList: [18, 12],
       channel: "비대면 (NH콕뱅크·NH스마트뱅킹)",
       limit: "월 20~100만 원 (1인 1계좌 · 조기종료 가능)",
-      condition: "12/21(월)~12/24(목) 판매 중(오늘 오픈) · 기본 3.4%+특판 2.1%p · 2025.06 공시 1등급(순자본 9.52%)",
+      condition: "12/21(월)~12/24(목) 판매 중 · 기본 3.4%+특판 2.1%p · 2025.06 공시 1등급(순자본 9.52%)",
       grade: "1등급",
       gradeLevel: "safe",
       status: "open"
@@ -1714,7 +1789,7 @@ function applyDealToCalc(rate, kind){
     {
       id: "pyeonghwa-mg-2612",
       name: "평화새마을금고 Block예금",
-      branch: "평화새마을금고 (지점 확인)",
+      branch: "평화새마을금고 (서울 중구)",
       type: "예금",
       rate: "연 4.40%",
       term: "12개월",
@@ -1750,11 +1825,11 @@ function applyDealToCalc(rate, kind){
       term: "6~9개월",
       monthsList: [6, 9],
       channel: "비대면 / 방문 (NH콕뱅크·영업점)",
-      limit: "한도 소진 시 종료 (D-12)",
-      condition: "12/19 농협 특판 1위 · 기본 2.70%+특판 1.78%p (창구 4.48%·앱 4.50%) · 2025년말 1등급(순자본 8.57%)",
+      limit: "한도 소진·판매 마감 (12/21 목록 제외)",
+      condition: "12/21 특판 종료(NH콕뱅크 목록 제외 확인) · 6~9개월 4.50% 마감 · 2025년말 1등급(순자본 8.57%)",
       grade: "1등급",
       gradeLevel: "safe",
-      status: "open"
+      status: "closed"
     },
     {
       id: "seogwipo-nh-2612",
@@ -1765,7 +1840,7 @@ function applyDealToCalc(rate, kind){
       term: "16개월",
       monthsList: [16],
       channel: "비대면 / 방문 (NH콕뱅크·영업점)",
-      limit: "한도 소진 시 종료 (D-12)",
+      limit: "한도 소진 시 종료 (D-9)",
       condition: "12/19 농협 특판 2위 · 기본 3.50%+특판 0.80%p+앱 0.10%+급여우대 0.10%p (금융자산 1조·연체율 1.67%)",
       grade: "공시 확인",
       gradeLevel: "neutral",
@@ -2132,7 +2207,7 @@ function applyDealToCalc(rate, kind){
   }
 
   function renderSpecialRates() {
-    const updatedAt = localStorage.getItem("special_updated_at") || "2026-12-21 00:02 KST";
+    const updatedAt = localStorage.getItem("special_updated_at") || "2026-12-22 00:03 KST";
     document.getElementById("specialUpdatedBadge").textContent = updatedAt;
 
     let list = DEFAULT_SPECIAL_RATES;
