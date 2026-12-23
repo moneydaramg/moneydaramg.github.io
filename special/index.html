@@ -1528,6 +1528,20 @@ function applyDealToCalc(rate, kind){
     renderSaved();
   });
 
+  window.initialData = {
+    portals: [
+      { sector: "금융감독원", name: "금융상품한눈에", url: "https://finlife.fss.or.kr/finlife/main/main.do", tip: "은행·저축은행·보험·카드사 예적금·대출 금리 통합 비교공시" },
+      { sector: "은행", name: "은행연합회 소비자포털", url: "https://portal.kfb.or.kr/compare/main.php", tip: "은행 예금·적금·대출 금리 및 수수료 비교" },
+      { sector: "저축은행", name: "저축은행중앙회 소비자포털", url: "https://www.fsb.or.kr/cps_index.act", tip: "저축은행 금리 비교·소비자 공시 안내" },
+      { sector: "신협", name: "신협 조합 경영공시", url: "https://www.cu.co.kr/cu/ad/disclosureList.do?mi=100518", tip: "가입할 신협 조합의 경영공시·경영실태평가 등급 확인" },
+      { sector: "농·축협", name: "농협 농·축협 경영공시", url: "https://nonghyup.com/introduce/operation/officialNoticeList.do", tip: "지역 농·축협 단위조합 경영공시 조회" },
+      { sector: "수협", name: "수협 조합 경영공시실", url: "https://www.suhyup.co.kr/suhyup/267/subview.do", tip: "가입할 수협 조합의 경영공시 확인" },
+      { sector: "새마을금고", name: "MG새마을금고 정기공시", url: "https://www.kfcc.co.kr/gumgo/regulardisclosure.do", tip: "금고명으로 검색해 BIS·연체율 등 경영지표 확인" },
+      { sector: "산림조합", name: "산림조합 회원조합 경영공시", url: "https://www.nfcf.or.kr/forest/user.tdf?a=user.cooperative.CooperativeApp&c=2001&p=10000&mc=KOR_INTRO_ANC02", tip: "산림조합 경영공시 확인" },
+      { sector: "금융감독원", name: "전자공시 DART", url: "https://dart.fss.or.kr/", tip: "은행·보험·증권사 공시 문서 검색" }
+    ]
+  };
+
   function renderPortals() {
     const portals = (window.initialData && window.initialData.portals) || [];
     const el = document.getElementById("portalList");
