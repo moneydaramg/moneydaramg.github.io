@@ -44,7 +44,7 @@ function applyDealToCalc(rate, kind){
   "operatingSystem": "Web",
   "inLanguage": "ko-KR",
   "isAccessibleForFree": true,
-  "dateModified": "2026-12-24",
+  "dateModified": "2026-12-25",
   "description": "선납이연 계산기로 선납이연 1 6 5·6-1-5·1-11·6-6 방식의 세후 이자를 비교하고, 새마을금고·신협 특판 적금 목록, 신협 세금우대 1.4%·5.9%·9.5% 세율, 예금담보대출 이자와 지점 안전 신호등까지 한 화면에서 확인하는 예적금 도구입니다.",
   "featureList": [
     "선납이연 1 6 5·6-1-5·1-11·6-6 방식별 세후 이자 비교",
@@ -1651,6 +1651,36 @@ function applyDealToCalc(rate, kind){
 
   const DEFAULT_SPECIAL_RATES = [
     {
+      id: "saetongyeong-nh-2612",
+      name: "새통영농협 다같이동행예금 특판",
+      branch: "새통영농협 (경남 통영)",
+      type: "예금",
+      rate: "연 4.50%",
+      term: "12개월",
+      monthsList: [12],
+      channel: "비대면 / 방문 (NH콕뱅크·영업점)",
+      limit: "~2027/01/23 (D-29 · 한도 소진 시 종료)",
+      condition: "12/24 농협 특판 2위 · 기본 3.40%+특판 1.10%p(창구 동일) · 1,000만 원 12개월 세후 380,700원 · 최신 개별 등급 공시 확인",
+      grade: "공시 확인",
+      gradeLevel: "neutral",
+      status: "open"
+    },
+    {
+      id: "jeju-gamgyul-nh-2612",
+      name: "제주감귤농협 정기예탁금 특판",
+      branch: "제주감귤농협 (제주 서귀포)",
+      type: "예금",
+      rate: "연 4.45%",
+      term: "9개월",
+      monthsList: [9],
+      channel: "비대면 / 방문 (NH콕뱅크·영업점)",
+      limit: "~2027/01/23 (D-29 · 한도 소진 시 종료)",
+      condition: "12/24 농협 특판 4위 · 앱·인터넷 우대 0.05%p 포함(창구 4.40%) · 2026.06 공시 2등급(순자본 8.34%·총자본 10.37%·유동성 129.82%·연체율 4.46%)",
+      grade: "2등급",
+      gradeLevel: "safe",
+      status: "open"
+    },
+    {
       id: "bukyung-nh-dep-2612",
       name: "부경양돈농협 정기예탁금 특판",
       branch: "부경양돈농협 (경남 김해)",
@@ -1659,11 +1689,11 @@ function applyDealToCalc(rate, kind){
       term: "13개월",
       monthsList: [13],
       channel: "비대면 (NH콕뱅크·인터넷뱅킹)",
-      limit: "한도 소진 시 종료 (D-29)",
-      condition: "12/23 신규 2위 · 기본 3.40%+특판 0.60%p+비대면 우대 0.50%p(창구 4.00%) · 2025년 자본 2,212억·2등급(순자본 11.20%)",
+      limit: "한도 소진·목록 제외 (12/24 확인)",
+      condition: "12/24 특판 종료(NH콕뱅크 TOP5 목록 제외 확인) · 13개월 4.50% 마감 · 2025년 자본 2,212억·2등급(순자본 11.20%)",
       grade: "2등급",
       gradeLevel: "safe",
-      status: "open"
+      status: "closed"
     },
     {
       id: "jeju-andeok-nh-2612",
@@ -1674,11 +1704,11 @@ function applyDealToCalc(rate, kind){
       term: "7개월",
       monthsList: [7],
       channel: "비대면 / 방문 (NH콕뱅크·영업점 확인)",
-      limit: "한도 소진 시 종료 (D-4)",
-      condition: "12/23 농협 특판 4위 · 7개월 연 4.40% · 클린뱅크 명예의 전당 선정 이력 · 최신 개별 등급 공시 확인",
+      limit: "한도 소진·목록 제외 (12/24 확인)",
+      condition: "12/24 특판 종료(NH콕뱅크 TOP5 목록 제외 확인) · 7개월 4.40% 마감 · 클린뱅크 명예의 전당 선정 이력",
       grade: "공시 확인",
       gradeLevel: "neutral",
-      status: "open"
+      status: "closed"
     },
     {
       id: "seowonju-cu-2612",
@@ -1720,7 +1750,7 @@ function applyDealToCalc(rate, kind){
       monthsList: [12],
       channel: "비대면 (신협ON뱅크)",
       limit: "한도 소진 시 종료",
-      condition: "12/23 뱅크피클 공시 4.36% 유지(경제나침반 상위 목록 제외·가입 전 앱 확인) · 2026.06 공시 4등급 위험(총자본 -1.31%·순자본 3.24%·연체율 9.51%)",
+      condition: "12/24 뱅크피클 공시 4.36% 유지(경제나침반 상위 목록 제외·가입 전 앱 확인) · 2026.06 공시 4등급 위험(총자본 -1.31%·순자본 3.24%·연체율 9.51%)",
       grade: "4등급 위험",
       gradeLevel: "danger",
       status: "open"
@@ -1734,7 +1764,7 @@ function applyDealToCalc(rate, kind){
       term: "9개월",
       monthsList: [9],
       channel: "비대면 / 방문 (NH콕뱅크·영업점 확인)",
-      limit: "~2027/01/13 (D-20 · 한도 소진 시 종료)",
+      limit: "~2027/01/13 (D-19 · 한도 소진 시 종료)",
       condition: "12/23 농협 특판 TOP5(9개월 확정) · 2025.06 공시 2등급(순자본 8.58%·유동성 122.34%·순고정이하 6.01%)",
       grade: "2등급",
       gradeLevel: "safe",
@@ -1764,7 +1794,7 @@ function applyDealToCalc(rate, kind){
       term: "7개월",
       monthsList: [7],
       channel: "비대면 / 방문 (NH콕뱅크·영업점)",
-      limit: "~2027/01/21 (D-28 · 한도 소진 시 종료)",
+      limit: "~2027/01/21 (D-27 · 한도 소진 시 종료)",
       condition: "12/22 신규 · 기본 2.90%+특판 1.60%p(앱 조건 없음) · 2026.06 공시 1등급(순자본 10.90%·유동성 117.45%)",
       grade: "1등급",
       gradeLevel: "safe",
@@ -1824,7 +1854,7 @@ function applyDealToCalc(rate, kind){
       term: "9개월",
       monthsList: [9],
       channel: "비대면 / 방문 (NH콕뱅크·영업점 확인)",
-      limit: "12/31까지 (D-7 · 한도 소진 시 종료)",
+      limit: "12/31까지 (D-6 · 한도 소진 시 종료)",
       condition: "12/22 NH콕뱅크 특판 공시 · 9개월 연 4.45%(창구 가입 가능) · 경영등급 공시 확인",
       grade: "공시 확인",
       gradeLevel: "neutral",
@@ -1854,7 +1884,7 @@ function applyDealToCalc(rate, kind){
       term: "9~10개월",
       monthsList: [9, 10],
       channel: "비대면 / 방문 (NH콕뱅크·인터넷·영업점)",
-      limit: "100만 원 이상 (D-7 · 한도 소진 시 종료)",
+      limit: "100만 원 이상 (D-6 · 한도 소진 시 종료)",
       condition: "12/21 신규 · 기본 2.883%+특판 1.517%p+비대면 0.10%p(창구 4.40%) · 2024년말 수신 9,136억 · 경영등급 공시 확인",
       grade: "공시 확인",
       gradeLevel: "neutral",
@@ -1869,7 +1899,7 @@ function applyDealToCalc(rate, kind){
       term: "4개월",
       monthsList: [4],
       channel: "비대면 / 방문 (NH콕뱅크·영업점)",
-      limit: "한도 소진 시 종료 (D-1)",
+      limit: "12/25 오늘 마감 (D-DAY · 한도 소진 시 종료)",
       condition: "12/21 신규 · 4개월 단기 연 4.40% (1,000만 원 세후 약 12.4만 원) · 경영등급 공시 확인",
       grade: "공시 확인",
       gradeLevel: "neutral",
@@ -2109,11 +2139,11 @@ function applyDealToCalc(rate, kind){
       term: "12개월",
       monthsList: [12],
       channel: "비대면 (NH콕뱅크)",
-      limit: "월 10만~1,000만 원 (1인 10계좌 · 총 30억 · 12/24 오늘 마감)",
-      condition: "12/14~12/24 판매 · 가입제한 없음 · 클린뱅크 금메달",
+      limit: "판매 마감 (12/24 23:00 종료)",
+      condition: "12/14~12/24 23:00 판매 종료 · 가입제한 없음 · 클린뱅크 금메달",
       grade: "1등급",
       gradeLevel: "safe",
-      status: "open"
+      status: "closed"
     },
     {
       id: "myeolchi-sh-2612",
@@ -2371,7 +2401,7 @@ function applyDealToCalc(rate, kind){
   }
 
   function renderSpecialRates() {
-    const updatedAt = localStorage.getItem("special_updated_at") || "2026-12-24 00:06 KST";
+    const updatedAt = localStorage.getItem("special_updated_at") || "2026-12-25 00:02 KST";
     document.getElementById("specialUpdatedBadge").textContent = updatedAt;
 
     let list = DEFAULT_SPECIAL_RATES;
