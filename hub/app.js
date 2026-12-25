@@ -93,19 +93,29 @@
     if (s && h.secondaryCta) { s.textContent = h.secondaryCta.label; if (h.secondaryCta.href) s.setAttribute('href', h.secondaryCta.href); }
   }
 
-  /* ── 홈 1 · 폰 진열대 (실제 앱 캡처) ──────────────────────────────────── */
+  /* ── 홈 1 · 폰 진열대 (미니 UI 목업) ──────────────────────────────────── */
   function renderShelf() {
     var host = document.getElementById('phoneShelf');
     if (!host) return;
     host.innerHTML = (D.shelf || []).map(function (c) {
       var badgeCls = 'badge' + (c.badgeStyle === 'open' ? ' open' : '');
+      var m = c.mock || {};
+      var chips = (m.chips || []).map(function (ch) {
+        return '<span class="mk-chip' + (ch.solid ? ' solid' : '') + '">' + esc(ch.text) + '</span>';
+      }).join('');
+      var valueCls = 'mk-value' + (m.unit ? '' : ' mk-value--text');
       return '<article class="phone phone--' + esc(c.tone || 'yellow') + '">'
         + '<div class="screen">'
         + '<div class="status" aria-hidden="true"><span>9:41</span><span class="dots">●●●</span></div>'
         + '<span class="' + badgeCls + '">' + esc(c.badge || '') + '</span>'
-        + '<a class="phone-art" href="' + esc(c.href) + '" tabindex="-1" aria-hidden="true">'
-        + '<img src="' + esc(c.img) + '" alt="' + esc(c.alt || '') + '" style="object-position:' + esc(c.pos || '50% 0%') + '" loading="eager">'
-        + '</a>'
+        + '<div class="phone-mock" aria-hidden="true">'
+        + '<p class="mk-kicker">' + esc(m.kicker || '') + '</p>'
+        + '<div class="mk-body">'
+        + '<p class="' + valueCls + '">' + esc(m.value || '') + (m.unit ? '<small>' + esc(m.unit) + '</small>' : '') + '</p>'
+        + '<div class="mk-rule"></div>'
+        + '</div>'
+        + '<div class="mk-chips">' + chips + '</div>'
+        + '</div>'
         + '<h3>' + esc(c.title) + '</h3>'
         + '<p class="desc">' + esc(c.desc) + '</p>'
         + '<p class="price">' + esc(c.price) + '</p>'

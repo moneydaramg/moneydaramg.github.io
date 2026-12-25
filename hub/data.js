@@ -57,8 +57,10 @@ window.HUB_DATA = {
     secondaryCta: { label: "무료 웹툴 먼저 보기", href: "tools.html" }
   },
 
-  /* ── 홈 1 · 폰 진열대 3대 (실제 앱 캡처) ─────────────────────────────────
-     img: assets/ 실제 캡처 · pos: object-position (잘림 위치 조정)
+  /* ── 홈 1 · 폰 진열대 3대 (미니 UI 목업) ─────────────────────────────────
+     캡처 사진 대신 타이포 + 핵심 숫자 1개 + 얇은 라인 + 배지로 그리는 목업입니다.
+     mock.kicker: 숫자 위 작은 라벨 · mock.value/unit: 핵심 숫자(unit이 없으면 큰 글씨)
+     mock.chips: 아래 배지(2개) · solid: true → 검정 배지
      badgeStyle: "solid"(기본·검정 배지) | "open"(흰 배지 + 검정 테두리)
   */
   shelf: [
@@ -68,7 +70,11 @@ window.HUB_DATA = {
       desc: "혜택, 까먹으면 0원",
       price: "990원",
       cta: "990원으로 받기 →", href: "report.html#cardtech",
-      img: "assets/cardtech-sheet-card.png", alt: "카드테크 1년 관리 시트 실제 화면", pos: "0% 0%"
+      mock: {
+        kicker: "연간 캐시백",
+        value: "+510,000", unit: "원",
+        chips: [{ text: "해지 예정 D-14", solid: true }, { text: "990원" }]
+      }
     },
     {
       id: "nps", tone: "mint", badge: "OPEN · 990원", badgeStyle: "open",
@@ -76,15 +82,23 @@ window.HUB_DATA = {
       desc: "공시 2시간, 한 장으로 1분",
       price: "990원",
       cta: "리포트 보기 →", href: "report.html#nps",
-      img: "assets/nps-chart-mobile.png", alt: "국민연금 뭐 샀어? 월별 수익률 그래프 화면", pos: "50% 0%"
+      mock: {
+        kicker: "2026 누적 수익률",
+        value: "+13.28", unit: "%",
+        chips: [{ text: "국내·미국 TOP 10", solid: true }, { text: "990원" }]
+      }
     },
     {
       id: "tools", tone: "peach", badge: "FREE", badgeStyle: "open",
-      title: "무료 웹툴 6종",
+      title: "무료 웹툴 5종",
       desc: "절세 계좌, 1위부터 확인",
       price: "무료",
       cta: "바로 써보기 →", href: "tools.html",
-      img: "assets/isa-ranking-mobile.png", alt: "ISA·연금저축·IRP 보유금액별 1위 순위표 화면", pos: "50% 16%"
+      mock: {
+        kicker: "내 유형별",
+        value: "1위", unit: "",
+        chips: [{ text: "증권사 10곳 비교", solid: true }, { text: "무료" }]
+      }
     }
   ],
 
@@ -192,7 +206,7 @@ window.HUB_DATA = {
     cta: { label: "990원 정리본 보기 →", href: "report.html" }
   },
 
-  /* ── 무료 웹툴 6종 (홈 요약 카드 · tools.html 상세 카드 공용) ─────────────
+  /* ── 무료 웹툴 5종 (홈 요약 카드 · tools.html 상세 카드 공용) ─────────────
      status: "live" = 바로 열림 / "soon" = 공개 준비 중 / "app" = 피클 앱 미니앱 전용
      링크는 site.links 의 key 를 linkKey 에 적습니다. (special · cardtech · nps · isa)
   */
@@ -262,20 +276,6 @@ window.HUB_DATA = {
         "약정·구독 제한일 자동 계산",
         "상태별 배지 · 남은 일수 표시",
         "캘린더(.ics) 한 번에 등록"
-      ],
-      meta: "피클 앱 미니앱 전용 · 스토어 공개 2026.12.24",
-      linkKey: null,
-      status: "app", statusLabel: "피클 앱 전용"
-    },
-    {
-      id: "support", num: "06", icon: "🌱", category: "피클 앱 전용",
-      name: "주수별 지원금 · 할 일",
-      nameShort: "주수별 지원금",
-      summary: "임신 주수별 지원금과 할 일을 한눈에.",
-      points: [
-        "주수별 지원금 6종 체크",
-        "주차별 할 일과 12구간 타임라인",
-        "병원 가기 전 질문 메모"
       ],
       meta: "피클 앱 미니앱 전용 · 스토어 공개 2026.12.24",
       linkKey: null,
