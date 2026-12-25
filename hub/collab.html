@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>협업·문의 · 머니다람쥐 크리에이터 허브</title>
+  <meta name="description" content="머니다람쥐의 브랜드 협업 이력과 광고·제휴 문의 폼입니다. 스위치원, 카카오멤버십, 와디즈, 미리캔버스 디자인허브 협업.">
+  <meta name="theme-color" content="#fff8e7">
+  <meta property="og:title" content="브랜드도 먼저 찾아왔어요 · 머니다람쥐">
+  <meta property="og:description" content="브랜드 콘텐츠, 제휴, 강의·클래스 제안을 받습니다.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-collab" id="top">
+<div id="confetti" aria-hidden="true"></div>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="top" id="topbar">
+  <div class="top-in">
+    <a class="logo" href="index.html">머니다람쥐<span class="spark" aria-hidden="true">✦</span></a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html">홈</a>
+      <a href="report.html">990원</a>
+      <a href="tools.html">무료 웹툴</a>
+      <a href="collab.html" class="on" aria-current="page">협업</a>
+    </nav>
+    <a class="kakao" href="https://pf.kakao.com/" data-link="kakaoChat" target="_blank" rel="noopener">상담하기</a>
+    <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="mobileNav" aria-label="메뉴 열기">☰</button>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="모바일 메뉴">
+    <div class="wrap">
+      <a href="index.html">홈 <span>→</span></a>
+      <a href="report.html">990원 정리본 <span>→</span></a>
+      <a href="tools.html">무료 웹툴 <span>→</span></a>
+      <a href="collab.html" aria-current="page">협업·문의 <span>→</span></a>
+      <a href="https://moneydaramg.github.io/" data-link="b2bHome" target="_blank" rel="noopener">기업·기관 출강 의뢰 ↗</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="page-head" aria-labelledby="page-title">
+    <div class="wrap">
+      <p class="kicker">WORK &amp; CONTACT</p>
+      <h1 id="page-title">브랜드도 먼저<br>찾아왔어요</h1>
+      <p class="lead">브랜드 콘텐츠, 제휴, 강의·클래스 제안을 받습니다.</p>
+      <p class="head-note">문의는 메일 초안으로 바로 보내실 수 있습니다.</p>
+    </div>
+  </section>
+
+  <section class="work-section" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">COLLABORATION</p>
+          <h2 class="display" id="work-title">협업 이력</h2>
+        </div>
+        <a class="more-link" href="https://moneydaramg.github.io/" data-link="b2bHome" target="_blank" rel="noopener">기업·기관 출강 이력은 공식 홈에서 →</a>
+      </div>
+      <div class="work-grid" id="collabGrid"></div>
+      <div class="press-box" id="pressBox"></div>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="block contact-block">
+        <div class="block-head">
+          <p class="block-kicker">BRAND &amp; PARTNERSHIP</p>
+          <h2 id="contact-title" style="font-size:clamp(24px,3vw,32px)">브랜드 광고·제휴 문의</h2>
+          <p>적어 주시면 메일 초안이 열립니다. 서버로 전송되지 않습니다.</p>
+        </div>
+
+        <form class="inquiry-form" id="inquiryForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="f-company">브랜드·회사명<span class="req" aria-hidden="true">*</span></label>
+              <input id="f-company" name="company" type="text" autocomplete="organization" required>
+            </div>
+            <div class="field">
+              <label for="f-name">담당자명</label>
+              <input id="f-name" name="name" type="text" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="f-email">회신 이메일<span class="req" aria-hidden="true">*</span></label>
+              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+            </div>
+            <div class="field">
+              <label for="f-product">제품·서비스명</label>
+              <input id="f-product" name="product" type="text">
+            </div>
+            <div class="field">
+              <label for="f-type">희망 콘텐츠 형식</label>
+              <select id="f-type" name="contentType">
+                <option value="">선택 안 함</option>
+                <option>유튜브 롱폼</option>
+                <option>유튜브 쇼츠 · 인스타그램 릴스</option>
+                <option>블로그 · 브런치</option>
+                <option>강의 · 클래스</option>
+                <option>기타 제휴</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-budget">예산·단가</label>
+              <input id="f-budget" name="budget" type="text" placeholder="예: 30만 원대 / 협의">
+            </div>
+            <div class="field">
+              <label for="f-deadline">희망 마감일</label>
+              <input id="f-deadline" name="deadline" type="date">
+            </div>
+            <div class="field full">
+              <label for="f-message">제안 내용<span class="req" aria-hidden="true">*</span></label>
+              <textarea id="f-message" name="message" rows="5" required placeholder="제품·서비스 소개, 원하시는 콘텐츠 형식, 일정, 예산을 적어 주세요."></textarea>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">메일 초안 열기 →</button>
+            <button class="btn btn-ghost" type="button" id="copyBtn">내용 복사</button>
+            <span class="form-msg" id="formMsg" role="status" aria-live="polite"></span>
+          </div>
+          <p class="hint">메일 주소는 <a href="mailto:sooyeonly@naver.com" data-mail="text">sooyeonly@naver.com</a>. 메일 앱이 열리지 않으면 ‘내용 복사’로 보내 주세요.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section" id="inquiry" aria-labelledby="inquiry-title">
+    <div class="wrap">
+      <div class="block">
+        <div class="block-head">
+          <p class="block-kicker">CONTACT</p>
+          <h2 id="inquiry-title" style="font-size:clamp(24px,3vw,32px)">상담·문의 안내</h2>
+          <p>용건에 맞는 창구로 보내 주세요.</p>
+        </div>
+        <div class="contact-grid">
+          <a class="contact-card" href="https://pf.kakao.com/" data-link="kakaoChat" target="_blank" rel="noopener">
+            <b>카카오톡 1:1 문의</b>
+            <span>카카오톡 채널로 바로 질문하기 ↗</span>
+          </a>
+          <a class="contact-card" href="mailto:sooyeonly@naver.com" data-mail>
+            <b>이메일</b>
+            <span class="contact-email" data-mail="text">sooyeonly@naver.com</span>
+          </a>
+          <a class="contact-card" href="https://www.youtube.com/" data-link="youtube" target="_blank" rel="noopener">
+            <b>유튜브</b>
+            <span>머니다람쥐 채널 ↗</span>
+          </a>
+          <a class="contact-card" href="https://www.instagram.com/" data-link="instagram" target="_blank" rel="noopener">
+            <b>인스타그램</b>
+            <span>@money_daramg ↗</span>
+          </a>
+        </div>
+        <ul class="plain-list guide-list">
+          <li><b>990원 리포트·시트 구매·해제 코드</b> — 이메일로 알려 주세요.</li>
+          <li><b>브랜드 협업·제휴</b> — 위 문의 폼으로 보내 주세요.</li>
+          <li><b>기업·기관 출강</b> — <a href="https://moneydaramg.github.io/#contact" data-link="b2bHome" target="_blank" rel="noopener">기업·기관 공식 홈</a> 문의로 보내 주세요.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-info">
+      <div class="f-logo">머니다람쥐</div>
+      <p>머니볼그라운드 · 대표 이수연 · 경제·재무 교육<br>2030 사회초년생의 월급관리부터 내집마련까지.<br>금융 정보는 교육 목적이며, 투자 판단과 책임은 본인에게 있습니다.</p>
+      <a href="mailto:sooyeonly@naver.com" data-mail="text">sooyeonly@naver.com</a>
+    </div>
+    <nav class="foot-links" aria-label="바로 가기">
+      <a class="f-box" href="#contact">📣 브랜드 광고·제휴 문의 →</a>
+      <a href="https://moneydaramg.github.io/" data-link="b2bHome" target="_blank" rel="noopener">기업·기관 출강 홈페이지 ↗</a>
+      <a href="https://www.youtube.com/" data-link="youtube" target="_blank" rel="noopener">유튜브</a>
+      <a href="https://www.instagram.com/" data-link="instagram" target="_blank" rel="noopener">인스타그램</a>
+      <a href="https://blog.naver.com/" data-link="blog" target="_blank" rel="noopener">블로그</a>
+      <a href="https://brunch.co.kr/" data-link="brunch" target="_blank" rel="noopener">브런치</a>
+      <a href="https://litt.ly/" data-link="littly" target="_blank" rel="noopener">리틀리</a>
+      <a href="report.html#refund-cardtech">환불 안내</a>
+      <a href="#top">맨 위로</a>
+    </nav>
+  </div>
+  <p class="foot-note">© 2026 머니볼그라운드. All rights reserved.</p>
+</footer>
+
+<a class="fab" href="#contact" aria-label="상담·문의">💬 상담·문의</a>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

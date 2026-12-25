@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>머니다람쥐 크리에이터 허브 · 무료 웹툴 6종과 990원 정리본</title>
+  <meta name="description" content="월급은 그대로인데 왜 나만 돈이 안 모일까? 무료 웹툴 6종과 990원 정리본, 2027 월급관리 체크리스트까지 한곳에서.">
+  <meta name="theme-color" content="#fff8e7">
+  <meta property="og:title" content="머니다람쥐 크리에이터 허브">
+  <meta property="og:description" content="정보는 공짜예요. 시간 아끼는 정리만 990원.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-home" id="top">
+<div id="confetti" aria-hidden="true"></div>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="top" id="topbar">
+  <div class="top-in">
+    <a class="logo" href="index.html">머니다람쥐<span class="spark" aria-hidden="true">✦</span></a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html" class="on" aria-current="page">홈</a>
+      <a href="report.html">990원</a>
+      <a href="tools.html">무료 웹툴</a>
+      <a href="collab.html">협업</a>
+    </nav>
+    <a class="kakao" href="https://pf.kakao.com/" data-link="kakaoChat" target="_blank" rel="noopener">상담하기</a>
+    <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="mobileNav" aria-label="메뉴 열기">☰</button>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="모바일 메뉴">
+    <div class="wrap">
+      <a href="index.html">홈 <span>→</span></a>
+      <a href="report.html">990원 정리본 <span>→</span></a>
+      <a href="tools.html">무료 웹툴 <span>→</span></a>
+      <a href="collab.html">협업·문의 <span>→</span></a>
+      <a href="https://moneydaramg.github.io/" data-link="b2bHome" target="_blank" rel="noopener">기업·기관 출강 의뢰 ↗</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- 1 · 히어로 -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap">
+      <div class="who"><span class="chip" id="heroChip">머니다람쥐 · @money_daramg</span></div>
+      <h1 id="heroTitle">월급은 그대로인데<br><span class="grad">왜 나만</span> 돈이 안 모일까?</h1>
+      <p class="proof" id="heroProof">이미 <b>2,000명+</b>이 머니다람쥐와 월급관리를 시작했어요</p>
+
+      <div class="phone-shelf" id="phoneShelf"></div>
+
+      <div class="hero-cta">
+        <a class="cta-big" id="heroPrimary" href="#shop">990원 상품 보기 →</a>
+        <a class="cta-under" id="heroSecondary" href="tools.html">무료 웹툴 먼저 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · 공감 한 줄 -->
+  <section class="emo" aria-labelledby="emoTitle">
+    <div class="wrap">
+      <h2 id="emoTitle">월급날엔 <span class="grad">부자</span>,<br>말일엔 <span class="grad">거지</span>였다면</h2>
+      <p id="emoSub">지금부터, 새는 돈부터 막아요</p>
+    </div>
+  </section>
+
+  <!-- 3 · 실제 후기 + 실적 마퀴 -->
+  <section class="proof-sec" aria-labelledby="proofTitle">
+    <h2 id="proofTitle">이미 많은 분들이 머니다람쥐와 함께하고 있어요</h2>
+    <div class="marquee" id="marquee" aria-label="실제 수강생 후기와 강의 이력">
+      <div class="m-row" id="mRowA"></div>
+      <div class="m-row rev" id="mRowB"></div>
+    </div>
+    <p class="proof-note" id="proofNote"></p>
+    <a class="cta-big" id="proofCta" href="#shop">2027년, 돈 모으기 시작하기 →</a>
+  </section>
+
+  <!-- 4 · 책 3권 티저 -->
+  <section class="books-sec" aria-labelledby="booksTitle">
+    <div class="wrap center">
+      <h2 id="booksTitle">따라 하는 월급관리 레시피</h2>
+      <div class="books" id="booksGrid"></div>
+      <a class="more" id="booksMore" href="#check">더보기 +</a>
+    </div>
+  </section>
+
+  <!-- 5 · 3초 자가체크 -->
+  <section class="sec center" id="check" aria-labelledby="checkTitle">
+    <div class="wrap">
+      <h2 id="checkTitle">하나라도 해당되면,<br><span class="grad">이미 손해 보고 있어요</span></h2>
+      <div class="check-grid" id="checkGrid"></div>
+      <p class="check-result" id="checkMsg" role="status" aria-live="polite">체크해 보세요. <b>3초</b>면 됩니다.</p>
+    </div>
+  </section>
+
+  <!-- 6 · 무료 웹툴 -->
+  <section class="sec center" id="tools" aria-labelledby="toolsTitle">
+    <div class="wrap">
+      <h2 id="toolsTitle">일단 공짜로<br>계산부터 해보세요</h2>
+      <p class="sub" id="toolsSub">숫자를 눈으로 보면 결정이 쉬워집니다.</p>
+      <div class="tool-grid" id="toolGridHome"></div>
+      <a class="cta-under" href="tools.html">무료 웹툴 6종 전부 보기 →</a>
+    </div>
+  </section>
+
+  <!-- 7 · 990원 상품 -->
+  <section class="sec center" id="shop" aria-labelledby="shopTitle">
+    <div class="wrap">
+      <h2 id="shopTitle">정보는 공짜예요.<br><span class="grad">시간 아끼는 정리</span>만 990원.</h2>
+      <p class="sub" id="shopSub">커피 한 잔도 안 되는 가격. 대신 검색 2시간을 돌려드립니다.</p>
+      <div class="shop-grid" id="shopGrid"></div>
+    </div>
+  </section>
+
+  <!-- 8 · VS 비교 -->
+  <section class="sec center" id="why" aria-labelledby="vsTitle">
+    <div class="wrap">
+      <h2 id="vsTitle">직접 하면 2시간,<br>정리본은 1분</h2>
+      <div class="vs" id="vsGrid"></div>
+    </div>
+  </section>
+
+  <!-- 9 · 협업 이력 · 프로필 · FAQ -->
+  <section class="sec center" id="collab" aria-labelledby="collabTitle">
+    <div class="wrap">
+      <h2 id="collabTitle">브랜드도 먼저<br>찾아왔어요</h2>
+      <div class="logo-wall" id="collabChips"></div>
+      <div class="profile-card" id="profileCard"></div>
+      <div class="faq" id="homeFaq"></div>
+    </div>
+  </section>
+
+  <!-- 10 · 가입 보상 -->
+  <section class="reward js-freebie" id="reward" aria-label="가입 보상"></section>
+
+  <!-- 11 · 최종 CTA -->
+  <section class="final" aria-labelledby="finalTitle">
+    <div class="wrap">
+      <span class="gift" id="finalGift">🎁 가입 보상 2027 월급관리 체크리스트, 준비 중</span>
+      <h2 id="finalTitle">오늘도 검색만 하다<br>미루실 건가요?</h2>
+      <div><a class="cta-big" id="finalBtn" href="tools.html">무료 웹툴부터 시작하기 →</a></div>
+      <div class="row" id="finalRow"></div>
+    </div>
+    <div class="sun" aria-hidden="true"></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-info">
+      <div class="f-logo">머니다람쥐</div>
+      <p>머니볼그라운드 · 대표 이수연 · 경제·재무 교육<br>2030 사회초년생의 월급관리부터 내집마련까지.<br>금융 정보는 교육 목적이며, 투자 판단과 책임은 본인에게 있습니다.</p>
+      <a href="mailto:sooyeonly@naver.com" data-mail="text">sooyeonly@naver.com</a>
+    </div>
+    <nav class="foot-links" aria-label="바로 가기">
+      <a class="f-box" href="collab.html#contact">📣 브랜드 광고·제휴 문의 →</a>
+      <a href="https://moneydaramg.github.io/" data-link="b2bHome" target="_blank" rel="noopener">기업·기관 출강 홈페이지 ↗</a>
+      <a href="https://www.youtube.com/" data-link="youtube" target="_blank" rel="noopener">유튜브</a>
+      <a href="https://www.instagram.com/" data-link="instagram" target="_blank" rel="noopener">인스타그램</a>
+      <a href="https://blog.naver.com/" data-link="blog" target="_blank" rel="noopener">블로그</a>
+      <a href="https://brunch.co.kr/" data-link="brunch" target="_blank" rel="noopener">브런치</a>
+      <a href="https://litt.ly/" data-link="littly" target="_blank" rel="noopener">리틀리</a>
+      <a href="report.html#refund-cardtech">환불 안내</a>
+      <a href="#top">맨 위로</a>
+    </nav>
+  </div>
+  <p class="foot-note">© 2026 머니볼그라운드. All rights reserved.</p>
+</footer>
+
+<a class="fab" href="collab.html#contact" aria-label="상담·문의">💬 상담·문의</a>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
