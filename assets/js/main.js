@@ -173,7 +173,7 @@
     { c: 'life', img: 'assets/img/work-08.webp', tag: '도서관·생활', date: '실습', t: '엑셀 가계부 실습', p: '표를 함께 채우며 질문받는 시간' }
   ];
   var cardsEl = $('#cards');
-  if (cardsEl) {
+  if (cardsEl && !cardsEl.children.length) {
     cardsEl.innerHTML = works.map(function (w) {
       return '<article class="card tilt reveal" data-c="' + w.c + '"><div class="ph"><img src="' + w.img + '" alt="' + w.t + ' 현장" loading="lazy" decoding="async"><span class="tag">' + w.tag + '</span></div>' +
         '<div class="meta"><time>' + w.date + '</time><h3>' + w.t + '</h3><p>' + w.p + '</p></div></article>';
@@ -219,7 +219,7 @@
       meta: ['소규모 워크숍', '4~12회기 과정'] }
   ];
   var svcTabsEl = $('#svcTabs'), svcBox = $('#svcBox');
-  if (svcTabsEl) {
+  if (svcTabsEl && !svcTabsEl.children.length) {
     svcTabsEl.innerHTML = svcs.map(function (s, i) {
       return '<button class="tab' + (i ? '' : ' on') + '" type="button" data-i="' + i + '" aria-pressed="' + (i ? 'false' : 'true') + '">' + s.tab + '</button>';
     }).join('');
@@ -241,7 +241,7 @@
       renderSvc(+b.dataset.i);
     });
   });
-  if (svcBox) renderSvc(0);
+  if (svcBox && !svcBox.children.length) renderSvc(0); /* 정적 HTML 사전 렌더 시 탭 0 내용 유지 */
 
   /* ---------- curriculum ---------- */
   var curri = [
@@ -251,7 +251,7 @@
     ['STEP 04', '퇴직연금 DC형', '상품 구조와 위험·수익 균형, 매년 점검해야 할 항목']
   ];
   var curriEl = $('#curri');
-  if (curriEl) {
+  if (curriEl && !curriEl.children.length) {
     curriEl.innerHTML = curri.map(function (c, i) {
       return '<article class="reveal acc2-item"><button class="acc2-btn" type="button" aria-expanded="false"><b>' + c[0] + '</b><span>' + c[1] + '</span><span class="plus">+</span></button><div class="acc2-panel"><div class="acc2-body"><p>' + c[2] + '</p></div></div></article>';
     }).join('');
@@ -270,10 +270,16 @@
   ];
   var reviewTrack = $('#reviewTrack');
   if (reviewTrack) {
-    var rhtml = reviews.map(function (r, i) {
-      return '<article class="review" tabindex="0" role="button" aria-pressed="false" data-r="' + i + '" aria-label="후기 크게 보기: ' + r[1] + '"><div class="stars">★★★★★</div><p>“' + r[0] + '”</p><footer>' + r[1] + '</footer></article>';
-    }).join('');
-    reviewTrack.innerHTML = rhtml + rhtml;
+    if (!reviewTrack.children.length) {
+      var rhtml = reviews.map(function (r, i) {
+        return '<article class="review" tabindex="0" role="button" aria-pressed="false" data-r="' + i + '" aria-label="후기 크게 보기: ' + r[1] + '"><div class="stars">★★★★★</div><p>“' + r[0] + '”</p><footer>' + r[1] + '</footer></article>';
+      }).join('');
+      reviewTrack.innerHTML = rhtml + rhtml;
+    } else if (reviewTrack.dataset.dup !== '1') {
+      /* 정적 HTML에는 후기 8개만 두고, 무한 마퀴용 복제본은 JS에서 붙입니다. */
+      reviewTrack.dataset.dup = '1';
+      reviewTrack.innerHTML = reviewTrack.innerHTML + reviewTrack.innerHTML;
+    }
   }
   function showReview(i) {
     var r = reviews[i];
@@ -302,7 +308,7 @@
     ['온라인 · 기타', 7, ['미래에셋증권 청년 씨드온 프로젝트 1:1 재무코치 2026.09~', '니트컴퍼니 은둔청년 예비 크리에이터 진로회복 특강 2026.07', '와디즈 온라인클래스 머니볼가계부 라이브클래스 6회 2026.06–07', '이마트 컬처클럽 엑셀 가계부 강의 2026.04', '에듀이너스 오픈마이크데이 <꾸준히 쉽게 쓰는 나만의 가계부 작성법> 2024.11', '머니다람쥐 × 윈블룸 유튜브 라이브강의 <나만의 가계부 작성법> 2024.11', '서울 청년 공간 × 니트컴퍼니 <월급 없이도 굴러가는 재테크머니볼> 워크숍 4회 2024.07']]
   ];
   var accEl = $('#acc');
-  if (accEl) {
+  if (accEl && !accEl.children.length) {
     accEl.innerHTML = hist.map(function (h) {
       return '<div class="acc-item"><button class="acc-btn" type="button" aria-expanded="false">' + h[0] + '<span class="cnt">' + h[1] + '곳</span><span class="plus">+</span></button>' +
         '<div class="acc-panel"><ul>' + h[2].map(function (x) { return '<li>' + x.replace(/</g, '&lt;') + '</li>'; }).join('') + '</ul></div></div>';
@@ -355,7 +361,7 @@
   bindAcc('#satAcc .sat-item', '.sat-btn', '.sat-panel', true);
 
   var progAcc = $('#progAcc');
-  if (progAcc) {
+  if (progAcc && !progAcc.children.length) {
     progAcc.innerHTML = svcs.map(function (s) {
       var accItems = s.items.map(function (x) {
         return x;
@@ -368,6 +374,7 @@
     }).join('');
   }
   bindAcc('#progAcc .acc2-item', '.acc2-btn', '.acc2-panel', true);
+  bindAcc('#faqList .acc2-item', '.acc2-btn', '.acc2-panel', true);
 
   /* institution tiles -> open matching history accordion */
   $$('#typeWall button,#nameWall button').forEach(function (b) {

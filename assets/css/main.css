@@ -579,3 +579,10 @@ h2{font-size:clamp(32px,4.4vw,52px);line-height:1.24;letter-spacing:-.035em;marg
   .season-badge{font-size:12.5px;padding:7px 11px}
   .season-cta .btn{flex:1 1 auto;justify-content:center}
 }
+
+/* ---------- SEO 정적 문장 · FAQ (2026-12-27) ---------- */
+.hero-seo{margin:10px auto 0;max-width:720px;font-size:clamp(14px,1.45vw,15.5px);line-height:1.65;color:var(--muted);font-weight:600;text-wrap:balance}
+.hero-seo + .hero-seo{margin-top:4px}
+.hero-seo + .hero-sub{margin-top:14px}
+#faqList .acc2-body p{margin:0;color:var(--muted);line-height:1.65;font-size:14.5px;font-weight:600}
+#faqList .acc2-body p + p{margin-top:10px}
