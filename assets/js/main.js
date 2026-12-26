@@ -194,7 +194,7 @@
   /* ---------- SERVICES tabs ---------- */
   var svcs = [
     { tab: ' 기업 임직원', img: 'assets/img/svc-corp.webp', k: 'Corporate', t: '기업 임직원 — 연말정산 · 절세계좌 · 퇴직연금 · AI 자산점검',
-      items: ['신입사원·저연차 연수 — 첫 월급 설계부터 절세계좌·퇴직연금까지', '연말정산·절세계좌 실전 (소득·공제 구조부터)', '퇴직연금 DC형 운용 — 매년 해야 할 일', 'AI 활용 개인 자산점검 세팅 실습'],
+      items: ['연말정산·절세계좌 실전 (소득·공제 구조부터)', '퇴직연금 DC형 운용 — 매년 해야 할 일', 'AI 활용 개인 자산점검 세팅 실습', '신입·온보딩 연수 — 첫 월급 설계부터 절세계좌·퇴직연금까지'],
       meta: ['2시간 특강', '4~8회기 과정(최대 15시간+)', '2030~5060 120명 규모 진행 이력'] },
     { tab: ' 청년·사회초년생', img: 'assets/img/work-05.webp', k: 'Youth', t: '청년 · 사회초년생 — 월급관리 · 청약 · 첫 자산',
       items: ['첫 월급 설계와 통장 쪼개기', '청약·공공임대·청년정책 활용', '예적금에서 ETF까지, 돈 관리 첫걸음'],
@@ -357,8 +357,7 @@
   var progAcc = $('#progAcc');
   if (progAcc) {
     progAcc.innerHTML = svcs.map(function (s) {
-      var accItems = s.items.map(function (x, j) {
-        if (s.k === 'Corporate' && j === 0) return x.replace('신입사원·저연차 연수 — ', '연수·온보딩 — ');
+      var accItems = s.items.map(function (x) {
         return x;
       });
       return '<div class="acc2-item"><button class="acc2-btn" type="button" aria-expanded="false">' + s.tab.trim() + '<span class="plus">+</span></button>' +
