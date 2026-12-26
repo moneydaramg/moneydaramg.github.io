@@ -562,7 +562,7 @@ h2{font-size:clamp(32px,4.4vw,52px);line-height:1.24;letter-spacing:-.035em;marg
   .phone-shelf{transform:none!important}
 }
 
-/* ---------- 2027년 1분기 B2B 예약 (12/31 개편 이식) ---------- */
+/* ---------- B2B 예약 (12/31 개편 이식) ---------- */
 .season-poster{padding:22px 0 0}
 .season-box{background:var(--y);border:2px solid var(--ink);border-radius:28px;box-shadow:var(--shadow-3d);padding:30px 34px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .season-txt{flex:1 1 420px;min-width:0}
