@@ -438,8 +438,8 @@ h2{font-size:clamp(32px,4.4vw,52px);line-height:1.24;letter-spacing:-.035em;marg
 .foot-links a:active{transform:translateY(1px);box-shadow:0 2px 0 var(--ink)}
 .foot-links a.foot-kakao{background:var(--y)}
 .foot .foot-top{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
-.foot a{padding:6px 0;font-weight:800;color:var(--ink);transition:color .2s}
-.foot a:hover{color:#8a6500}
+.foot .foot-top a{padding:6px 0;font-weight:800;color:var(--ink);transition:color .2s}
+.foot .foot-top a:hover{color:#8a6500}
 
 /* ---------- lightbox ---------- */
 .lightbox{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(29,21,14,.86);backdrop-filter:blur(8px)}

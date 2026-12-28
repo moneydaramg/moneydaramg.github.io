@@ -163,12 +163,12 @@
 
   /* ---------- WORK cards + filter ---------- */
   var works = [
-    { c: 'youth', img: 'assets/img/work-01.webp', tag: '청년·사회초년생', date: '2026.12', t: '경기도 청년공간 연말 특강', p: '직장인 스마트 머니코칭' },
-    { c: 'youth', img: 'assets/img/work-02.webp', tag: '청년·사회초년생', date: '2026.12', t: '사회초년생·30대 포트폴리오 코칭', p: '연말정산·절세·자산배분 실습' },
-    { c: 'corp', img: 'assets/img/work-03.webp', tag: '기업·기관', date: '2026.10', t: '기업·기관 임직원 금융특강', p: '전 연령대 임직원 대상' },
-    { c: 'corp', img: 'assets/img/work-04.webp', tag: '기업·기관', date: '2026.04', t: '공공기관 임직원 경제특강', p: '강당 단체 특강' },
-    { c: 'youth', img: 'assets/img/work-05.webp', tag: '청년·사회초년생', date: '2026.03', t: '청년센터 재테크 강의', p: '엑셀 가계부·자산관리 실습' },
-    { c: 'life', img: 'assets/img/work-06.webp', tag: '도서관·생활', date: '2025.11', t: '공공도서관 청년 금융특강', p: '사회초년생 4주 과정' },
+    { c: 'youth', img: 'assets/img/work-01.webp', tag: '청년·사회초년생', date: '', t: '경기도 청년공간 연말 특강', p: '직장인 스마트 머니코칭' },
+    { c: 'youth', img: 'assets/img/work-02.webp', tag: '청년·사회초년생', date: '', t: '사회초년생·30대 포트폴리오 코칭', p: '연말정산·절세·자산배분 실습' },
+    { c: 'corp', img: 'assets/img/work-03.webp', tag: '기업·기관', date: '', t: '기업·기관 임직원 금융특강', p: '전 연령대 임직원 대상' },
+    { c: 'corp', img: 'assets/img/work-04.webp', tag: '기업·기관', date: '', t: '공공기관 임직원 경제특강', p: '강당 단체 특강' },
+    { c: 'youth', img: 'assets/img/work-05.webp', tag: '청년·사회초년생', date: '', t: '청년센터 재테크 강의', p: '엑셀 가계부·자산관리 실습' },
+    { c: 'life', img: 'assets/img/work-06.webp', tag: '도서관·생활', date: '', t: '공공도서관 청년 금융특강', p: '사회초년생 4주 과정' },
     { c: 'corp', img: 'assets/img/work-07.webp', tag: '기업·기관', date: '2시간 특강', t: '슬기로운 사회초년생의 탄탄한 재테크', p: '공공기관 임직원 금융특강' },
     { c: 'life', img: 'assets/img/work-08.webp', tag: '도서관·생활', date: '실습', t: '엑셀 가계부 실습', p: '표를 함께 채우며 질문받는 시간' }
   ];
@@ -176,7 +176,7 @@
   if (cardsEl && !cardsEl.children.length) {
     cardsEl.innerHTML = works.map(function (w) {
       return '<article class="card tilt reveal" data-c="' + w.c + '"><div class="ph"><img src="' + w.img + '" alt="' + w.t + ' 현장" loading="lazy" decoding="async"><span class="tag">' + w.tag + '</span></div>' +
-        '<div class="meta"><time>' + w.date + '</time><h3>' + w.t + '</h3><p>' + w.p + '</p></div></article>';
+        '<div class="meta">' + (w.date ? '<time>' + w.date + '</time>' : '') + '<h3>' + w.t + '</h3><p>' + w.p + '</p></div></article>';
     }).join('');
   }
   $$('#filters .pill').forEach(function (b) {
@@ -458,7 +458,7 @@
     var w = works[lbList[lbIdx]];
     lbImg.src = w.img; lbImg.alt = w.t + ' 현장';
     $('#lbTitle').textContent = w.t;
-    $('#lbSub').textContent = w.date + ' · ' + w.p + ' · ' + (lbIdx + 1) + ' / ' + lbList.length;
+    $('#lbSub').textContent = (w.date ? w.date + ' · ' : '') + w.p + ' · ' + (lbIdx + 1) + ' / ' + lbList.length;
   }
   function openLb(cardIdx) {
     showLb(visibleWorks().indexOf(cardIdx));
