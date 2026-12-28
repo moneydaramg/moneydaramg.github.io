@@ -224,12 +224,6 @@ td.num,th.num{text-align:right}
         <span><i style="background:#0E8A5F"></i>저축여력</span>
       </div>
 
-      <div class="callout" style="margin-top:8px">
-        <div style="font-weight:800;margin-bottom:6px">보너스 · 소비 누수 TOP 3 찾는 AI 프롬프트</div>
-        <div class="prompt-box short" id="leakPromptBox"></div>
-        <button class="btn btn-fill btn-sm" data-copy="leakPromptBox">프롬프트 복사하기</button>
-      </div>
-
       <div class="next-gate">
         <button class="btn btn-key" id="doneStep0">실습 1 완료 · STEP 2(저축·투자 배분) 열기 →</button>
       </div>
@@ -355,13 +349,14 @@ td.num,th.num{text-align:right}
       <div class="tbl-wrap" id="verifyTableWrap"></div>
       <div class="callout yellow" id="verifyMsg"></div>
 
-      <h3>상황별 심화 프롬프트 5종 (탭해서 복사)</h3>
+      <h3>상황별 심화 프롬프트 6종 (수업 후 활용 · 탭해서 복사)</h3>
       <div class="chips" id="advChips">
         <button class="chip active" data-adv="0">조정안 2개</button>
         <button class="chip" data-adv="1">시나리오 비교</button>
         <button class="chip" data-adv="2">경조사·돌발지출</button>
         <button class="chip" data-adv="3">계산 오류 역검증</button>
         <button class="chip" data-adv="4">월간 MONEY CHECK</button>
+        <button class="chip" data-adv="5">소비 누수 TOP 3</button>
       </div>
       <div class="prompt-box short" id="advPromptBox"></div>
       <button class="btn btn-accent" data-copy="advPromptBox">선택 프롬프트 복사하기</button>
@@ -389,7 +384,21 @@ td.num,th.num{text-align:right}
 
       <h3>5-2. 프로젝트 ‘영구 지침(Instructions)’에 그대로 복사</h3>
       <div class="prompt-box short" id="projSysPromptBox"></div>
-      <button class="btn btn-fill btn-sm" data-copy="projSysPromptBox" style="margin-bottom:14px">프로젝트 영구 지침 복사하기</button>
+      <button class="btn btn-fill btn-sm" data-copy="projSysPromptBox" style="margin-bottom:10px">프로젝트 영구 지침 복사하기</button>
+      <div class="callout ok" style="margin-bottom:14px">
+        <b>이렇게 적용돼요 · 실제 답변 예시 (월간 업데이트 직후)</b><br>
+        <table style="margin:6px 0 8px;font-size:12px">
+          <thead><tr><th>항목</th><th class="num">이전</th><th class="num">이번 달</th><th class="num">변화</th></tr></thead>
+          <tbody>
+            <tr><td>변동비</td><td class="num">95만</td><td class="num">85만</td><td class="num"><b>-10만</b></td></tr>
+            <tr><td>누수(미파악)</td><td class="num">25만</td><td class="num">15만</td><td class="num"><b>-10만</b></td></tr>
+            <tr><td>저축여력</td><td class="num">50만</td><td class="num">70만</td><td class="num"><b>+20만</b></td></tr>
+          </tbody>
+        </table>
+        • <b>요약</b>: 누수 10만 원 줄여 저축률이 20% → 28%로 올랐어요. 비상금 목표까지 750만 원 → <b>약 11개월</b>로 단축됩니다.<br>
+        • <b>다음 달 행동 1개</b>: 늘어난 20만 원을 월급날+1일 비상금 통장 자동이체에 바로 추가하세요.<br>
+        • <b>변경이력</b>: <code>2027-01-26: 변동비 -10만·누수 -10만 → 저축여력 70만(28%)</code>
+      </div>
 
       <h3>5-3. 프로젝트 ‘지식 파일/첫 메모’ 저장본 (PROFILE + 변경이력)</h3>
       <div class="prompt-box" id="projFileBox"></div>
@@ -573,10 +582,10 @@ td.num,th.num{text-align:right}
       '<span style="width:'+Math.round(m.leak/base*100)+'%;background:#FFD21F"></span>'+
       '<span style="width:'+Math.round(m.cap/base*100)+'%;background:#0E8A5F"></span>';
 
-    $('leakPromptBox').textContent =
+    var leakPrompt =
       '나는 사회초년생이야. 월 실수령 '+m.inc+'만 원 중 고정비 '+m.fix+'만 원, 변동비 '+m.vari+'만 원, 어디 썼는지 모르는 돈이 '+m.leak+'만 원이야.\n'+
       '1) 현재 저축률 '+m.rate+'%가 어떤 수준인지 2줄로 평가해줘.\n'+
-      '2) 변동비·누수에서 줄이기 쉬운 TOP 3와 주간 체크법을 표 없이 5줄 이내로 알려줘.\n'+
+      '2) 변동비·누수에서 줄이기 쉬운 TOP 3와 주간 체크법을 5줄 이내로 알려줘.\n'+
       '3) 내 생활을 너무 조이지 않고 월 10만 원 더 남기는 현실적인 행동 1가지만 제안해줘.';
 
     // Debt alert
@@ -671,7 +680,7 @@ td.num,th.num{text-align:right}
         ? '현재 월 저축여력(<b>'+fmtMan(m.cap)+'</b>)으로 세 구간 모두 수익률 0% 기준 연결 달성 가능해요!'
         : '가장 빡빡한 구간에 월 <b>'+worstNeed.toFixed(1)+'만 원</b>이 필요한데 현재 여력은 <b>'+fmtMan(m.cap)+'</b>이에요. 아래 <b>[조정안 2개]</b> 프롬프트로 기간·목표를 다듬어 보세요.');
 
-    $('advPromptBox').textContent = ADV_PROMPTS[selectedAdv];
+    $('advPromptBox').textContent = selectedAdv === 5 ? leakPrompt : ADV_PROMPTS[selectedAdv];
 
     // STEP 5: Project guides & monthly diff template
     $('platGuide').innerHTML = PLAT_GUIDES[selectedPlat].map(function(it){
