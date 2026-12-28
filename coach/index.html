@@ -222,14 +222,13 @@ button.chip{cursor:pointer}
   <header class="top">
     <div class="kicker-row">
       <span class="badge b-y">직장인 재테크 첫걸음 · 현장 실습</span>
-      <span class="badge b-ok">내 기기에서만 계산 · 서버 저장 0건</span>
     </div>
     <h1>AI 자산컨설턴트 실습실</h1>
     <p class="subtitle">맨 처음 STEP 0(AI 준비)부터 차례대로 따라 하면, 마지막 STEP 5에서 매달 월급날 이어 쓰는 나만의 AI 자산컨설턴트가 완성돼요.</p>
   </header>
 
   <nav class="stepper" aria-label="실습 단계">
-    <button type="button" class="step-pill active" id="nav0" data-go="0"><span class="snum">STEP 1</span><span>가계부</span></button>
+    <button type="button" class="step-pill active" id="nav0" data-go="0"><span class="snum">STEP 1</span><span>현금흐름</span></button>
     <button type="button" class="step-pill" id="nav1" data-go="1" disabled><span class="snum">STEP 2</span><span>자산·순자산</span></button>
     <button type="button" class="step-pill" id="nav2" data-go="2" disabled><span class="snum">STEP 3</span><span>AI 플랜</span></button>
     <button type="button" class="step-pill" id="nav3" data-go="3" disabled><span class="snum">STEP 4</span><span>심화 질문</span></button>
@@ -244,7 +243,7 @@ button.chip{cursor:pointer}
       <span class="badge b-y">STEP 0 · 시작 전 준비</span>
       <span class="badge b-ok">가장 먼저 하기</span>
     </div>
-    <h2>STEP 0 · AI 준비 먼저 하기</h2>
+    <h2>AI 준비 먼저 하기</h2>
     <p class="lead">내 AI가 대화를 학습에 쓰지 않게 꺼 두고, <b>AI 자산컨설턴트 프로젝트 지침</b>을 프로젝트에 붙여 넣어요. 한 번만 해 두면 끝!</p>
 
     <h4>① AI 학습 끄기 확인</h4>
@@ -385,7 +384,7 @@ button.chip{cursor:pointer}
       <h2>내 자산·부채로 순자산 계산하기</h2>
       <p class="lead">내가 가진 돈을 항목별로 적으면 총자산·순자산과 이번 달 쓰고 남는 돈을 바로 계산해요.</p>
 
-      <h3>① 내가 가진 자산을 항목별로 적기 (만 원)</h3>
+      <h3>내가 가진 자산을 항목별로 적기 (만 원)</h3>
       <div class="asset-grid">
         <div class="field"><label for="aCash">수시입출금/보유 여유자금</label><input class="input" type="number" id="aCash" placeholder="예: 100" min="0" step="1" inputmode="numeric"><div class="unit-note">급여통장·생활비 통장처럼 바로 꺼내 쓸 수 있는 돈</div></div>
         <div class="field"><label for="aEmergency">목적성 비상금(CMA·파킹통장 등)</label><input class="input" type="number" id="aEmergency" placeholder="예: 300" min="0" step="1" inputmode="numeric"><div class="unit-note">비상금으로 따로 모아 둔 돈</div></div>
@@ -503,7 +502,7 @@ button.chip{cursor:pointer}
   <section id="step4" class="hide">
     <div class="card">
       <span class="badge b-ok" style="margin-bottom:8px">실습 5 · 마무리</span>
-      <h2>매달 월급날 이어쓰기 (월급날 프롬프트)</h2>
+      <h2>매달 월급날 이어쓰기</h2>
       <p class="lead">매달 월급날(또는 월말)에 숫자 4개만 바꿔 넣으면 이번 달 점검을 요청하는 <b>월급날 프롬프트</b>가 자동으로 완성돼요.</p>
 
       <div class="payday-card">
