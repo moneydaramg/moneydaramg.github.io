@@ -586,3 +586,45 @@ h2{font-size:clamp(32px,4.4vw,52px);line-height:1.24;letter-spacing:-.035em;marg
 .hero-seo + .hero-sub{margin-top:14px}
 #faqList .acc2-body p{margin:0;color:var(--muted);line-height:1.65;font-size:14.5px;font-weight:600}
 #faqList .acc2-body p + p{margin-top:10px}
+
+/* ---------- 기업화 Phase 1 (2026-12-28): 4기둥 · 트랙 카드 · 사례 카드 · 4단계 절차 ---------- */
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px}
+.pillar{background:#fff;border:2px solid var(--ink);border-radius:24px;box-shadow:0 6px 0 rgba(29,26,18,.9);padding:26px 22px}
+.pillar .pn{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--y);border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink);font-weight:800;font-size:16px;letter-spacing:0}
+.pillar h3{margin:16px 0 8px;font-size:19px;line-height:1.4;letter-spacing:-.02em;color:var(--ink)}
+.pillar p{margin:0;font-size:14.8px;line-height:1.68;color:var(--muted);font-weight:600}
+.tracks{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+.track-card{display:block;border:2px solid var(--ink);border-radius:24px;box-shadow:0 6px 0 rgba(29,26,18,.9);background:#fff;padding:26px 26px 24px;transition:transform .18s,box-shadow .18s}
+.track-card:hover{transform:translateY(-3px);box-shadow:0 9px 0 rgba(29,26,18,.9)}
+.track-card.y{background:var(--y)}
+.track-card .tk{display:inline-block;background:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:800;color:var(--ink)}
+.track-card h3{margin:14px 0 8px;font-size:clamp(20px,2.3vw,25px);line-height:1.35;letter-spacing:-.03em;color:var(--ink)}
+.track-card p{margin:0;font-size:15px;line-height:1.65;color:var(--ink-2);font-weight:600}
+.track-card .tk-go{display:inline-block;margin-top:16px;font-size:15px;font-weight:800;color:var(--ink);border-bottom:2px solid var(--ink);padding-bottom:2px}
+.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.case-tile{display:flex;flex-direction:column;background:#fff;border:2px solid var(--ink);border-radius:24px;box-shadow:0 6px 0 rgba(29,26,18,.9);padding:24px 22px;transition:transform .18s,box-shadow .18s}
+.case-tile:hover{transform:translateY(-3px);box-shadow:0 9px 0 rgba(29,26,18,.9)}
+.case-tile .ct-type{display:inline-block;align-self:flex-start;background:var(--y-pale);border:1.5px solid var(--ink);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:800;color:var(--ink)}
+.case-tile .ct-big{margin:16px 0 0;font-size:40px;line-height:1;font-weight:900;letter-spacing:-.04em;color:var(--ink)}
+.case-tile h3{margin:12px 0 0;font-size:19px;line-height:1.4;letter-spacing:-.02em;color:var(--ink)}
+.case-tile p{margin:8px 0 0;font-size:14px;line-height:1.6;color:var(--muted);font-weight:600}
+.case-tile .ct-go{margin-top:auto;padding-top:16px;font-size:14px;font-weight:800;color:#8a6500}
+.steps.steps4{grid-template-columns:repeat(4,1fr)}
+.steps.steps4 .step{padding:26px 22px}
+.steps.steps4 .step h3{font-size:18px}
+.steps.steps4 .step p{font-size:14.2px}
+@media(max-width:1020px){
+  .pillars{grid-template-columns:1fr 1fr}
+  .steps.steps4{grid-template-columns:1fr 1fr}
+}
+@media(max-width:900px){
+  .case-grid{grid-template-columns:1fr}
+  .tracks{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .pillars{grid-template-columns:1fr}
+  .steps.steps4{grid-template-columns:1fr}
+  .track-card{padding:22px 20px}
+  .case-tile{padding:22px 20px}
+  .pillar{padding:22px 20px}
+}

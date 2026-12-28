@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<!-- Google Analytics 4 (GA4) — 머니볼그라운드 공식 홈페이지 · 측정 ID G-9B2VYRT2H4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9B2VYRT2H4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-9B2VYRT2H4');
+  /* 주요 전환 버튼 클릭 이벤트: 카카오톡 교육 문의 / 프로그램 안내서(PDF) / 외부 링크 */
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var text = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 100);
+    var params = { link_url: href, link_text: text };
+    if (href.indexOf('open.kakao.com') > -1 || href.indexOf('pf.kakao.com') > -1) {
+      params.link_domain = href.indexOf('pf.kakao.com') > -1 ? 'pf.kakao.com' : 'open.kakao.com';
+      gtag('event', 'contact_kakao', params);
+    } else if (href.indexOf('moneyballground-program-guide.pdf') > -1) {
+      params.link_domain = 'moneydaramg.github.io';
+      gtag('event', 'download_program_pdf', params);
+    } else if (/^https?:\/\//i.test(href) && href.indexOf('moneydaramg.github.io') === -1) {
+      try { params.link_domain = new URL(href).hostname; } catch (err) {}
+      gtag('event', 'click_outbound', params);
+    }
+  }, true);
+</script>
+<title>기업·공공기관 금융교육 사례 | 머니볼그라운드</title>
+<meta name="description" content="기업 사내교육, 공공기관, 공공 트랙에서 진행한 금융교육 사례를 대상·주제별로 정리했습니다.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="이수연(머니다람쥐)">
+<link rel="canonical" href="https://moneydaramg.github.io/cases/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://moneydaramg.github.io/cases/#webpage",
+      "url": "https://moneydaramg.github.io/cases/",
+      "name": "기업·공공기관 금융교육 사례 | 머니볼그라운드",
+      "description": "기업 사내교육, 공공기관, 공공 트랙에서 진행한 금융교육 사례를 대상·주제별로 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "머니볼그라운드",
+        "url": "https://moneydaramg.github.io/"
+      },
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "외국계 컨슈머 브랜드 사회초년생 임직원 재무특강",
+            "url": "https://moneydaramg.github.io/cases/global-consumer-newcomer-2026-09/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "공공기관 초기경력 공무원 금융교육 7회",
+            "url": "https://moneydaramg.github.io/cases/public-official-newcomer-2026-11/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "서울 관광 분야 공공기관 임직원 재무특강 4회",
+            "url": "https://moneydaramg.github.io/cases/seoul-tourism-staff-2026-09/"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://moneydaramg.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "교육 사례",
+          "item": "https://moneydaramg.github.io/cases/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="머니볼그라운드">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="기업·공공기관 금융교육 사례 | 머니볼그라운드">
+<meta property="og:description" content="기업 사내교육, 공공기관, 공공 트랙에서 진행한 금융교육 사례를 대상·주제별로 정리했습니다.">
+<meta property="og:url" content="https://moneydaramg.github.io/cases/">
+<meta property="og:image" content="https://moneydaramg.github.io/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="머니볼그라운드 — 기업·공공기관 임직원 금융·재테크 교육">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="기업·공공기관 금융교육 사례 | 머니볼그라운드">
+<meta name="twitter:description" content="기업 사내교육, 공공기관, 공공 트랙에서 진행한 금융교육 사례를 대상·주제별로 정리했습니다.">
+<meta name="twitter:image" content="https://moneydaramg.github.io/og-image.jpg">
+<meta name="theme-color" content="#fff6d8">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.1/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<link rel="stylesheet" href="/assets/css/pages.css">
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+<header class="top">
+  <nav aria-label="주요 메뉴">
+    <div class="wrap nav-in">
+      <a class="logo" href="/"><img src="/logo.png" alt="머니볼그라운드 로고" width="38" height="38">Moneyball Ground</a>
+      <div class="nav-links">
+        <a href="/#programs">기업교육</a>
+        <a href="/onboarding/">신입사원 교육</a>
+        <a href="/cases/" class="on" aria-current="page">교육 사례</a>
+        <a href="/#about">강사 소개</a>
+        <a href="/#press">보도 · 방송</a>
+      </div>
+      <a class="btn btn-y btn-sm" href="http://pf.kakao.com/_cHnDX" target="_blank" rel="noopener">교육 문의 <span class="arr">→</span></a>
+    </div>
+  </nav>
+</header>
+<main id="main">
+<nav class="crumb" aria-label="현재 위치"><div class="wrap"><ol><li><a href="/">홈</a></li><li aria-current="page">교육 사례</li></ol></div></nav>
+<section class="page-hero">
+  <div class="wrap">
+    <p class="kicker">교육 사례</p>
+    <h1>기업·공공기관 금융교육 사례</h1>
+    <p class="lead">기업 사내교육, 공공기관, 공공 트랙에서 진행한 금융교육 사례를 대상·주제별로 정리했습니다. 기관명은 유형으로 표기하고, 만족도 조사 결과가 있는 교육만 결과를 함께 싣습니다.</p>
+    <div class="chip-row">
+      <span class="chip y">기업 사내교육</span>
+      <span class="chip">공공기관 · 공무원</span>
+      <span class="chip">임직원 재무특강</span>
+      <span class="chip pale">2시간 특강~7회 과정</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:10px">
+  <div class="wrap">
+    <p class="kicker">사례 모아 보기</p>
+    <h2>교육 사례 3편</h2>
+    <div class="filter-bar" role="group" aria-label="사례 필터">
+      <button class="filter-btn on" type="button" data-f="all">전체</button>
+      <button class="filter-btn" type="button" data-f="newcomer">신입사원·입문</button>
+      <button class="filter-btn" type="button" data-f="all-staff">전 임직원</button>
+      <button class="filter-btn" type="button" data-f="public">공공기관·공무원</button>
+      <button class="filter-btn" type="button" data-f="yearend">연말정산</button>
+      <button class="filter-btn" type="button" data-f="asset">자산관리</button>
+      <button class="filter-btn" type="button" data-f="retire">퇴직연금</button>
+      <button class="filter-btn" type="button" data-f="ai">AI 자산관리</button>
+    </div>
+    <div class="case-cards" id="caseCards">
+      <article class="case-card" data-filter="newcomer all-staff ai asset">
+        <div class="case-band"><span class="t">외국계 컨슈머 브랜드</span><span class="big">2030</span><span class="sub">사회초년생 임직원 · 45분 온라인</span></div>
+        <div class="case-body">
+          <h3><a href="/cases/global-consumer-newcomer-2026-09/">외국계 컨슈머 브랜드 사회초년생 임직원 재무특강</a></h3>
+          <div class="meta"><span>2026.09.29(화) 15:15~16:00</span><span>비대면(Teams) · 녹화본 사내 공유</span><span>2030 임직원 맞춤 재무관리</span></div>
+          <p>2030 임직원의 생애주기와 관심사에 맞춰 AI 월급관리, 절세, 종잣돈 마련을 다룬 온라인 재무특강입니다.</p>
+          <span class="more">사례 자세히 보기 →</span>
+        </div>
+      </article>
+      <article class="case-card" data-filter="newcomer public asset">
+        <div class="case-band"><span class="t">공적연금 운영 공공기관</span><span class="big">7회</span><span class="sub">초기경력 공무원 40명 · 회당 3시간</span></div>
+        <div class="case-body">
+          <h3><a href="/cases/public-official-newcomer-2026-11/">공공기관 초기경력 공무원 금융교육 7회</a></h3>
+          <div class="meta"><span>2026.11.08~12.20</span><span>회당 3시간 · 7회</span><span>금융설계캠프</span></div>
+          <p>첫 월급 관리부터 소비습관, 청년 금융상품, 자산 포트폴리오까지 7주에 걸쳐 진행한 신입·저연차 공무원 금융교육입니다.</p>
+          <span class="more">사례 자세히 보기 →</span>
+        </div>
+      </article>
+      <article class="case-card" data-filter="all-staff public yearend retire">
+        <div class="case-band"><span class="t">서울 관광 분야 공공기관</span><span class="big">4회</span><span class="sub">전 연령대 임직원 · 회당 2시간</span></div>
+        <div class="case-body">
+          <h3><a href="/cases/seoul-tourism-staff-2026-09/">서울 관광 분야 공공기관 임직원 재무특강 4회</a></h3>
+          <div class="meta"><span>2026.09.21~10.08</span><span>회당 2시간 · 4회 이론·실습</span><span>연말정산부터 노후준비까지</span></div>
+          <p>직장인 월급관리 클래스로 월급 쪼개기, 연말정산, 절세계좌 3총사, DC형 퇴직연금까지 4회에 걸쳐 진행했습니다.</p>
+          <span class="more">사례 자세히 보기 →</span>
+        </div>
+      </article>
+    </div>
+    <p class="note" id="caseEmpty" hidden>해당 조건의 사례가 아직 없습니다.</p>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap">
+    <div class="cta-band">
+      <div class="txt">
+        <h2>우리 기관에 맞는 교육 사례를 찾고 계시나요?</h2>
+        <p>대상·인원·희망 일시·주제만 보내 주시면 강의계획서와 견적서를 회신드립니다.</p>
+      </div>
+      <div class="btns">
+        <a class="btn btn-w" href="http://pf.kakao.com/_cHnDX" target="_blank" rel="noopener">교육 문의하기 <span class="arr">→</span></a>
+        <a class="btn btn-w" href="/onboarding/">신입사원 교육 보기</a>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var btns = document.querySelectorAll('.filter-btn');
+  var cards = document.querySelectorAll('#caseCards .case-card');
+  var empty = document.getElementById('caseEmpty');
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      btns.forEach(function(x){ x.classList.toggle('on', x === b); });
+      var f = b.getAttribute('data-f');
+      var shown = 0;
+      cards.forEach(function(c){
+        var ok = (f === 'all') || ((' ' + c.getAttribute('data-filter') + ' ').indexOf(' ' + f + ' ') > -1);
+        c.classList.toggle('hide', !ok);
+        if (ok) shown++;
+      });
+      if (empty) empty.hidden = shown > 0;
+    });
+  });
+})();
+</script>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot">
+      <nav class="foot-links" aria-label="바로 가기">
+        <a class="foot-kakao" href="http://pf.kakao.com/_cHnDX" target="_blank" rel="noopener">교육 문의</a>
+        <a href="https://moneydaramg.github.io/moneyballground-program-guide.pdf" target="_blank" rel="noopener">프로그램 안내서 PDF</a>
+        <a href="/onboarding/">신입사원 교육</a>
+        <a href="/cases/">교육 사례</a>
+        <a href="/" >기업·공공기관 교육 전체</a>
+        <a href="/hub/" target="_blank" rel="noopener">개인용 무료 툴·자료실 — 머다 허브</a>
+      </nav>
+      <div class="foot-info">
+        <p><b>머니볼그라운드</b> · 대표 이수연 · 사업자등록번호 326-15-02641</p>
+        <p>경제·재무 교육 · 개인 재무관리 · AI 자산점검 · sooyeonly@naver.com</p>
+        <p class="cert">여성기업확인서 제 0111-2026-52088 호 (발급 2026.12.18 · 유효 2026.12.18~2029.12.17)</p>
+        <p>© 2026 머니볼그라운드. All rights reserved.</p>
+      </div>
+      <div class="foot-sns">
+        <a href="https://www.youtube.com/@%EB%A8%B8%EB%8B%88%EB%8B%A4%EB%9E%8C%EC%A5%90" target="_blank" rel="noopener">유튜브</a>
+        <a href="https://www.instagram.com/money_daramg/" target="_blank" rel="noopener">인스타그램</a>
+        <a href="https://blog.naver.com/money_daramg" target="_blank" rel="noopener">블로그</a>
+        <a href="https://brunch.co.kr/@moneydaramg" target="_blank" rel="noopener">브런치</a>
+        <a href="/">공식 홈페이지</a>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
