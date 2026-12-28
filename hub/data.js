@@ -213,8 +213,8 @@ window.HUB_DATA = {
   tools: [
     {
       id: "special", num: "01", icon: "🧮", category: "저축·예적금",
-      name: "머니볼 선납이연 계산기 · 오늘의 특판",
-      nameShort: "선납이연 계산기 · 오늘의 특판",
+      name: "돈토리 선납이연 계산기 · 특판",
+      nameShort: "돈토리 선납이연 계산기",
       summary: "선납이연 이자와 오늘 특판을 찾습니다.",
       points: [
         "선납이연 1-11·6-1-5 구조와 이자 계산",
@@ -227,8 +227,8 @@ window.HUB_DATA = {
     },
     {
       id: "cardtech", num: "02", icon: "💳", category: "카드",
-      name: "머니볼 카드테크 매니저",
-      nameShort: "카드테크 매니저",
+      name: "돈토리 카드테크 매니저",
+      nameShort: "돈토리 카드테크 매니저",
       summary: "이번 달 캐시백과 해지 가능일을 계산합니다.",
       points: [
         "2026년 12월 10개 카드사 캐시백 비교",
