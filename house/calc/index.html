@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fff8e7">
+<title>내집마련 자금계산기 · 2027 — 머니다람쥐</title>
+<style>
+:root{
+  --yellow:#ffd21f;--yellow-2:#ffbe0b;--amber:#9a6500;
+  --mint:#dff3e4;--mint-ink:#247a52;--peach:#ffe3c2;
+  --cream:#fff8e7;--paper:#fffdf6;--card:#ffffff;
+  --ink:#241c0f;--dim:#6f6250;--dim2:#96876f;
+  --line:rgba(36,28,15,.13);--line-2:rgba(36,28,15,.22);
+  --rose:#b42318;--rose-soft:#fff1ee;--rose-line:#f3c4bd;
+  --shadow-sm:0 10px 26px rgba(122,84,0,.09);
+  --r-md:16px;--r-lg:22px;
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{
+  margin:0;color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55;word-break:keep-all;
+  background:
+    radial-gradient(760px 420px at 88% 4%, rgba(255,210,31,.30), transparent 62%),
+    radial-gradient(900px 560px at 8% 34%, rgba(223,243,228,.75), transparent 60%),
+    radial-gradient(1000px 640px at 50% 108%, rgba(255,227,194,.88), transparent 62%),
+    linear-gradient(180deg,#fffdf6 0%,#fff8e7 45%,#fff3d6 100%);
+  background-attachment:fixed;min-height:100vh;
+}
+.wrap{max-width:760px;margin:0 auto;padding:18px 14px calc(40px + env(safe-area-inset-bottom))}
+.hdr{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px 20px 16px;margin-bottom:12px;box-shadow:var(--shadow-sm)}
+.kicker{display:inline-block;background:var(--peach);color:var(--amber);font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;margin-bottom:8px}
+.hdr h1{margin:0;font-size:22px;line-height:1.3;color:var(--ink);letter-spacing:-.02em}
+.hdr p{margin:6px 0 0;font-size:13px;color:var(--dim)}
+.dict{margin:0 0 12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 15px;font-size:13px;line-height:1.65;box-shadow:var(--shadow-sm)}
+.dict summary{cursor:pointer;font-weight:800;color:var(--amber);list-style:none}
+.dict-grid{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);display:grid;gap:6px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--dim);border-radius:14px;padding:12px 6px;font-weight:800;font-size:13.5px;cursor:pointer;transition:.15s}
+.tab.active{background:var(--yellow);color:var(--ink);border-color:rgba(36,28,15,.18);box-shadow:0 4px 12px rgba(255,190,11,.35)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px;margin-bottom:12px;box-shadow:var(--shadow-sm)}
+.card h2{margin:0 0 4px;font-size:16.5px;color:var(--ink)}
+.sub{font-size:12.5px;color:var(--dim);margin:0 0 14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+@media(max-width:520px){.grid3{grid-template-columns:1fr 1fr}}
+.fg{display:flex;flex-direction:column;gap:4px}
+.fg label{font-size:12px;font-weight:800;color:var(--dim)}
+.fg select,.fg input{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 11px;font-size:14px;font-weight:700;color:var(--ink);background:var(--paper);font-family:var(--font)}
+.fg input.custom-in{margin-top:4px;border-color:var(--yellow-2);background:#fffef8}
+.kpi-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:13px}
+.kpi.hi{background:var(--cream);border-color:rgba(255,190,11,.55)}
+.kpi.ok{background:var(--mint);border-color:rgba(36,122,82,.25)}
+.kpi.bad{background:var(--rose-soft);border-color:var(--rose-line)}
+.kpi .k{font-size:11.5px;font-weight:800;color:var(--dim)}
+.kpi .v{font-size:19px;font-weight:900;color:var(--ink);margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi.ok .v{color:var(--mint-ink)} .kpi.bad .v{color:var(--rose)} .kpi.hi .v{color:var(--amber)}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:540px;background:#fff}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th{background:var(--cream);color:var(--ink);font-weight:800;text-align:center}
+td:first-child,th:first-child{text-align:center;font-weight:800}
+tr:last-child td{border-bottom:0}
+.note{font-size:12px;color:var(--dim);margin-top:10px;line-height:1.6}
+.bar{height:11px;background:#efe6d4;border-radius:999px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--yellow-2),var(--yellow));border-radius:999px;transition:width .25s}
+.hide{display:none!important}
+/* Auth overlay */
+#authGate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(640px 420px at 80% 10%,rgba(255,210,31,.35),transparent 65%),radial-gradient(720px 520px at 10% 85%,rgba(223,243,228,.8),transparent 65%),linear-gradient(180deg,#fffdf6,#fff8e7)}
+.auth-card{width:100%;max-width:360px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 22px;text-align:center;box-shadow:0 18px 44px rgba(122,84,0,.13)}
+.auth-card h2{margin:6px 0 6px;font-size:21px;color:var(--ink)}
+.auth-card p{margin:0 0 16px;font-size:13px;color:var(--dim)}
+.auth-card input{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;text-align:center;font-weight:800;background:var(--paper);margin-bottom:10px}
+.auth-card button{width:100%;border:0;border-radius:12px;padding:13px;font-size:15px;font-weight:900;background:var(--yellow);color:var(--ink);cursor:pointer;box-shadow:0 4px 12px rgba(255,190,11,.35)}
+.auth-err{color:var(--rose);font-size:12.5px;font-weight:700;margin-top:8px;min-height:18px}
+</style>
+
+<style id="meoda-letter-style">
+:root{
+  --ink:#231f1a !important;--ink-2:#524b41 !important;--ink-3:#837a6c !important;
+  --glass:rgba(255,255,255,0.86) !important;--glass-strong:rgba(255,255,255,0.94) !important;
+  --butter:#ffd84d !important;--butter-soft:#fff4c4 !important;
+  --mint:#1d9a72 !important;--mint-soft:#e6f7f1 !important;--mint-ink:#1d9a72 !important;
+  --peach:#ff9c7a !important;--peach-soft:#fff0e9 !important;
+  --sky-soft:#eaf4ff !important;--lav-soft:#f3eeff !important;
+  --term:#9b5a00 !important;--term-bg:#fff2cc !important;
+  --bg:#fffcf5 !important;--card:rgba(255,255,255,0.88) !important;
+  --muted:#524b41 !important;--dim:#524b41 !important;
+  --line:rgba(35,31,26,0.08) !important;--accent:#9b5a00 !important;
+  --yellow:#ffd84d !important;--yellow-2:#ffcb2d !important;
+}
+body{
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif !important;
+  line-height:1.62 !important;color:#231f1a !important;
+  background:
+    radial-gradient(640px 480px at 8% 4%, #fff3bf 0%, transparent 62%),
+    radial-gradient(560px 460px at 94% 12%, #ffe3d8 0%, transparent 60%),
+    radial-gradient(620px 520px at 14% 44%, #ddf7ec 0%, transparent 62%),
+    radial-gradient(580px 500px at 88% 64%, #e5efff 0%, transparent 60%),
+    radial-gradient(600px 480px at 42% 96%, #f3ebff 0%, transparent 60%),
+    #fffcf5 !important;
+  background-attachment:fixed !important;
+}
+body::before{
+  content:"";position:fixed;top:0;left:0;right:0;height:4px;z-index:9998;
+  background:linear-gradient(90deg,#ffd84d 0%,#ff9c7a 55%,#46c299 100%);
+}
+.hdr,.card,.dict,.panel,.section,.box,.item,.chk-group{
+  background:rgba(255,255,255,0.88) !important;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,0.95) !important;
+  border-radius:24px !important;
+  box-shadow:0 12px 32px rgba(72,54,24,0.07),inset 0 1px 0 rgba(255,255,255,0.96) !important;
+}
+.dict{background:rgba(255,244,196,0.72) !important;border:1px solid rgba(255,216,77,0.48) !important;border-radius:20px !important}
+.dict summary{color:#7c4a00 !important}
+.kicker,.pp-ak{background:#fff0e9 !important;color:#b84f2b !important;border-radius:999px !important;font-weight:800 !important}
+.tab{
+  background:rgba(255,255,255,0.82) !important;border:1px solid rgba(35,31,26,0.08) !important;
+  border-radius:999px !important;color:#524b41 !important;
+  box-shadow:0 4px 12px rgba(72,54,24,0.04);
+}
+.tab.active{
+  background:linear-gradient(180deg,#ffe066,#ffd034) !important;color:#231f1a !important;
+  border-color:rgba(155,90,0,0.18) !important;box-shadow:0 6px 16px rgba(255,200,40,0.34) !important;
+}
+.kpi{background:rgba(255,255,255,0.92) !important;border:1px solid rgba(35,31,26,0.07) !important;border-radius:18px !important}
+.kpi.hi{background:#fff4c4 !important;border-color:rgba(255,200,40,0.45) !important}
+.kpi.ok{background:#e6f7f1 !important;border-color:rgba(29,154,114,0.28) !important}
+.kpi.bad{background:#fff0e9 !important;border-color:rgba(255,156,122,0.45) !important}
+.meoda-tip{
+  margin:0 0 12px;padding:12px 15px;border-radius:18px;font-size:13.2px;line-height:1.6;
+  background:linear-gradient(135deg,#fff8db 0%,#e6f7f1 100%);
+  border:1px solid rgba(255,255,255,0.95);
+  box-shadow:0 6px 18px rgba(72,54,24,0.06);color:#231f1a;
+}
+.meoda-tip b{color:#7c4a00}
+#authGate,#ppAuthGate{
+  background:
+    radial-gradient(640px 480px at 8% 4%, #fff3bf 0%, transparent 62%),
+    radial-gradient(560px 460px at 94% 12%, #ffe3d8 0%, transparent 60%),
+    radial-gradient(620px 520px at 14% 44%, #ddf7ec 0%, transparent 62%),
+    radial-gradient(580px 500px at 88% 64%, #e5efff 0%, transparent 60%),
+    #fffcf5 !important;
+}
+.auth-card,.pp-ac{
+  background:rgba(255,255,255,0.92) !important;
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,0.96) !important;
+  border-radius:26px !important;
+  box-shadow:0 18px 44px rgba(72,54,24,0.12) !important;
+}
+.auth-card button,.pp-ac button{
+  background:linear-gradient(180deg,#ffe066,#ffd034) !important;color:#231f1a !important;
+  border-radius:999px !important;font-weight:900 !important;
+  box-shadow:0 8px 20px rgba(255,200,40,0.34) !important;
+}
+</style>
+
+</head>
+<body>
+<div id="authGate">
+  <div class="auth-card">
+    <div class="kicker">머니다람쥐 · 수강생 전용 웹툴</div>
+    <h2>내집마련 자금계산기</h2>
+    <p>안내받은 비밀번호를 입력하면 3종 도구가 함께 열려요.</p>
+    <input id="pwInput" type="password" inputmode="text" placeholder="비밀번호 입력" autocomplete="off">
+    <button id="pwBtn" type="button">인증하고 열기</button>
+    <div class="auth-err" id="pwErr"></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="hdr">
+    <div class="kicker">머니다람쥐 · 내집마련 무료자료 ①</div>
+    <h1>내집마련 자금계산기 (2027)</h1>
+    <p>드롭다운으로 콕콕 고르세요 · 필요할 때만 ‘직접입력’ 선택 (서버 저장 0건)</p>
+  </div>
+
+  <div class="meoda-tip"><b>🐿️ 머다 한줄</b> — 숫자를 하나씩 다 치실 필요 없어요! 드롭다운으로 대략만 골라 보셔도 “지금 내가 어느 동네·가격대부터 볼지” 10초 만에 감이 딱 잡혀요.</div>
+<details class="dict">
+    <summary>📖 30초 초보 용어 사전 (전월세만 해 보셨다면 먼저 눌러 보세요!)</summary>
+    <div class="dict-grid">
+      <div><b>DSR</b> — 연소득 대비 1년에 갚는 <b>모든 대출 원리금</b> 비율 (은행권 보통 40% 이내)</div>
+      <div><b>스트레스 DSR</b> — 앞으로 금리가 오를 수 있다고 보고 가산금리를 얹어 <b>보수적으로</b> 한도를 줄여 계산하는 규칙</div>
+      <div><b>LTV</b> — 집값 대비 빌릴 수 있는 대출 비율 (예: 70% = 5억 집 기준 최대 3.5억)</div>
+      <div><b>원리금균등</b> — 만기까지 매달 똑같은 금액(원금+이자)을 나눠 갚는 상환 방식</div>
+      <div><b>생애최초</b> — 한 번도 내 집을 가져본 적 없는 무주택자 우대 조건</div>
+      <div><b>디딤돌 · 보금자리론</b> — 정부 정책 주담대. 소득·집값 조건 충족 시 시중은행보다 유리</div>
+      <div><b>취득세</b> — 집 살 때 내는 세금. 중개보수·법무사비·이사비까지 통상 <b>3~5%</b> 별도 준비</div>
+    </div>
+  </details>
+
+  <div class="tabs">
+    <button class="tab active" data-t="sum">연봉별 요약표</button>
+    <button class="tab" data-t="loan">대출계산기</button>
+    <button class="tab" data-t="goal">목표플랜</button>
+  </div>
+
+  <section id="tab-sum">
+    <div class="card">
+      <h2>계산 가정 선택</h2>
+      <p class="sub">바꾸면 아래 연봉별 표가 바로 재계산돼요.</p>
+      <div class="grid3">
+        <div class="fg" data-dd="sRate" data-def="4.0" data-opts="3.5:3.5%|4.0:4.0%|4.5:4.5%|5.0:5.0%|5.5:5.5%"><label>기본 대출금리</label></div>
+        <div class="fg" data-dd="sYears" data-def="30" data-opts="20:20년|30:30년|40:40년"><label>만기</label></div>
+        <div class="fg" data-dd="sDsr" data-def="40" data-opts="40:40% (은행권)|50:50% (제2금융)"><label>DSR 한도</label></div>
+        <div class="fg" data-dd="sStrCap" data-def="3.0" data-opts="1.5:+1.5%p|3.0:+3.0%p (3단계)"><label>수도권 스트레스</label></div>
+        <div class="fg" data-dd="sStrReg" data-def="0.75" data-opts="0.75:+0.75%p (2단계)|1.5:+1.5%p"><label>지방 스트레스</label></div>
+        <div class="fg" data-dd="sMax" data-def="60000" data-opts="40000:4억|60000:6억 (기준)|80000:8억"><label>주담대 상한</label></div>
+        <div class="fg" data-dd="sLtvCap" data-def="70" data-opts="50:50%|60:60%|70:70% (생애최초)"><label>수도권 LTV</label></div>
+        <div class="fg" data-dd="sLtvReg" data-def="80" data-opts="60:60%|70:70%|80:80% (생애최초)"><label>지방 LTV</label></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>세전 연봉별 예상 한도 · 필요 자기자본</h2>
+      <p class="sub">단위: 만원 · 예상 매수가 = 예상 한도 ÷ LTV (자기자본은 매수가 − 한도)</p>
+      <div class="tbl-wrap"><table id="sumTbl"></table></div>
+      <div class="note">※ 실제 한도는 개인 신용·기존 부채·금리·정책 변동에 따라 달라집니다.</div>
+    </div>
+  </section>
+
+  <section id="tab-loan" class="hide">
+    <div class="card">
+      <h2>1. 내(부부) 자산 · 소득 · 지출</h2>
+      <p class="sub">1인 기준이면 배우자는 ‘0원’ 그대로 두세요. (‘직접입력’ 선택 가능)</p>
+      <div class="grid2">
+        <div class="fg" data-dd="lAsset1" data-def="10000" data-opts="3000:3,000만원|5000:5,000만원|10000:1억|15000:1.5억|20000:2억|30000:3억"><label>본인 현재 순자산</label></div>
+        <div class="fg" data-dd="lAsset2" data-def="0" data-opts="0:0원 (1인)|3000:3,000만원|5000:5,000만원|10000:1억|15000:1.5억|20000:2억"><label>배우자 현재 순자산</label></div>
+        <div class="fg" data-dd="lGross1" data-def="5000" data-opts="3000:3,000만원|4000:4,000만원|5000:5,000만원|6000:6,000만원|7000:7,000만원|8000:8,000만원|10000:1억"><label>본인 세전 연소득</label></div>
+        <div class="fg" data-dd="lGross2" data-def="0" data-opts="0:0원 (1인)|3000:3,000만원|4000:4,000만원|5000:5,000만원|6000:6,000만원|8000:8,000만원"><label>배우자 세전 연소득</label></div>
+        <div class="fg" data-dd="lNetM1" data-def="350" data-opts="220:220만원|280:280만원|350:350만원|410:410만원|480:480만원|530:530만원|650:650만원"><label>본인 세후 월소득</label></div>
+        <div class="fg" data-dd="lNetM2" data-def="0" data-opts="0:0원 (1인)|220:220만원|280:280만원|350:350만원|410:410만원|530:530만원"><label>배우자 세후 월소득</label></div>
+        <div class="fg" data-dd="lExp1" data-def="180" data-opts="100:100만원|150:150만원|180:180만원|220:220만원|250:250만원|300:300만원"><label>본인 월 지출</label></div>
+        <div class="fg" data-dd="lExp2" data-def="0" data-opts="0:0원 (1인)|100:100만원|150:150만원|200:200만원|250:250만원"><label>배우자 월 지출</label></div>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi"><div class="k">합산 순자산</div><div class="v" id="kTotAsset">-</div></div>
+        <div class="kpi hi"><div class="k">월 저축여력</div><div class="v" id="kSaveCap">-</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>2. 감당가능 대출 vs 규제 최대 한도</h2>
+      <div class="grid2">
+        <div class="fg" data-dd="lAffPct" data-def="70" data-opts="50:50% (여유)|70:70% (권장)|80:80% (타이트)"><label>현실적 상환비율</label></div>
+        <div class="fg" data-dd="lTarget" data-def="65000" data-opts="40000:4억|50000:5억|60000:6억|65000:6.5억|70000:7억|80000:8억|90000:9억|100000:10억"><label>매수 희망가</label></div>
+        <div class="fg" data-dd="lRate" data-def="4.0" data-opts="3.5:3.5%|4.0:4.0%|4.5:4.5%|5.0:5.0%"><label>대출금리 (연)</label></div>
+        <div class="fg" data-dd="lYears" data-def="30" data-opts="20:20년|30:30년|40:40년"><label>상환기간</label></div>
+        <div class="fg"><label>적용 지역</label><select id="lArea"><option value="cap">수도권·규제 (LTV 70% · +3.0%p)</option><option value="reg">지방 비규제 (LTV 80% · +0.75%p)</option></select></div>
+        <div class="fg" data-dd="lOtherDebt" data-def="0" data-opts="0:없음|300:연 300만원|600:연 600만원|1200:연 1,200만원"><label>기존 대출 연 원리금</label></div>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi"><div class="k">감당가능 대출금액</div><div class="v" id="kAffLoan">-</div></div>
+        <div class="kpi hi"><div class="k">규제 기준 최대 한도</div><div class="v" id="kRegLoan">-</div></div>
+        <div class="kpi ok"><div class="k">보수적 권장 한도</div><div class="v" id="kSafeLoan">-</div></div>
+        <div class="kpi"><div class="k">필요 자기자본 (부대비용 전)</div><div class="v" id="kNeedCash">-</div></div>
+      </div>
+      <div class="note" id="lMsg"></div>
+    </div>
+  </section>
+
+  <section id="tab-goal" class="hide">
+    <div class="card">
+      <h2>내집마련 자금 조달 계획</h2>
+      <p class="sub">해당 없는 항목은 0원으로 두세요. (‘직접입력’ 선택 가능)</p>
+      <div class="grid2">
+        <div class="fg" data-dd="gPrice" data-def="65000" data-opts="40000:4억|50000:5억|60000:6억|65000:6.5억|70000:7억|80000:8억|90000:9억|100000:10억"><label>목표 매수 희망가</label></div>
+        <div class="fg" data-dd="gMonths" data-def="18" data-opts="6:6개월|12:1년 (12개월)|18:1년 6개월|24:2년|36:3년|60:5년"><label>목표 기간</label></div>
+        <div class="fg" data-dd="gAsset" data-def="10000" data-opts="3000:3,000만원|5000:5,000만원|10000:1억|15000:1.5억|20000:2억|30000:3억"><label>현재 순자산</label></div>
+        <div class="fg" data-dd="gSaveM" data-def="170" data-opts="50:50만원|100:100만원|150:150만원|170:170만원|200:200만원|250:250만원|300:300만원|400:400만원"><label>월 저축 가능액</label></div>
+        <div class="fg" data-dd="gLoan" data-def="42000" data-opts="20000:2억|30000:3억|40000:4억|42000:4.2억|50000:5억|60000:6억"><label>예상 주택담보대출</label></div>
+        <div class="fg" data-dd="gDep" data-def="5000" data-opts="0:없음|3000:3,000만원|5000:5,000만원|10000:1억|20000:2억"><label>전세보증금 회수 예정</label></div>
+        <div class="fg" data-dd="gEtc" data-def="0" data-opts="0:없음|1000:1,000만원|3000:3,000만원|5000:5,000만원|10000:1억"><label>기타 지원 (증여·대여 등)</label></div>
+        <div class="fg" data-dd="gYield" data-def="3.0" data-opts="0:0% (단순 저축)|2.0:2.0% (예적금)|3.0:3.0% (보수적)|5.0:5.0% (중립)"><label>연 예상 수익률</label></div>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi"><div class="k">만기 시 총 조달 가능액</div><div class="v" id="kGoalTot">-</div></div>
+        <div class="kpi" id="kGapBox"><div class="k">목표 대비 과부족</div><div class="v" id="kGoalGap">-</div></div>
+        <div class="kpi"><div class="k">달성률</div><div class="v" id="kGoalPct">-</div></div>
+        <div class="kpi hi"><div class="k">부족분 채우려면 월 추가</div><div class="v" id="kGoalNeedM">-</div></div>
+      </div>
+      <div class="bar"><i id="gBar" style="width:0%"></i></div>
+      <div class="note" id="gMsg"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  var TARGET_HASH = "0c3d5517d7fe7feafefb2e59f5e1a9820cf2163afc655a74af95ee94e7e0f5a7";
+  var KEY = "pp_coach_unlocked_v1";
+  function hex(buf){
+    var arr = new Uint8Array(buf), s = "";
+    for (var i=0;i<arr.length;i++) s += ("0"+arr[i].toString(16)).slice(-2);
+    return s;
+  }
+  if (sessionStorage.getItem(KEY) === TARGET_HASH){
+    document.getElementById("authGate").classList.add("hide");
+  }
+  function tryPw(){
+    var val = (document.getElementById("pwInput").value || "").trim();
+    if (!val){ document.getElementById("pwErr").textContent = "비밀번호를 입력해 주세요."; return; }
+    if (window.crypto && crypto.subtle){
+      crypto.subtle.digest("SHA-256", new TextEncoder().encode(val)).then(function(buf){
+        if (hex(buf) === TARGET_HASH){
+          sessionStorage.setItem(KEY, TARGET_HASH);
+          document.getElementById("authGate").classList.add("hide");
+        } else {
+          document.getElementById("pwErr").textContent = "비밀번호가 일치하지 않아요.";
+        }
+      });
+    } else {
+      document.getElementById("pwErr").textContent = "HTTPS 또는 최신 브라우저에서 열어 주세요.";
+    }
+  }
+  document.getElementById("pwBtn").addEventListener("click", tryPw);
+  document.getElementById("pwInput").addEventListener("keydown", function(e){ if(e.key==="Enter") tryPw(); });
+
+  // Build dropdown + "직접 입력" widgets
+  var ddMap = {};
+  document.querySelectorAll(".fg[data-dd]").forEach(function(fg){
+    var id = fg.dataset.dd;
+    var def = fg.dataset.def;
+    var sel = document.createElement("select");
+    sel.id = id + "_sel";
+    fg.dataset.opts.split("|").forEach(function(pair){
+      var sp = pair.split(":");
+      var opt = document.createElement("option");
+      opt.value = sp[0];
+      opt.textContent = sp[1];
+      if (sp[0] === def) opt.selected = true;
+      sel.appendChild(opt);
+    });
+    var cOpt = document.createElement("option");
+    cOpt.value = "__custom__";
+    cOpt.textContent = "직접 입력…";
+    sel.appendChild(cOpt);
+
+    var inp = document.createElement("input");
+    inp.type = "number";
+    inp.step = "any";
+    inp.value = def;
+    inp.placeholder = "숫자 직접 입력";
+    inp.className = "custom-in hide";
+    inp.id = id;
+
+    sel.addEventListener("change", function(){
+      if (sel.value === "__custom__"){
+        inp.classList.remove("hide");
+        inp.focus();
+      } else {
+        inp.classList.add("hide");
+        inp.value = sel.value;
+      }
+      calcAll();
+    });
+    inp.addEventListener("input", calcAll);
+    fg.appendChild(sel);
+    fg.appendChild(inp);
+    ddMap[id] = inp;
+  });
+
+  function $(id){ return document.getElementById(id); }
+  function num(id){ var v = parseFloat($(id).value); return isFinite(v)?v:0; }
+  function fmt(n){ return Math.round(n).toLocaleString("ko-KR"); }
+  function pvFromPmt(pmt, annualRate, years){
+    var n = years * 12, r = annualRate / 12;
+    if (n <= 0) return 0;
+    if (r <= 0) return pmt * n;
+    return pmt * (1 - Math.pow(1 + r, -n)) / r;
+  }
+
+  document.querySelectorAll(".tab").forEach(function(b){
+    b.addEventListener("click", function(){
+      document.querySelectorAll(".tab").forEach(function(x){ x.classList.remove("active"); });
+      b.classList.add("active");
+      ["sum","loan","goal"].forEach(function(k){ $("tab-"+k).classList.add("hide"); });
+      $("tab-"+b.dataset.t).classList.remove("hide");
+    });
+  });
+
+  var SALARIES = [3000,4000,5000,6000,7000,8000,10000,12000];
+  function renderSum(){
+    var rate = num("sRate")/100, yrs = Math.max(1, num("sYears")), dsr = num("sDsr")/100;
+    var strCap = num("sStrCap")/100, strReg = num("sStrReg")/100, maxCap = num("sMax");
+    var ltvCap = Math.max(0.1, num("sLtvCap")/100), ltvReg = Math.max(0.1, num("sLtvReg")/100);
+    var html = "<thead><tr><th>세전 연봉</th><th>월 최대 원리금</th><th>수도권 한도</th><th>수도권 필요현금</th><th>지방 한도</th><th>지방 필요현금</th></tr></thead><tbody>";
+    SALARIES.forEach(function(sal){
+      var maxPmt = (sal * dsr) / 12;
+      var loanC = Math.min(maxCap, pvFromPmt(maxPmt, rate + strCap, yrs));
+      var loanR = Math.min(maxCap, pvFromPmt(maxPmt, rate + strReg, yrs));
+      var cashC = (loanC / ltvCap) - loanC;
+      var cashR = (loanR / ltvReg) - loanR;
+      html += "<tr><td>"+fmt(sal)+"</td><td>"+fmt(maxPmt)+"</td><td><b>"+fmt(loanC)+"</b></td><td>"+fmt(cashC)+"</td><td><b>"+fmt(loanR)+"</b></td><td>"+fmt(cashR)+"</td></tr>";
+    });
+    $("sumTbl").innerHTML = html + "</tbody>";
+  }
+
+  function renderLoan(){
+    var asset = num("lAsset1") + num("lAsset2");
+    var gross = num("lGross1") + num("lGross2");
+    var saveCap = (num("lNetM1") + num("lNetM2")) - (num("lExp1") + num("lExp2"));
+    var affPmt = Math.max(0, saveCap * (num("lAffPct")/100));
+    var rate = num("lRate")/100, yrs = Math.max(1, num("lYears"));
+    var isCap = $("lArea").value === "cap";
+    var ltv = isCap ? 0.70 : 0.80;
+    var stress = isCap ? 0.03 : 0.0075;
+    var target = num("lTarget");
+    var dsrAvailPmt = Math.max(0, (gross * 0.40 - num("lOtherDebt")) / 12);
+
+    var affLoan = pvFromPmt(affPmt, rate, yrs);
+    var dsrLoan = pvFromPmt(dsrAvailPmt, rate + stress, yrs);
+    var regLoan = Math.min(60000, dsrLoan, target * ltv);
+    var safeLoan = Math.min(affLoan, regLoan);
+    var needCash = Math.max(0, target - safeLoan);
+
+    $("kTotAsset").textContent = fmt(asset) + "만원";
+    $("kSaveCap").textContent = fmt(saveCap) + "만원";
+    $("kAffLoan").textContent = fmt(affLoan) + "만원";
+    $("kRegLoan").textContent = fmt(regLoan) + "만원";
+    $("kSafeLoan").textContent = fmt(safeLoan) + "만원";
+    $("kNeedCash").textContent = fmt(needCash) + "만원";
+    $("lMsg").textContent = asset >= needCash
+      ? "✅ 현재 순자산(" + fmt(asset) + "만원)으로 부대비용(3~5%) 여유까지 점검해 보세요."
+      : "⚠️ 현재 순자산 대비 약 " + fmt(needCash - asset) + "만원이 더 필요해요. (취득세·수리비 별도)";
+  }
+
+  function renderGoal(){
+    var price = num("gPrice"), m = Math.max(1, num("gMonths"));
+    var cur = num("gAsset"), saveM = num("gSaveM"), rM = (num("gYield")/100)/12;
+    for (var i=0;i<m;i++){ cur = cur * (1 + rM) + saveM; }
+    var tot = cur + num("gLoan") + num("gDep") + num("gEtc");
+    var gap = tot - price;
+    var pct = price > 0 ? Math.min(100, Math.round((tot / price) * 100)) : 0;
+    var needExtraM = gap < 0 ? Math.ceil((-gap) / m) : 0;
+
+    $("kGoalTot").textContent = fmt(tot) + "만원";
+    $("kGoalGap").textContent = (gap >= 0 ? "+" : "") + fmt(gap) + "만원";
+    $("kGapBox").className = "kpi " + (gap >= 0 ? "ok" : "bad");
+    $("kGoalPct").textContent = pct + "%";
+    $("kGoalNeedM").textContent = needExtraM > 0 ? fmt(needExtraM) + "만원" : "0원";
+    $("gBar").style.width = pct + "%";
+    $("gMsg").textContent = gap >= 0
+      ? "✅ 목표 기간(" + m + "개월) 내 자금 조달이 가능해요. (부대비용 3~5% 별도 버퍼 권장)"
+      : "현재 계획으로 약 " + fmt(-gap) + "만원 부족해요. 월 " + fmt(needExtraM) + "만원 추가 저축하거나 목표 매수가/기간을 조정해 보세요.";
+  }
+
+  function calcAll(){ renderSum(); renderLoan(); renderGoal(); }
+  $("lArea").addEventListener("change", calcAll);
+  calcAll();
+})();
+</script>
+</body>
+</html>
