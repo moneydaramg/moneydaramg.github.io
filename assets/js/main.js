@@ -32,7 +32,7 @@
 
   /* ---------- scroll progress bar + header + hero parallax ---------- */
   var progressBar = $('#scrollProgress');
-  var shelf = $('.phone-shelf');
+  var shelf = $('.hero-showcase');
   var desktopPtr = window.matchMedia ? matchMedia('(min-width: 901px) and (hover: hover) and (pointer: fine)') : null;
   function updateProgress() {
     if (!progressBar) return;
@@ -46,7 +46,7 @@
     if (!shelf) return;
     if (reduced || !desktopPtr || !desktopPtr.matches) { shelf.style.transform = ''; return; }
     var y = window.scrollY || window.pageYOffset || 0;
-    var off = Math.min(y, 700) * 0.055;
+    var off = Math.min(y, 400) * 0.025;
     shelf.style.transform = 'translate3d(0,' + off.toFixed(2) + 'px,0)';
   }
   var ticking = false;
