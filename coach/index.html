@@ -64,7 +64,10 @@ h1{font-size:24px;font-weight:800;letter-spacing:-.025em;line-height:1.28;margin
 .card h2{font-size:18px;font-weight:800;letter-spacing:-.015em;margin:0 0 6px}
 .card h3{font-size:15px;font-weight:800;margin:14px 0 8px}
 .card h3:first-child{margin-top:0}
+.card h4{font-size:14px;font-weight:800;letter-spacing:-.01em;margin:14px 0 6px}
 .lead{font-size:14px;color:var(--quiet);margin:0 0 14px}
+.part + .part{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.path-hint{font-size:11.5px;line-height:1.55;color:var(--quiet);margin:0 0 8px}
 
 .callout{background:var(--fill);border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.55;margin-bottom:12px}
 .callout.ok{background:var(--ok-soft);color:#095C3F}
@@ -85,16 +88,43 @@ h1{font-size:24px;font-weight:800;letter-spacing:-.025em;line-height:1.28;margin
 .chk-item input:checked{background:var(--key);border-color:var(--key)}
 .chk-item input:checked::after{content:"";position:absolute;left:5px;top:1px;width:6px;height:11px;border:solid #fff;border-width:0 2.2px 2.2px 0;transform:rotate(45deg)}
 .chk-item .ct{font-size:13.5px;font-weight:700}
-.chk-item .cd{font-size:12px;color:var(--quiet);margin-top:2px}
+.chk-item .cd{font-size:11.5px;color:var(--quiet);margin-top:4px;line-height:1.6}
 
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 @media(max-width:480px){.grid3{grid-template-columns:1fr 1fr}}
 .field{margin-bottom:11px}
 .field label{display:block;font-size:12px;font-weight:700;color:var(--quiet);margin-bottom:5px}
-.input,.select,.textarea{width:100%;min-height:46px;padding:10px 12px;border-radius:12px;background:var(--fill);font-size:15px;font-weight:700}
+.input,.select,.textarea{width:100%;min-height:46px;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid rgba(36,28,15,.14);font-size:15px;font-weight:700}
+.input::placeholder{color:var(--faint);font-weight:500}
 .textarea{min-height:110px;resize:vertical;font-size:13px;font-weight:500;line-height:1.5}
 .unit-note{font-size:11px;color:var(--quiet);margin-top:3px}
+.uh{font-weight:700;color:var(--quiet);font-size:.82em}
+.sum-badge{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);font-size:12px;font-weight:800;white-space:nowrap}
+.sum-badge.zero{background:var(--fill);color:var(--quiet)}
+.item-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:16px 0 8px}
+.item-head h3{margin:0}
+.item-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px}
+.item-grid .item:last-child{grid-column:1/-1}
+@media(max-width:340px){.item-grid{grid-template-columns:1fr}}
+.item label{display:block;font-size:11.5px;font-weight:700;color:var(--quiet);margin-bottom:4px;line-height:1.35}
+.iw{position:relative}
+.iw .input{min-height:42px;padding:8px 36px 8px 10px;font-size:14px}
+.iw .iu{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:11px;font-weight:700;color:var(--faint);pointer-events:none}
+.helper-details{background:var(--fill);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.helper-details > summary{list-style:none;cursor:pointer;padding:12px 14px;font-size:13px;font-weight:800;line-height:1.5;display:flex;align-items:center;gap:6px}
+.helper-details > summary::-webkit-details-marker{display:none}
+.helper-details > summary::after{content:"＋";margin-left:auto;flex:none;color:var(--quiet);font-weight:800}
+.helper-details[open] > summary::after{content:"－"}
+.helper-details .helper-body{padding:0 12px 12px}
+.helper-details .capture-guide,.helper-details .prompt-card{background:var(--card);margin-bottom:10px}
+.helper-caveat{background:var(--warn-soft);color:#9A3412;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.55;margin:0 0 10px}
+.prep-plat{display:flex;flex-direction:column;gap:6px;margin:4px 0 10px}
+.prep-plat-row{display:flex;align-items:flex-start;gap:8px;background:var(--fill);border-radius:12px;padding:9px 11px;font-size:12.5px;line-height:1.5}
+.pp-name{flex:none;min-width:56px;font-weight:800}
+.pp-path{color:var(--quiet)}
+.pp-path b{color:var(--text);font-weight:700}
+#step1Card{scroll-margin-top:12px}
 
 .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}
 @media(min-width:540px){.stat-grid{grid-template-columns:repeat(4,1fr)}}
@@ -106,10 +136,55 @@ h1{font-size:24px;font-weight:800;letter-spacing:-.025em;line-height:1.28;margin
 .split-bar span{display:block;height:100%;transition:width .2s}
 .legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--quiet);font-weight:600;margin-bottom:12px}
 .legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px}
+.legend b{color:var(--text);font-weight:800}
 
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.asset-grid{display:grid;grid-template-columns:1fr;gap:0 12px}
+@media(min-width:560px){.asset-grid{grid-template-columns:1fr 1fr}}
+
+.seg-row{display:flex;gap:8px}
+.seg-btn{flex:1;min-height:44px;border-radius:12px;background:var(--fill);font-size:13px;font-weight:700;color:var(--quiet);border:2px solid transparent;padding:0 10px}
+.seg-btn.selected{background:var(--card);border-color:var(--key);color:var(--text);box-shadow:0 3px 10px rgba(25,23,18,.06)}
+
+.asset-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 10px}
+@media(min-width:600px){.asset-summary{grid-template-columns:repeat(4,1fr)}}
+.sum-card{background:var(--fill);border-radius:16px;padding:14px}
+.sum-card.net{background:var(--key);color:var(--on-key)}
+.sum-card .sl{font-size:11.5px;font-weight:700;color:var(--quiet);margin-bottom:4px}
+.sum-card .sv{font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+.sum-card .sd{font-size:11px;color:var(--quiet);margin-top:5px}
+.sum-card.sur .sv{color:var(--ok)}
+.sum-card.net .sl{color:rgba(255,255,255,.72)}
+.sum-card.net .sd{color:rgba(255,255,255,.68)}
+
+.prompt-card{background:var(--fill);border-radius:16px;padding:14px 14px 12px;margin-bottom:14px}
+.prompt-card h4{margin:0 0 4px}
+.prompt-card .prompt-box{margin-bottom:10px}
+.capture-guide{background:var(--fill);border-radius:16px;padding:14px;margin-bottom:12px;font-size:13px;line-height:1.55}
+.capture-guide .cg-title{font-size:13.5px;font-weight:800;margin-bottom:8px}
+.capture-guide .cg-list{margin:0 0 10px;padding-left:18px}
+.capture-guide .cg-list li{margin-bottom:5px}
+.capture-guide .cg-list em{font-style:normal;color:var(--quiet);font-weight:700}
+.capture-guide .cg-tip{background:var(--accent-soft);color:var(--accent-ink);border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.55}
+.goal-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:12px}
+@media(min-width:640px){.goal-grid{grid-template-columns:repeat(3,1fr)}}
+.goal-card{background:var(--fill);border-radius:16px;padding:14px 14px 4px}
+.goal-head{display:flex;align-items:baseline;gap:6px;margin-bottom:8px}
+.goal-tag{font-size:14px;font-weight:800}
+.goal-sub{font-size:11.5px;font-weight:700;color:var(--quiet)}
+.goal-card .input{background:var(--card)}
+.sample-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.sample-bar .unit-note{margin:0}
+
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px}
 .chip{min-height:38px;padding:0 12px;border-radius:999px;background:var(--fill);color:var(--quiet);font-size:12.5px;font-weight:700;display:inline-flex;align-items:center}
+button.chip{cursor:pointer}
 .chip.active{background:var(--key);color:var(--on-key)}
+.chip-custom{background:var(--key);color:var(--on-key);padding-right:5px;gap:5px}
+.chip-x{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;font-size:15px;line-height:1;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:none;padding:0;cursor:pointer}
+.chip-x:hover,.chip-x:focus-visible{background:rgba(255,255,255,.38)}
+.rule-add{display:flex;gap:8px;align-items:stretch}
+.rule-add .input{flex:1;min-width:0}
+.rule-add .btn{width:auto;min-width:74px;min-height:46px;flex:none;font-size:14px;border-radius:12px}
 
 .prompt-box{background:#1D1A12;color:#F8F5EC;border-radius:16px;padding:14px;font-size:12.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;font-family:Pretendard,ui-monospace,monospace;max-height:330px;overflow-y:auto;margin-bottom:10px}
 .prompt-box.short{max-height:220px}
@@ -123,28 +198,18 @@ h1{font-size:24px;font-weight:800;letter-spacing:-.025em;line-height:1.28;margin
 .btn-row .btn{flex:1;min-width:130px}
 .next-gate{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 
-.alloc-list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
-.alloc-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--fill);border-radius:14px;padding:12px 14px}
-.alloc-row .at{font-size:13.5px;font-weight:800}
-.alloc-row .ad{font-size:11.5px;color:var(--quiet);margin-top:2px}
-.alloc-row .av{font-size:16px;font-weight:800;white-space:nowrap}
-
-.example-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:10px 0 12px}
-@media(min-width:600px){.example-grid{grid-template-columns:1fr 1fr}}
-.ex-card{border-radius:14px;padding:12px 14px;font-size:12.5px;line-height:1.55}
-.ex-good{background:var(--ok-soft);color:#095C3F}
-.ex-bad{background:var(--bad-soft);color:#991B1B}
-.ex-card strong{display:block;font-size:13px;margin-bottom:6px}
-
 .step-guide{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
-.sg-item{background:var(--fill);border-radius:13px;padding:11px 13px;font-size:13px;line-height:1.5}
-.sg-item b{display:inline-block;margin-right:6px}
+.sg-item{background:var(--fill);border-radius:13px;padding:11px 13px;font-size:13px;line-height:1.55;display:flex;align-items:flex-start;gap:8px}
+.sg-num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--key);color:var(--on-key);font-size:11.5px;font-weight:800;flex:none;margin-top:1px}
 
-.tbl-wrap{overflow-x:auto;margin:10px 0}
-table{width:100%;border-collapse:collapse;font-size:12.5px}
-th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
-th{font-weight:700;color:var(--quiet);background:var(--fill)}
-td.num,th.num{text-align:right}
+.payday-card{background:var(--accent-soft);border-radius:18px;padding:16px;margin-bottom:16px}
+.payday-card h4{color:var(--accent-ink)}
+.routine-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:10px 0 16px}
+@media(min-width:600px){.routine-grid{grid-template-columns:1fr 1fr}}
+.routine-card{background:var(--fill);border-radius:14px;padding:12px 14px}
+.routine-card > strong{display:block;font-size:13.5px;font-weight:800;margin-bottom:8px}
+.routine-card .prompt-box{max-height:170px;font-size:12px;margin-bottom:8px}
+.routine-card .btn{width:100%}
 
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(14px);background:var(--key);color:var(--on-key);padding:11px 18px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:99;white-space:nowrap}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -160,59 +225,142 @@ td.num,th.num{text-align:right}
       <span class="badge b-ok">내 기기에서만 계산 · 서버 저장 0건</span>
     </div>
     <h1>AI 자산컨설턴트 실습실</h1>
-    <p class="subtitle">단계를 완료해야 다음 실습이 열려요. 마지막 STEP 5에서 평생 쓰는 나만의 AI 프로젝트로 완성해요.</p>
+    <p class="subtitle">맨 처음 STEP 0(AI 준비)부터 차례대로 따라 하면, 마지막 STEP 5에서 매달 월급날 이어 쓰는 나만의 AI 자산컨설턴트가 완성돼요.</p>
   </header>
 
   <nav class="stepper" aria-label="실습 단계">
-    <button class="step-pill active" id="nav0" data-go="0"><span class="snum">STEP 1</span><span>가계부</span></button>
-    <button class="step-pill" id="nav1" data-go="1" disabled><span class="snum">STEP 2</span><span>배분</span></button>
-    <button class="step-pill" id="nav2" data-go="2" disabled><span class="snum">STEP 3</span><span>AI 플랜</span></button>
-    <button class="step-pill" id="nav3" data-go="3" disabled><span class="snum">STEP 4</span><span>역검증</span></button>
-    <button class="step-pill" id="nav4" data-go="4" disabled><span class="snum">STEP 5</span><span>프로젝트화</span></button>
+    <button type="button" class="step-pill active" id="nav0" data-go="0"><span class="snum">STEP 1</span><span>가계부</span></button>
+    <button type="button" class="step-pill" id="nav1" data-go="1" disabled><span class="snum">STEP 2</span><span>자산·순자산</span></button>
+    <button type="button" class="step-pill" id="nav2" data-go="2" disabled><span class="snum">STEP 3</span><span>AI 플랜</span></button>
+    <button type="button" class="step-pill" id="nav3" data-go="3" disabled><span class="snum">STEP 4</span><span>심화 질문</span></button>
+    <button type="button" class="step-pill" id="nav4" data-go="4" disabled><span class="snum">STEP 5</span><span>월급날</span></button>
   </nav>
   <div class="pbar"><i id="pbarFill" style="width:20%"></i></div>
 
-  <!-- STEP 1 -->
   <section id="step0">
-    <div class="card">
+  <!-- STEP 0 · 시작 전 준비 -->
+  <div class="card" id="step0Card">
+    <div class="kicker-row">
+      <span class="badge b-y">STEP 0 · 시작 전 준비</span>
+      <span class="badge b-ok">가장 먼저 하기</span>
+    </div>
+    <h2>STEP 0 · AI 준비 먼저 하기</h2>
+    <p class="lead">내 AI가 대화를 학습에 쓰지 않게 꺼 두고, <b>AI 자산컨설턴트 프로젝트 지침</b>을 프로젝트에 붙여 넣어요. 한 번만 해 두면 끝!</p>
+
+    <h4>① AI 학습 끄기 확인</h4>
+    <div class="chk-list">
+      <label class="chk-item">
+        <input type="checkbox" id="chkPrivacy">
+        <div>
+          <div class="ct">내 AI가 내 대화를 학습에 쓰지 않도록 ‘사용 안 함’으로 꺼 두었나요?</div>
+          <div class="cd">AI가 내 대화를 학습에 쓰지 않게 꺼 두는 설정이에요. 아래 경로에서 한 번만 확인하세요.<br>
+          ChatGPT: 설정 → 데이터 제어 → '모든 사람을 위한 모델 개선(Improve the model for everyone)' 끄기<br>
+          Claude: 설정 → 개인정보 → 'Help improve Claude' 끄기<br>
+          Gemini: 활동 관리 → 'Gemini 앱 활동' 끄기</div>
+        </div>
+      </label>
+    </div>
+
+    <h4>② AI 자산컨설턴트 프로젝트 지침 붙여넣기</h4>
+    <div class="prompt-box short" id="guidePromptBox"></div>
+    <button type="button" class="btn btn-fill btn-sm" data-copy="guidePromptBox" style="margin-bottom:10px">AI 자산컨설턴트 프로젝트 지침 복사하기</button>
+    <div class="prep-plat">
+      <div class="prep-plat-row"><span class="pp-name">ChatGPT</span><span class="pp-path">왼쪽 메뉴 <b>프로젝트(Projects) → 새 프로젝트</b> → <b>지침(Instructions)</b> 칸에 붙여 넣기</span></div>
+      <div class="prep-plat-row"><span class="pp-name">Claude</span><span class="pp-path">왼쪽 메뉴 <b>Projects → Create Project</b> → <b>프로젝트 지침(Custom Instructions)</b> 칸에 붙여 넣기</span></div>
+      <div class="prep-plat-row"><span class="pp-name">Gemini</span><span class="pp-path"><b>Gem 탐색 → 새 Gem 만들기</b> → <b>지침(Instructions)</b> 칸에 붙여 넣기</span></div>
+    </div>
+    <div class="unit-note" style="margin-bottom:12px">내 프로필과 1·3·10년 목표는 STEP 3에서 이 지침과 함께 한 번에 복사해요.</div>
+    <button type="button" class="btn btn-key" id="btnStartStep1">STEP 1 · 내 월급 흐름 파악하기 시작 →</button>
+  </div>
+
+  <!-- STEP 1 -->
+    <div class="card" id="step1Card">
       <div class="kicker-row">
         <span class="badge b-b">실습 1</span>
-        <button class="btn btn-fill btn-sm" id="btnLoadSample1">샘플 '신입 다람' 불러오기</button>
+        <button type="button" class="btn btn-fill btn-sm" id="btnSample">샘플 '신입 다람' 채워보기</button>
       </div>
-      <h2>내 월급 흐름 파악하기 (연동 / 비연동 선택)</h2>
-      <p class="lead">보안 때문에 자산연동을 꺼리는 분들도 똑같이 실습할 수 있어요. 편한 방식을 선택하세요.</p>
+      <h2>내 월급 흐름 파악하기</h2>
+      <p class="lead">아래 고정비·변동비 항목을 채우면 합계와 월 총 지출이 바로 계산돼요.</p>
 
       <div class="track-grid">
-        <button class="track-btn selected" id="trackA">
-          <strong>A. 앱 자산연동으로 세팅하기</strong>
-          <span>이미 토스·뱅크샐러드가 있고 자동 집계로 정확하게 보고 싶은 분</span>
+        <button type="button" class="track-btn selected" id="trackA">
+          <strong>A. 앱 내역 보며 옮겨 적기</strong>
+          <span>토스·뱅크샐러드·카드사 앱 내역을 보면서 옮겨 적어요</span>
         </button>
-        <button class="track-btn" id="trackB">
-          <strong>B. 연동 없이 10만 원 단위 입력</strong>
-          <span>보안상 연동을 원치 않는 분. 대략적인 어림 숫자·샘플로 바로 실습해요</span>
+        <button type="button" class="track-btn" id="trackB">
+          <strong>B. 직접 입력하기 (만 원)</strong>
+          <span>내 손으로 직접 꼼꼼하게 입력하고 싶은 분</span>
         </button>
       </div>
 
       <div id="trackAPane">
-        <div class="callout ok"><b>자산연동 4단계 체크리스트</b> (앱에서 직접 확인한 뒤 체크해 보세요)</div>
-        <div class="chk-list">
-          <label class="chk-item"><input type="checkbox"><div><div class="ct">① 주거래 급여통장 + 주사용 카드만 우선 연결</div><div class="cd">휴면 계좌·포인트는 생략해도 충분해요.</div></div></label>
-          <label class="chk-item"><input type="checkbox"><div><div class="ct">② 내 계좌 간 이체·카드값 출금 '지출 제외' 처리</div><div class="cd">이걸 안 하면 같은 돈이 두 번 지출로 잡혀요!</div></div></label>
-          <label class="chk-item"><input type="checkbox"><div><div class="ct">③ 고정비(월세·관리비·통신·교통·보험) 분류 확인</div><div class="cd">숨만 쉬어도 매달 나가는 돈의 합계를 먼저 확인합니다.</div></div></label>
-          <label class="chk-item"><input type="checkbox"><div><div class="ct">④ '미분류 · 기타' 결제 3건만 수정</div><div class="cd">어디 썼는지 모르는 돈이 한눈에 보여요.</div></div></label>
-        </div>
+        <div class="callout yellow">토스·뱅크샐러드·카드사 앱 내역을 보면서 아래 고정비·변동비 항목에 하나씩 옮겨 적으면 가장 정확해요.</div>
+        <details class="helper-details" id="captureHelper">
+          <summary>💡 카드·통장이 많아 헷갈릴 때만 참고 (별도 채팅창용 보조 프롬프트)</summary>
+          <div class="helper-body">
+            <div class="helper-caveat">카드 명세서만으론 월세 계좌이체·네이버페이·자동이체·월 실수령액을 AI가 정확히 구분하지 못해요. 참고용으로만 쓰고 아래 항목에 직접 확인해 넣어 주세요.</div>
+            <div class="capture-guide">
+              <div class="cg-title">보조 프롬프트에 함께 올리면 좋은 화면</div>
+              <ol class="cg-list">
+                <li><b>토스 · 뱅크샐러드</b> → ‘월별 소비·수입 요약’ 화면 <em>(고정비·변동비가 한눈에 보여요)</em></li>
+                <li><b>카드사 앱</b> → ‘월간 이용대금 명세서(청구서 요약)’ 또는 ‘지난달 날짜별 지출내역’</li>
+                <li><b>은행 앱</b> → ‘지난달 입출금 내역(급여·월세·자동이체가 보이는 화면)’</li>
+              </ol>
+              <div class="cg-tip">💡 <b>무료 버전 AI 꿀팁</b> · 무료 플랜은 하루에 올릴 수 있는 이미지 장수가 제한돼 있어요. 여러 장을 나눠 올리기보다 <b>합계가 보이는 요약 화면</b>을 골라 올리고, 글자가 작으면 <b>세로로 이어 찍기(스크롤 캡처)</b>를 써 보세요.</div>
+            </div>
+            <div class="prompt-card">
+              <h4>캡처 숫자 추출 프롬프트</h4>
+              <p class="path-hint">캡처 이미지를 본인 ChatGPT·Claude·Gemini 채팅창에 올린 뒤, 아래 프롬프트를 복사해 붙여 넣으세요. 결과는 참고용이에요.</p>
+              <div class="prompt-box" id="capturePromptBox"></div>
+              <button type="button" class="btn btn-accent" data-copy="capturePromptBox">캡처 숫자 추출 프롬프트 복사하기</button>
+            </div>
+          </div>
+        </details>
       </div>
 
       <div id="trackBPane" class="hide">
-        <div class="callout yellow"><b>안심 실습 모드</b> · 실명·회사명·계좌번호 없이 <b>10만 원 단위 반올림 숫자</b>만 넣으면 돼요. 집에서 은행 앱 월간 합계만 보고 나중에 바꿔 넣어도 충분합니다.</div>
+        <div class="callout yellow"><b>직접 입력 모드</b> · (만 원) 단위로 내 실제 숫자만 적으면 돼요. 실명·회사명·계좌번호는 적지 않아요.</div>
       </div>
 
-      <h3>내 월 현금흐름 입력 (단위: 만 원)</h3>
-      <div class="grid2">
-        <div class="field"><label>월 평균 실수령 소득</label><input class="input" type="number" id="inIncome" value="250" min="0" step="10"><div class="unit-note">예: 250 (= 250만 원)</div></div>
-        <div class="field"><label>월 고정비 합계</label><input class="input" type="number" id="inFixed" value="80" min="0" step="5"><div class="unit-note">월세·관리비·통신·교통·보험</div></div>
-        <div class="field"><label>월 변동비 합계</label><input class="input" type="number" id="inVar" value="95" min="0" step="5"><div class="unit-note">식비·카페·쇼핑·구독·경조사</div></div>
-        <div class="field"><label>어디 썼는지 모르는 돈</label><input class="input" type="number" id="inLeak" value="25" min="0" step="5"><div class="unit-note">계좌 잔액 차이 · 소액 결제</div></div>
+      <h3>내 월 현금흐름 입력 (만 원)</h3>
+      <div class="field">
+        <label for="inInc">월 평균 실수령 소득 (세후 월급)</label>
+        <div class="iw"><input class="input" type="number" id="inInc" placeholder="예: 250" min="0" step="1" inputmode="numeric" aria-label="월 평균 실수령 소득 (만 원)"><span class="iu">만 원</span></div>
+        <div class="unit-note">250만 원이면 250 · 세금·4대보험을 뗀 뒤 통장에 들어오는 금액</div>
+      </div>
+
+      <div class="item-head">
+        <h3>고정비 항목별 입력 <span class="uh">(만 원)</span></h3>
+        <span class="sum-badge zero" id="fixSumBadge">고정비 합계 0만 원</span>
+      </div>
+      <div class="item-grid">
+        <div class="item"><label for="fxRent">월세 · 주거</label><div class="iw"><input class="input" type="number" id="fxRent" placeholder="0" min="0" step="1" inputmode="numeric"><span class="iu">만 원</span></div></div>
+        <div class="item"><label for="fxUtil">관리비 · 공과금</label><div class="iw"><input class="input" type="number" id="fxUtil" placeholder="0" min="0" step="1" inputmode="numeric"><span class="iu">만 원</span></div></div>
+        <div class="item"><label for="fxTel">통신 · 인터넷</label><div class="iw"><input class="input" type="number" id="fxTel" placeholder="0" min="0" step="1" inputmode="numeric"><span class="iu">만 원</span></div></div>
+        <div class="item"><label for="fxIns">보험</label><div class="iw"><input class="input" type="number" id="fxIns" placeholder="0" min="0" step="1" inputmode="numeric"><span class="iu">만 원</span></div></div>
+        <div class="item"><label for="fxSub">정기구독</label><div class="iw"><input class="input" type="number" id="fxSub" placeholder="0" min="0" step="1" inputmode="numeric"><span class="iu">만 원</span></div></div>
+        <div class="item"><label for="fxTrans">교통 · 정기권</label><div class="iw"><input class="input" type="number" id="fxTrans" placeholder="0" min="0" step="1" inputmode="numeric"><span class="iu">만 원</span></div></div>
+        <div class="item"><label for="fxOther">기타 고정비</label><div class="iw"><input class="input" type="number" id="fxOther" placeholder="0" min="0" step="1" inputmode="numeric"><span class="iu">만 원</span></div></div>
+      </div>
+
+      <div class="item-head">
+        <h3>변동비 항목별 입력 <span class="uh">(만 원)</span></h3>
+        <span class="sum-badge zero" id="varSumBadge">변동비 합계 0만 원</span>
+      </div>
+      <div class="item-grid">
+        <div class="item"><label for="vrFood">식비 · 장보기</label><div class="iw"><input class="input" type="number" id="vrFood" placeholder="0" min="0" step="1" inputmode="numeric"><span class="iu">만 원</span></div></div>
+        <div class="item"><label for="vrCafe">카페 · 배달</label><div class="iw"><input class="input" type="number" id="vrCafe" placeholder="0" min="0" step="1" inputmode="numeric"><span class="iu">만 원</span></div></div>
+        <div class="item"><label for="vrShop">쇼핑 · 의류</label><div class="iw"><input class="input" type="number" id="vrShop" placeholder="0" min="0" step="1" inputmode="numeric"><span class="iu">만 원</span></div></div>
+        <div class="item"><label for="vrFun">여가 · 문화</label><div class="iw"><input class="input" type="number" id="vrFun" placeholder="0" min="0" step="1" inputmode="numeric"><span class="iu">만 원</span></div></div>
+        <div class="item"><label for="vrGift">경조사 · 선물</label><div class="iw"><input class="input" type="number" id="vrGift" placeholder="0" min="0" step="1" inputmode="numeric"><span class="iu">만 원</span></div></div>
+        <div class="item"><label for="vrCare">병원 · 미용</label><div class="iw"><input class="input" type="number" id="vrCare" placeholder="0" min="0" step="1" inputmode="numeric"><span class="iu">만 원</span></div></div>
+        <div class="item"><label for="vrOther">기타 변동비</label><div class="iw"><input class="input" type="number" id="vrOther" placeholder="0" min="0" step="1" inputmode="numeric"><span class="iu">만 원</span></div></div>
+      </div>
+
+      <div class="field" style="margin-top:10px">
+        <label for="inLeak">어디에 썼는지 모르는 돈 <span class="uh">(만 원 · 선택)</span></label>
+        <div class="iw"><input class="input" type="number" id="inLeak" placeholder="예: 15" min="0" step="1" inputmode="numeric" aria-label="어디에 썼는지 모르는 돈 (만 원)"><span class="iu">만 원</span></div>
+        <div class="unit-note">어디에 썼는지 기억이 안 나는 금액·현금 사용·소액 결제 (없으면 비워 두세요)</div>
       </div>
 
       <div class="stat-grid" id="s1Stats"></div>
@@ -220,12 +368,12 @@ td.num,th.num{text-align:right}
       <div class="legend">
         <span><i style="background:#475569"></i>고정비</span>
         <span><i style="background:#D6453A"></i>변동비</span>
-        <span><i style="background:#FFD21F"></i>누수(미파악)</span>
-        <span><i style="background:#0E8A5F"></i>저축여력</span>
+        <span><i style="background:#FFD21F"></i>어디 썼는지 모르는 돈</span>
+        <span><i style="background:#0E8A5F"></i>쓰고 남는 돈</span>
       </div>
 
       <div class="next-gate">
-        <button class="btn btn-key" id="doneStep0">실습 1 완료 · STEP 2(저축·투자 배분) 열기 →</button>
+        <button type="button" class="btn btn-key" id="doneStep0">STEP 1 완료 · STEP 2(내 자산·순자산) 열기 →</button>
       </div>
     </div>
   </section>
@@ -233,48 +381,57 @@ td.num,th.num{text-align:right}
   <!-- STEP 2 -->
   <section id="step1" class="hide">
     <div class="card">
-      <div class="kicker-row"><span class="badge b-b">실습 2</span><span class="badge b-y" id="s2CapBadge">저축여력 50만 원 기준</span></div>
-      <h2>나의 저축여력으로 월급 저축·투자 비중 배분하기</h2>
-      <p class="lead">비상금 부족 여부와 <b>부채 금리</b>를 먼저 반영해 현실적인 배분을 계산해요.</p>
+      <div class="kicker-row"><span class="badge b-b">실습 2</span><span class="badge b-y">총자산 − 부채 = 순자산</span></div>
+      <h2>내 자산·부채로 순자산 계산하기</h2>
+      <p class="lead">내가 가진 돈을 항목별로 적으면 총자산·순자산과 이번 달 쓰고 남는 돈을 바로 계산해요.</p>
 
-      <div class="grid2">
-        <div class="field"><label>보유 현금·예적금 (만 원)</label><input class="input" type="number" id="inCash" value="300" min="0" step="50"></div>
-        <div class="field"><label>부채·학자금대출 (만 원)</label><input class="input" type="number" id="inDebt" value="600" min="0" step="50"></div>
-        <div class="field"><label>부채 평균 연 금리 (%)</label><input class="input" type="number" id="inDebtRate" value="1.7" min="0" max="25" step="0.1"><div class="unit-note">예: 학자금 1.7 / 신용대출 5.5</div></div>
-        <div class="field"><label>비상금 목표 (생활비 기준)</label>
-          <select class="select" id="inEmMonths">
-            <option value="3">3개월치 (최소 안전망)</option>
-            <option value="6" selected>6개월치 (권장)</option>
-          </select>
+      <h3>① 내가 가진 자산을 항목별로 적기 (만 원)</h3>
+      <div class="asset-grid">
+        <div class="field"><label for="aCash">수시입출금/보유 여유자금</label><input class="input" type="number" id="aCash" placeholder="예: 100" min="0" step="1" inputmode="numeric"><div class="unit-note">급여통장·생활비 통장처럼 바로 꺼내 쓸 수 있는 돈</div></div>
+        <div class="field"><label for="aEmergency">목적성 비상금(CMA·파킹통장 등)</label><input class="input" type="number" id="aEmergency" placeholder="예: 300" min="0" step="1" inputmode="numeric"><div class="unit-note">비상금으로 따로 모아 둔 돈</div></div>
+        <div class="field"><label for="aDeposit">예금·적금</label><input class="input" type="number" id="aDeposit" placeholder="예: 500" min="0" step="1" inputmode="numeric"></div>
+        <div class="field"><label for="aStock">주식·ETF</label><input class="input" type="number" id="aStock" placeholder="예: 300" min="0" step="1" inputmode="numeric"></div>
+        <div class="field"><label for="aBond">채권·RP 등</label><input class="input" type="number" id="aBond" placeholder="예: 0" min="0" step="1" inputmode="numeric"></div>
+        <div class="field"><label for="aPension">연금저축·IRP (노후)</label><input class="input" type="number" id="aPension" placeholder="예: 200" min="0" step="1" inputmode="numeric"></div>
+        <div class="field"><label for="aHousing">청약·기타</label><input class="input" type="number" id="aHousing" placeholder="예: 100" min="0" step="1" inputmode="numeric"><div class="unit-note">청약통장·주택청약저축 등</div></div>
+      </div>
+
+      <div class="field" style="margin-top:4px">
+        <label>학자금대출·기타 대출이 있으신가요?</label>
+        <div class="seg-row" role="group" aria-label="부채 여부">
+          <button type="button" class="seg-btn selected" id="debtNo">없어요 (0원)</button>
+          <button type="button" class="seg-btn" id="debtYes">있어요</button>
         </div>
       </div>
-      <div class="field"><label>투자 성향 (비상금 완료·저금리 부채 기준 여유자금)</label>
-        <select class="select" id="inStyle">
-          <option value="safe">안정형 (저축 80 : 투자 20)</option>
-          <option value="bal" selected>균형형 (저축 60 : 투자 40)</option>
-          <option value="grow">성장형 (저축 40 : 투자 60)</option>
-        </select>
+      <div id="debtFields" class="hide">
+        <div class="grid2">
+          <div class="field"><label for="inDebt">대출 남은 금액</label><input class="input" type="number" id="inDebt" placeholder="예: 600" min="0" step="1" inputmode="numeric"><div class="unit-note">(만 원) · 학자금·신용대출 등</div></div>
+          <div class="field"><label for="inDebtRate">평균 연 금리 (%)</label><input class="input" type="number" id="inDebtRate" placeholder="예: 4.5" min="0" max="30" step="0.1" inputmode="decimal"><div class="unit-note">예: 학자금 1.7 / 신용대출 5.5</div></div>
+        </div>
       </div>
 
-      <div id="debtAlertBox" class="callout bad hide"></div>
+      <div class="asset-summary" id="assetSummary"></div>
+      <div class="split-bar" id="assetBar"></div>
+      <div class="legend" id="assetLegend"></div>
 
-      <h3>4통장 + 부채상환 + 절세계좌 월 배분 (안)</h3>
-      <div class="alloc-list" id="allocList"></div>
-      <div class="callout warn">위 숫자는 계좌 <b>유형별 예시 배분</b>입니다. 특정 금융상품·종목 추천이 아니며, 세액공제·납입한도는 최신 공식자료로 확인하세요.</div>
-
-      <h3>나의 MONEY RULE 고르기</h3>
+      <h3>나의 머니룰 정하기 (돈 쓰는 원칙)</h3>
+      <p class="lead" style="margin-bottom:10px">지키고 싶은 원칙을 골라요. 직접 적은 원칙은 몇 개든 더할 수 있어요.</p>
       <div class="chips" id="ruleChips">
-        <button class="chip active" data-rule="비상금이 다 모일 때까지 장기·투자 금액을 0원으로 두기" id="chipEmHold">비상금 완료 전 투자 0원</button>
-        <button class="chip active" data-rule="연 5% 이상 고금리 부채는 투자보다 선상환하기">고금리 부채 선상환</button>
-        <button class="chip active" data-rule="월급날 다음 날 통장별 자동이체 하기">월급날+1일 자동이체</button>
-        <button class="chip active" data-rule="어디 썼는지 모르는 돈은 매주 기록해서 줄이기">누수 돈 매주 점검</button>
-        <button class="chip active" data-rule="대출받아 투자하지 않기">빚투 금지</button>
-        <button class="chip" data-rule="보너스·성과급의 50%는 무조건 저축하기">성과급 50% 저축</button>
+        <button type="button" class="chip active" data-rule="비상금이 다 모일 때까지 장기·투자 금액을 0원으로 두기" id="chipEmHold">비상금 완료 전 투자 0원</button>
+        <button type="button" class="chip active" data-rule="연 5% 이상 고금리 부채는 투자보다 선상환하기">고금리 부채 선상환</button>
+        <button type="button" class="chip active" data-rule="월급날 다음 날 통장별 자동이체 하기">월급날+1일 자동이체</button>
+        <button type="button" class="chip active" data-rule="어디 썼는지 모르는 돈은 매주 기록해서 줄이기">어디 쓴 돈 매주 점검</button>
+        <button type="button" class="chip active" data-rule="대출받아 투자하지 않기">빚투 금지</button>
+        <button type="button" class="chip" data-rule="보너스·성과급의 50%는 무조건 저축하기">성과급 50% 저축</button>
       </div>
-      <div class="field"><label>직접 추가할 내 원칙 (선택)</label><input class="input" type="text" id="inCustomRule" placeholder="예: 배달앱은 주 2회 이하로 제한"></div>
+      <div class="rule-add">
+        <input class="input" type="text" id="inCustomRule" placeholder="예: 배달앱은 주 2회 이하로만 쓰기" autocomplete="off">
+        <button type="button" class="btn btn-key" id="btnAddRule">추가</button>
+      </div>
+      <div class="unit-note" style="margin-bottom:12px">Enter 또는 '추가'로 더하고, 칩의 ×로 지워요.</div>
 
       <div class="next-gate">
-        <button class="btn btn-key" id="doneStep1">실습 2 완료 · STEP 3(AI 플랜 빌더) 열기 →</button>
+        <button type="button" class="btn btn-key" id="doneStep1">STEP 2 완료 · STEP 3(자산플랜 리포트) 열기 →</button>
       </div>
     </div>
   </section>
@@ -283,58 +440,37 @@ td.num,th.num{text-align:right}
   <section id="step2" class="hide">
     <div class="card">
       <span class="badge b-b" style="margin-bottom:8px">실습 3</span>
-      <h2>AI 자산컨설턴트 세팅 & 1·3·10년 플랜 받기</h2>
-      <p class="lead">장황한 교과서 답변을 막고 <b>표 1개 + 7줄 이내 + 이번 주 행동 1개</b>로 뽑히게 강제했어요.</p>
+      <h2>1·3·10년 자산플랜 리포트 받기</h2>
+      <p class="lead">하고 싶은 것과 대략 금액만 적으면 내 자산·소득 프로필과 목표를 합친 4칸 자산플랜 리포트 프롬프트가 만들어져요. STEP 0의 프로젝트 지침과 함께 복사해 AI 채팅창에 붙여 넣으세요.</p>
 
-      <h3>3-1. AI 학습 끄기 체크 (필수)</h3>
-      <div class="chk-list">
-        <label class="chk-item"><input type="checkbox" id="chkPrivacy"><div><div class="ct">사용할 AI에서 '학습에 사용 안 함' 설정을 확인했어요</div><div class="cd">ChatGPT: 설정→데이터 제어→Improve the model 끄기 / Claude: 설정→개인정보→Help improve 끄기 / Gemini: 활동 관리 끄기</div></div></label>
-      </div>
-
-      <h3>3-2. 시스템 지침 (답변 형식 · 금지어 강제 포함)</h3>
-      <div class="prompt-box short" id="sysPromptBox"></div>
-      <button class="btn btn-fill btn-sm" data-copy="sysPromptBox" style="margin-bottom:14px">시스템 지침 복사하기</button>
-
-      <h3>3-3. 나의 1·3·10년 목표 금액 설정 (만 원)</h3>
-      <div class="grid3">
-        <div class="field"><label>1년 목표 (현금·비상금)</label><input class="input" type="number" id="inG1" value="500" min="0" step="50"></div>
-        <div class="field"><label>3년 목표 (보증금 등 자산)</label><input class="input" type="number" id="inG3" value="2000" min="0" step="100"></div>
-        <div class="field"><label>10년 목표 (순자산 기준)</label><input class="input" type="number" id="inG10" value="10000" min="0" step="500"><div class="unit-note">자산 − 부채</div></div>
-      </div>
-      <div class="field"><label>현재 가장 큰 고민 1줄</label><input class="input" type="text" id="inWorry" value="학자금대출 상환과 저축 중 무엇을 먼저 할지"></div>
-
-      <div class="callout warn"><b>입력 금지 정보</b> · 실명, 회사명, 사번, 계좌·카드번호, 비밀번호, 급여명세서 캡처, 가족·동료 정보는 절대 넣지 마세요!</div>
-
-      <h3>3-4. 자동 완성된 [AI MONEY PROFILE]</h3>
-      <div class="prompt-box" id="profilePromptBox"></div>
-      <button class="btn btn-accent" data-copy="profilePromptBox">내 PROFILE 통째로 복사하기</button>
-
-      <h3>3-5. 잘 나온 답변 vs 걸러야 할 답변 기준</h3>
-      <div class="example-grid">
-        <div class="ex-card ex-good">
-          <strong>✅ 좋은 AI 답변 신호</strong>
-          • 표 1개 + 7줄 이내로 핵심만 정리<br>
-          • <b>수익률 0% 계산식</b>을 직접 보여줌<br>
-          • 내 MONEY RULE·대출 금리 충돌 지적<br>
-          • 특정 상품명 대신 계좌 유형(ISA·예적금) 설명<br>
-          • 세금·한도는 “공식자료 확인 필요” 표시
+      <h3>① 1·3·10년 목표 적기</h3>
+      <div class="goal-grid">
+        <div class="goal-card">
+          <div class="goal-head"><span class="goal-tag">1년 목표</span><span class="goal-sub">현금·비상금</span></div>
+          <div class="field"><label for="inG1Text">하고 싶은 것 / 목표 한 줄</label><input class="input" type="text" id="inG1Text" placeholder="예: 유럽여행 + 비상금 모으기" autocomplete="off"></div>
+          <div class="field"><label for="inG1">대략 금액 (만 원, 몰라도 OK)</label><input class="input" type="number" id="inG1" placeholder="예: 500" min="0" step="1" inputmode="numeric"></div>
         </div>
-        <div class="ex-card ex-bad">
-          <strong>🚨 걸러야 할 AI 답변 신호</strong>
-          • “연 8% 복리 수익”처럼 미래 수익률 단정<br>
-          • 특정 종목·펀드·은행 상품 찍어주기<br>
-          • 대출 금리를 안 묻고 투자 비중부터 제안<br>
-          • “잘하고 계세요!” 같은 막연한 위로·2페이지 글벽<br>
-          • 계산식 없이 결론 숫자만 던져줌
+        <div class="goal-card">
+          <div class="goal-head"><span class="goal-tag">3년 목표</span><span class="goal-sub">보증금 등 자산</span></div>
+          <div class="field"><label for="inG3Text">하고 싶은 것 / 목표 한 줄</label><input class="input" type="text" id="inG3Text" placeholder="예: 전세 보증금 마련" autocomplete="off"></div>
+          <div class="field"><label for="inG3">대략 금액 (만 원, 몰라도 OK)</label><input class="input" type="number" id="inG3" placeholder="예: 2000" min="0" step="1" inputmode="numeric"></div>
+        </div>
+        <div class="goal-card">
+          <div class="goal-head"><span class="goal-tag">10년 목표</span><span class="goal-sub">순자산 기준</span></div>
+          <div class="field"><label for="inG10Text">하고 싶은 것 / 목표 한 줄</label><input class="input" type="text" id="inG10Text" placeholder="예: 내 집 마련, 순자산 1억" autocomplete="off"></div>
+          <div class="field"><label for="inG10">대략 금액 (만 원, 몰라도 OK)</label><input class="input" type="number" id="inG10" placeholder="예: 10000" min="0" step="1" inputmode="numeric"></div>
         </div>
       </div>
 
-      <h3>3-6. AI가 되물었을 때 2턴째 꼬리 질문 복붙 템플릿</h3>
-      <div class="prompt-box short" id="turn2PromptBox"></div>
-      <button class="btn btn-fill btn-sm" data-copy="turn2PromptBox">2턴째 답변 템플릿 복사</button>
+      <div class="field"><label for="inWorry">현재 가장 큰 고민 1줄</label><input class="input" type="text" id="inWorry" placeholder="예: 학자금대출 상환과 저축 중 무엇을 먼저 할지"></div>
+      <div class="callout warn"><b>입력 금지 정보</b> · 실명, 회사명, 사번, 계좌·카드번호, 급여명세서 캡처, 가족·동료 정보는 절대 넣지 마세요!</div>
+
+      <h3>② AI에게 보낼 자산플랜 리포트 프롬프트</h3>
+      <div class="prompt-box" id="planRequestBox"></div>
+      <button type="button" class="btn btn-accent" data-copy="planRequestBox">내 프로필 + 자산플랜 리포트 프롬프트 복사하기</button>
 
       <div class="next-gate">
-        <button class="btn btn-key" id="doneStep2">AI 답변 받았어요 · STEP 4(누적 숫자 역검증) 열기 →</button>
+        <button type="button" class="btn btn-key" id="doneStep2">STEP 3 완료 · STEP 4(집에서 더 깊게 써보기) 열기 →</button>
       </div>
     </div>
   </section>
@@ -342,80 +478,64 @@ td.num,th.num{text-align:right}
   <!-- STEP 4 -->
   <section id="step3" class="hide">
     <div class="card">
-      <span class="badge b-b" style="margin-bottom:8px">실습 4</span>
-      <h2>AI 답변 누적 숫자 역검증기 (수익률 0% 기준)</h2>
-      <p class="lead">목표를 <b>따로따로</b>가 아니라 <b>연결된 누적 경로(0→1년 → 3년 → 10년)</b>로 계산해야 실제 가능 여부가 보여요.</p>
+      <span class="badge b-b" style="margin-bottom:8px">실습 4 · 심화 질문</span>
+      <h2>집에서 더 깊게 써보기</h2>
+      <p class="lead">집에서 AI에게 그대로 복사해 질문해 보세요.</p>
 
-      <div class="tbl-wrap" id="verifyTableWrap"></div>
-      <div class="callout yellow" id="verifyMsg"></div>
-
-      <h3>상황별 심화 프롬프트 6종 (수업 후 활용 · 탭해서 복사)</h3>
       <div class="chips" id="advChips">
-        <button class="chip active" data-adv="0">조정안 2개</button>
-        <button class="chip" data-adv="1">시나리오 비교</button>
-        <button class="chip" data-adv="2">경조사·돌발지출</button>
-        <button class="chip" data-adv="3">계산 오류 역검증</button>
-        <button class="chip" data-adv="4">월간 MONEY CHECK</button>
-        <button class="chip" data-adv="5">소비 누수 TOP 3</button>
+        <button type="button" class="chip active" data-adv="0">소비 누수 찾기</button>
+        <button type="button" class="chip" data-adv="1">ISA·연금저축 우선순위</button>
+        <button type="button" class="chip" data-adv="2">비상금 점검</button>
+        <button type="button" class="chip" data-adv="3">전세/매수 시뮬</button>
+        <button type="button" class="chip" data-adv="4">연봉협상·보너스 배분</button>
+        <button type="button" class="chip" data-adv="5">1년 목표 현실 체크</button>
       </div>
       <div class="prompt-box short" id="advPromptBox"></div>
-      <button class="btn btn-accent" data-copy="advPromptBox">선택 프롬프트 복사하기</button>
+      <button type="button" class="btn btn-accent" data-copy="advPromptBox">선택한 심화 프롬프트 복사하기</button>
 
       <div class="next-gate">
-        <button class="btn btn-key" id="doneStep3">검증 끝 · STEP 5(평생 쓰는 AI 프로젝트화) 열기 →</button>
+        <button type="button" class="btn btn-key" id="doneStep3">STEP 4 완료 · STEP 5(매달 월급날 이어쓰기) 열기 →</button>
       </div>
     </div>
   </section>
 
-  <!-- STEP 5: 프로젝트화 (중장기 루틴 완성) -->
+  <!-- STEP 5 -->
   <section id="step4" class="hide">
     <div class="card">
       <span class="badge b-ok" style="margin-bottom:8px">실습 5 · 마무리</span>
-      <h2>1회성 채팅 → 평생 쓰는 나만의 AI 프로젝트로 완성</h2>
-      <p class="lead">오늘 닫으면 끝나는 채팅이 아니라, <b>매달 숫자 4개만 업데이트하면 이어지는 나만의 재무 비서 프로젝트</b>로 저장해 두세요.</p>
+      <h2>매달 월급날 이어쓰기 (월급날 프롬프트)</h2>
+      <p class="lead">매달 월급날(또는 월말)에 숫자 4개만 바꿔 넣으면 이번 달 점검을 요청하는 <b>월급날 프롬프트</b>가 자동으로 완성돼요.</p>
 
-      <h3>5-1. 내 AI 앱에서 프로젝트 만드는 30초 방법</h3>
-      <div class="chips" id="platChips">
-        <button class="chip active" data-plat="chatgpt">ChatGPT 프로젝트</button>
-        <button class="chip" data-plat="claude">Claude 프로젝트</button>
-        <button class="chip" data-plat="gemini">Gemini Gem</button>
-      </div>
-      <div class="step-guide" id="platGuide"></div>
-
-      <h3>5-2. 프로젝트 ‘영구 지침(Instructions)’에 그대로 복사</h3>
-      <div class="prompt-box short" id="projSysPromptBox"></div>
-      <button class="btn btn-fill btn-sm" data-copy="projSysPromptBox" style="margin-bottom:10px">프로젝트 영구 지침 복사하기</button>
-      <div class="callout ok" style="margin-bottom:14px">
-        <b>이렇게 적용돼요 · 실제 답변 예시 (월간 업데이트 직후)</b><br>
-        <table style="margin:6px 0 8px;font-size:12px">
-          <thead><tr><th>항목</th><th class="num">이전</th><th class="num">이번 달</th><th class="num">변화</th></tr></thead>
-          <tbody>
-            <tr><td>변동비</td><td class="num">95만</td><td class="num">85만</td><td class="num"><b>-10만</b></td></tr>
-            <tr><td>누수(미파악)</td><td class="num">25만</td><td class="num">15만</td><td class="num"><b>-10만</b></td></tr>
-            <tr><td>저축여력</td><td class="num">50만</td><td class="num">70만</td><td class="num"><b>+20만</b></td></tr>
-          </tbody>
-        </table>
-        • <b>요약</b>: 누수 10만 원 줄여 저축률이 20% → 28%로 올랐어요. 비상금 목표까지 750만 원 → <b>약 11개월</b>로 단축됩니다.<br>
-        • <b>다음 달 행동 1개</b>: 늘어난 20만 원을 월급날+1일 비상금 통장 자동이체에 바로 추가하세요.<br>
-        • <b>변경이력</b>: <code>2027-01-26: 변동비 -10만·누수 -10만 → 저축여력 70만(28%)</code>
+      <div class="payday-card">
+        <h3 style="margin-top:0">① 월급날 4가지 숫자 입력</h3>
+        <div class="kicker-row" style="margin-bottom:10px">
+          <span class="unit-note" style="margin:0">STEP 1·2 숫자를 그대로 가져와도 돼요. 금액은 (만 원) 기준이에요.</span>
+          <button type="button" class="btn btn-fill btn-sm" id="btnLoadCurrentMonth">STEP 1·2 숫자 가져오기</button>
+        </div>
+        <div class="grid2">
+          <div class="field"><label for="mIncome">이번 달 실수령액</label><input class="input" type="number" id="mIncome" placeholder="예: 250" min="0" step="1" inputmode="numeric"></div>
+          <div class="field"><label for="mSpend">이번 달 총지출</label><input class="input" type="number" id="mSpend" placeholder="예: 200" min="0" step="1" inputmode="numeric"></div>
+          <div class="field"><label for="mAssets">이번 달 총자산</label><input class="input" type="number" id="mAssets" placeholder="예: 1200" min="0" step="1" inputmode="numeric"></div>
+          <div class="field"><label for="mIssue">달라진 이슈 / 목표</label><input class="input" type="text" id="mIssue" placeholder="예: 경조사 20만 원, 성과급 50만 원, 비상금 목표 6개월"></div>
+        </div>
+        <h4>자동 완성된 월급날 프롬프트</h4>
+        <div class="prompt-box" id="paydayPromptBox"></div>
+        <button type="button" class="btn btn-key" data-copy="paydayPromptBox">월급날 프롬프트 복사하기</button>
       </div>
 
-      <h3>5-3. 프로젝트 ‘지식 파일/첫 메모’ 저장본 (PROFILE + 변경이력)</h3>
-      <div class="prompt-box" id="projFileBox"></div>
-      <button class="btn btn-accent" data-copy="projFileBox" style="margin-bottom:14px">프로젝트 고정 메모 통째로 복사</button>
-
-      <h3>5-4. 매월 월급날 다음 날 쓰는 ‘30초 업데이트’ 프롬프트</h3>
-      <div class="prompt-box short" id="monthlyCheckBox"></div>
-      <div class="btn-row" style="margin-bottom:14px">
-        <button class="btn btn-fill" data-copy="monthlyCheckBox">월간 체크인 복사</button>
-        <button class="btn btn-key" id="btnCopySummary">전체 실습 요약본 복사</button>
-      </div>
-
-      <h3>5-5. 1년 유지 루틴 (휴대폰 캘린더에 등록 추천)</h3>
-      <div class="callout ok">
-        • <b>매월 월급날+1일 (10분)</b>: 달라진 숫자 4개만 업데이트 → <code>월간 체크인</code> 붙여넣기<br>
-        • <b>분기 1회 — 3·6·9·12월 (20분)</b>: 목표 대비 진행률 점검 · 비상금/절세계좌 비율 재확인<br>
-        • <b>매년 11월 (30분)</b>: 연말정산·ISA·연금저축·IRP 납입 한도 체크 (공식자료 확인 필수)
+      <h3>② 분기별 점검 / 연말 결산 한 줄 프롬프트</h3>
+      <p class="lead" style="margin-bottom:10px">3개월에 한 번, 1년에 한 번은 아래 한 줄만 복사해서 붙여 넣으면 돼요.</p>
+      <div class="routine-grid">
+        <div class="routine-card">
+          <strong>분기별 점검 (3·6·9·12월)</strong>
+          <div class="prompt-box short" id="quarterPromptBox"></div>
+          <button type="button" class="btn btn-fill btn-sm" data-copy="quarterPromptBox">분기 점검 한 줄 복사</button>
+        </div>
+        <div class="routine-card">
+          <strong>연말 결산 (11~12월)</strong>
+          <div class="prompt-box short" id="yearPromptBox"></div>
+          <button type="button" class="btn btn-fill btn-sm" data-copy="yearPromptBox">연말 결산 한 줄 복사</button>
+        </div>
       </div>
     </div>
   </section>
@@ -432,289 +552,437 @@ td.num,th.num{text-align:right}
 (function(){
   'use strict';
 
-  var SYS_PROMPT = [
-    '너는 사회초년생인 나의 월급관리와 중장기 자산관리 계획을 함께 점검하는 AI MONEY COACH야.',
+  var PROJECT_GUIDE = [
+    '너는 사회초년생 직장인인 나의 월급관리와 중장기 자산관리 계획을 함께 점검하는 AI 자산컨설턴트야.',
     '',
-    '[필수 답변 규칙]',
-    '1. 내가 준 소득·지출·자산·부채(금리 포함)·저축률·통장배분·MONEY RULE을 먼저 확인한 뒤 답해줘.',
-    '2. 정보가 부족하면 추측하지 말고 최대 3개까지만 먼저 질문해줘.',
-    '3. 답변 형식은 반드시 [표 1개 + 핵심 요약 7줄 이내 + 지금 당장 할 행동 1개]로 간결하게 작성해줘.',
-    '4. 금지 사항: 막연한 응원·교과서식 원론·2페이지 글벽·특정 금융회사/상품/종목명 추천·확정 수익률 단정.',
-    '5. 계좌 유형(수시입출금·예적금·ISA·연금저축·IRP)별 역할과 판단 기준으로 설명해줘.',
-    '6. 모든 목표 계산은 수익률 0% 원금 기준으로 먼저 계산하고, 계산식을 1줄씩 공개해줘.',
+    '[역할과 답변 규칙]',
+    '1. 내가 준 소득·지출·자산·부채(금리 포함)·비상금·저축률·배분 계획·머니룰을 먼저 확인한 뒤 답해줘.',
+    '2. 정보가 부족하면 추측하지 말고 꼭 필요한 것만 최대 3개까지 먼저 물어봐.',
+    '3. 답변은 [표 1개 + 핵심 요약 7줄 이내 + 지금 당장 할 행동 1개] 형식으로 짧고 분명하게 써줘.',
+    '4. 하지 말 것: 막연한 응원, 교과서식 원론, 2페이지 분량의 긴 글, 특정 금융회사·상품·종목 이름 추천, 확정 수익률 단정.',
+    '5. 계좌 유형(수시입출금·예적금·ISA·연금저축·IRP)의 역할과 판단 기준으로 설명해줘.',
+    '6. 모든 목표 계산은 수익률 0% 원금 기준으로 먼저 계산하고, 계산식을 1줄씩 보여줘.',
     '7. 1년·3년 목표(단기 자산)와 10년 목표(순자산 = 자산 - 부채)를 섞지 말고 구분해서 계산해줘.',
-    '8. 비상금 부족·고금리 부채(연 5% 이상)가 내 MONEY RULE과 충돌하면 반드시 먼저 경고해줘.',
-    '9. 세금·세액공제·납입한도·지원제도는 반드시 "공식자료 확인 필요"라고 표시해줘.',
-    '10. 내가 이름·회사명·계좌번호 같은 개인정보를 넣으면 즉시 쓰지 말고 지우라고 알려줘.'
+    '8. 비상금 부족이나 연 5% 이상 고금리 부채가 내 머니룰과 충돌하면 반드시 먼저 알려줘.',
+    '9. 세금·세액공제·납입한도·정부 지원제도는 꼭 "공식자료 확인 필요"라고 표시해줘.',
+    '10. 내가 실명·회사명·계좌번호 같은 개인정보를 넣으면 바로 쓰지 말고 지우라고 알려줘.',
+    '',
+    '[매달 이어쓰기 규칙]',
+    '11. 내가 "이번 달 숫자(실수령액·총지출·총자산·달라진 이슈)"만 보내면, 프로젝트에 저장된 지난달 기준과 비교해서 [지난달 → 이번 달 → 변화] 표를 먼저 보여줘.',
+    '12. 목표 수정이나 지출 변화가 쌓이도록 답변 마지막 줄에 [변경이력] 한 줄을 꼭 남겨줘.',
+    '13. 내가 "분기 점검"이나 "연말 결산"을 요청하면 비상금·부채 금리·세금 혜택 계좌 납입 상태를 다시 점검할 질문과 점검 목록을 정리해줘.',
+    '14. 특정 상품이나 종목을 찍어 주지 말고, 내가 스스로 판단할 기준과 계좌 유형별 역할만 설명해줘.'
   ].join('\n');
 
-  var PROJ_SYS_PROMPT = SYS_PROMPT + '\n\n' + [
-    '[프로젝트 장기 운영 규칙]',
-    '11. 앞으로 내가 "이번 달 바뀐 숫자"만 보내면 이전 기준선(Knowledge/첫 메모)과 비교해 [이전 → 이번 달 → 변화폭] 표를 먼저 보여줘.',
-    '12. 목표 수정·지출 변화가 누적되도록 매번 마지막 줄에 [업데이트된 변경이력 1줄]을 남겨줘.',
-    '13. 연 1회(11월) 또는 내가 "분기 점검"을 요청하면 비상금·부채 금리·절세계좌 한도 재점검 질문을 해줘.'
+  var CAPTURE_PROMPT = [
+    '내가 올린 캡처 이미지(월별 내역/카드 청구서/입출금 내역)에서 아래 항목을 만 원 단위로 정리해줘.',
+    '1. 월 실수령액(수입 합계)',
+    '2. 고정비: 월세·주거 / 관리비·공과금 / 통신·인터넷 / 보험 / 정기구독 / 교통·정기권 / 기타 고정비',
+    '3. 변동비: 식비·장보기 / 카페·배달 / 쇼핑·의류 / 여가·문화 / 경조사·선물 / 병원·미용 / 기타 변동비',
+    '4. 어디에 썼는지 모르는 돈(카드 대금·기타 이체 등)',
+    '- 숫자만 표 1개로 보여주고, 이미지에서 안 보이거나 구분이 안 되는 항목은 지어내지 말고 "확인 필요"라고 적어줘.'
   ].join('\n');
 
-  var ADV_PROMPTS = [
-    '방금 정리한 0→1년, 1→3년, 3→10년 구간별 누적 목표를 내 현재 저축여력으로 채울 수 있는지 확인해줘. 모자라면 ①기간 연장안 ②목표·우선순위 조정안 2개를 표로 비교해줘.',
-    '같은 누적 목표에 대해 수익률 0%(보수적 원금 기준)와 연 3%·5% 단순 가정 시 월 필요 저축액이 어떻게 달라지는지 표로 비교해줘. 확정 수익이 아님을 표시하고 계산식을 써줘.',
-    '이번 달 경조사비·병원비 같은 예상 못 한 지출이 30만 원 생겼어. 내 MONEY RULE 기준으로 생활비·비상금·단기·장기 중 어디서 메우고 다음 달은 어떻게 조정할지 5줄로 알려줘.',
-    '방금 네가 계산한 모든 숫자를 구간별로 다시 검증해줘. 내가 주지 않은 금리·세율·한도가 들어갔으면 "공식자료 확인 필요"로 표시해줘.',
-    '이번 달 MONEY CHECK를 해줘. 목표 저축률 달성 여부, 변동비·누수에서 줄일 1가지, 다음 달 월급날 실행할 행동 1가지를 5줄 이내로 요약해줘.'
+  var QUARTER_PROMPT = '분기 점검 시작. 프로젝트에 저장된 기준과 이번 달 숫자를 비교해서 ① 목표 진행률 ② 비상금·부채 금리 ③ ISA·연금저축·IRP 납입 현황을 점검하고, 다음 분기에 바꿀 점 1가지만 알려줘. 세금·한도는 "공식자료 확인 필요"라고 표시해줘.';
+
+  var YEAR_PROMPT = '연말 결산 시작. 올해 월급날 기록 전체를 바탕으로 ① 올해 저축률·순자산 변화 ② 내년에 개선할 소비 1가지 ③ 내년 1·3·10년 목표 조정안 ④ 연말정산·ISA·연금저축·IRP 납입 한도 점검 목록을 표로 정리해줘. 세금·한도는 "공식자료 확인 필요"로 표시해줘.';
+
+  var ASSET_DEFS = [
+    { key:'cash', label:'수시입출금', color:'#64748B' },
+    { key:'emergency', label:'목적성 비상금', color:'#0E8A5F' },
+    { key:'deposit', label:'예금·적금', color:'#2563EB' },
+    { key:'stock', label:'주식·ETF', color:'#D6453A' },
+    { key:'bond', label:'채권·RP', color:'#7C3AED' },
+    { key:'pension', label:'연금저축·IRP', color:'#B45309' },
+    { key:'housing', label:'청약·기타', color:'#0891B2' }
   ];
 
-  var PLAT_GUIDES = {
-    chatgpt: [
-      { n:'1', t:'왼쪽 메뉴 <b>프로젝트(Projects) → 새 프로젝트</b>를 누르고 이름을 <code>내 AI 자산컨설턴트</code>로 만드세요.' },
-      { n:'2', t:'프로젝트 안의 <b>지침 추가(Instructions)</b>에 아래 <b>5-2 영구 지침</b>을 붙여 넣으세요.' },
-      { n:'3', t:'<b>파일 추가(Files)</b> 또는 첫 대화에 <b>5-3 고정 메모</b>를 올려 두면 매달 이어집니다!' }
-    ],
-    claude: [
-      { n:'1', t:'왼쪽 메뉴 <b>Projects → Create Project</b>에서 <code>내 AI 자산컨설턴트</code>를 만드세요.' },
-      { n:'2', t:'오른쪽 <b>Custom Instructions</b>에 아래 <b>5-2 영구 지침</b>을 붙여 넣으세요.' },
-      { n:'3', t:'<b>Project Knowledge → Add Content</b>에 <b>5-3 고정 메모</b>를 저장하면 끝!' }
-    ],
-    gemini: [
-      { n:'1', t:'왼쪽 메뉴 <b>Gem 탐색 → 새 Gem 만들기</b>에서 이름을 <code>내 AI 자산컨설턴트</code>로 정하세요.' },
-      { n:'2', t:'<b>지침(Instructions)</b> 칸에 아래 <b>5-2 영구 지침</b>을 붙여 넣으세요.' },
-      { n:'3', t:'<b>지식 파일 업로드</b> 또는 첫 메시지로 <b>5-3 고정 메모</b>를 저장해 두고 계속 쓰세요!' }
-    ]
-  };
+  var FIX_ITEMS = [
+    { id:'fxRent', label:'월세 · 주거' },
+    { id:'fxUtil', label:'관리비 · 공과금' },
+    { id:'fxTel', label:'통신 · 인터넷' },
+    { id:'fxIns', label:'보험' },
+    { id:'fxSub', label:'정기구독' },
+    { id:'fxTrans', label:'교통 · 정기권' },
+    { id:'fxOther', label:'기타 고정비' }
+  ];
+  var VAR_ITEMS = [
+    { id:'vrFood', label:'식비 · 장보기' },
+    { id:'vrCafe', label:'카페 · 배달' },
+    { id:'vrShop', label:'쇼핑 · 의류' },
+    { id:'vrFun', label:'여가 · 문화' },
+    { id:'vrGift', label:'경조사 · 선물' },
+    { id:'vrCare', label:'병원 · 미용' },
+    { id:'vrOther', label:'기타 변동비' }
+  ];
 
-  var unlocked = 0, currentStep = 0, track = 'A', selectedAdv = 0, selectedPlat = 'chatgpt';
+  var unlocked = 0, currentStep = 0, track = 'A', selectedAdv = 0, hasDebt = false;
+  var customRules = [];
+
+  function sumItems(items){
+    var s = 0;
+    items.forEach(function(it){ s += num(it.id); });
+    return s;
+  }
 
   function $(id){ return document.getElementById(id); }
-  function num(id){ return Math.max(0, Number($(id).value || 0)); }
-  function fmtMan(v){ return Math.round(v).toLocaleString('ko-KR') + '만 원'; }
+  function num(id){
+    var el = $(id);
+    if (!el) return 0;
+    var v = Number(el.value || 0);
+    return isNaN(v) ? 0 : Math.max(0, v);
+  }
+  function rateNum(id){
+    var el = $(id);
+    if (!el) return 0;
+    var v = Number(el.value || 0);
+    return isNaN(v) ? 0 : Math.max(0, v);
+  }
+  function esc(s){
+    return String(s == null ? '' : s)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+  function fmtMan(v){
+    var n = Number(v || 0);
+    if (isNaN(n)) n = 0;
+    var r = Math.round(n * 10) / 10;
+    return r.toLocaleString('ko-KR') + '만 원';
+  }
+  function todayStr(){
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
   function showToast(msg){
-    var el = $('toast'); el.textContent = msg; el.classList.add('show');
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
     setTimeout(function(){ el.classList.remove('show'); }, 2000);
   }
-  function copyFrom(id){
-    var txt = $(id).textContent;
-    if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(txt).then(function(){ showToast('복사했어요! AI 창에 붙여 넣어 보세요'); }, function(){ fallbackCopy(txt); });
-    } else fallbackCopy(txt);
-  }
-  function fallbackCopy(txt){
+  function fallbackCopy(txt, okMsg){
     var ta = document.createElement('textarea');
-    ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
-    document.body.appendChild(ta); ta.select();
-    try { document.execCommand('copy'); showToast('복사했어요!'); } catch (e) { showToast('길게 눌러 복사해 주세요'); }
+    ta.value = txt;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var done = false;
+    try { done = document.execCommand('copy'); } catch (e) { done = false; }
     document.body.removeChild(ta);
+    showToast(done ? (okMsg || '복사했어요!') : '길게 눌러 복사해 주세요');
   }
+  function copyText(txt, okMsg){
+    var ok = okMsg || '복사했어요!';
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ showToast(ok); }, function(){ fallbackCopy(txt, ok); });
+    } else {
+      fallbackCopy(txt, ok);
+    }
+  }
+  function copyFrom(id){
+    var el = $(id);
+    if (!el) return;
+    copyText(el.textContent, '복사했어요! AI 창에 붙여 넣어 보세요');
+  }
+
   function getSelectedRules(){
     var rules = [];
-    document.querySelectorAll('#ruleChips .chip.active').forEach(function(c){ rules.push(c.dataset.rule); });
-    var custom = $('inCustomRule').value.trim();
-    if (custom) rules.push(custom);
+    var chips = document.querySelectorAll('#ruleChips .chip[data-rule].active');
+    Array.prototype.forEach.call(chips, function(c){ rules.push(c.getAttribute('data-rule')); });
+    customRules.forEach(function(r){ rules.push(r); });
     return rules;
   }
 
+  function renderCustomChips(){
+    var container = $('ruleChips');
+    var olds = container.querySelectorAll('.chip-custom');
+    Array.prototype.forEach.call(olds, function(el){ el.parentNode.removeChild(el); });
+    customRules.forEach(function(rule, idx){
+      var span = document.createElement('span');
+      span.className = 'chip chip-custom';
+      span.setAttribute('data-custom', '1');
+      var txt = document.createElement('span');
+      txt.textContent = rule;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip-x';
+      btn.setAttribute('data-idx', String(idx));
+      btn.setAttribute('aria-label', '원칙 삭제: ' + rule);
+      btn.textContent = '×';
+      span.appendChild(txt);
+      span.appendChild(btn);
+      container.appendChild(span);
+    });
+  }
+
+  function addCustomRule(){
+    var input = $('inCustomRule');
+    var v = input.value.trim();
+    if (!v){ showToast('추가할 원칙을 적어 주세요'); input.focus(); return; }
+    if (customRules.indexOf(v) !== -1){ showToast('이미 추가한 원칙이에요'); input.value = ''; return; }
+    customRules.push(v);
+    input.value = '';
+    renderCustomChips();
+    renderAll();
+    showToast('내 원칙을 추가했어요');
+  }
+
   function calcModel(){
-    var inc=num('inIncome'), fix=num('inFixed'), vari=num('inVar'), leak=num('inLeak');
+    var inc = num('inInc'), fix = sumItems(FIX_ITEMS), vari = sumItems(VAR_ITEMS), leak = num('inLeak');
     var spend = fix + vari + leak;
-    var cap = Math.max(0, inc - spend);
-    var rate = inc > 0 ? Math.round((cap / inc) * 1000) / 10 : 0;
-    var cash = num('inCash'), debt = num('inDebt'), debtRate = Math.max(0, Number($('inDebtRate').value || 0));
-    var emMonths = Number($('inEmMonths').value || 6);
-    var emTarget = Math.max(100, (fix + vari) * emMonths);
-    var emGap = Math.max(0, emTarget - cash);
-    var style = $('inStyle').value;
-    var saveShare = style==='safe' ? 0.8 : style==='grow' ? 0.4 : 0.6;
-    var emHold = $('chipEmHold').classList.contains('active');
-    var highDebt = debt > 0 && debtRate >= 5;
+    var balance = inc - spend;
+    var cap = Math.max(0, balance);
+    var rate = inc > 0 ? Math.round((balance / inc) * 1000) / 10 : 0;
 
-    var debtExtra = 0, emAmt = 0, shortAmt = 0, longAmt = 0;
-    var rem = cap;
-    if (rem > 0){
-      if (highDebt){
-        // High-interest debt (>=5%) gets priority after minimal emergency cushion
-        if (emGap > 0){
-          emAmt = Math.round(rem * 0.3);
-          debtExtra = Math.round(rem * 0.5);
-          shortAmt = Math.max(0, rem - emAmt - debtExtra);
-          longAmt = 0;
-        } else {
-          debtExtra = Math.round(rem * 0.6);
-          shortAmt = Math.round((rem - debtExtra) * saveShare);
-          longAmt = Math.max(0, rem - debtExtra - shortAmt);
-        }
-      } else if (emGap > 0){
-        if (emHold){
-          emAmt = Math.round(rem * 0.7);
-          shortAmt = Math.max(0, rem - emAmt);
-          longAmt = 0; // Matches "비상금 완료 전 투자 0원" rule strictly!
-        } else {
-          emAmt = Math.round(rem * 0.5);
-          shortAmt = Math.round((rem - emAmt) * saveShare);
-          longAmt = Math.max(0, rem - emAmt - shortAmt);
-        }
-      } else {
-        shortAmt = Math.round(rem * saveShare);
-        longAmt = Math.max(0, rem - shortAmt);
-      }
+    var assets = {
+      cash: num('aCash'),
+      emergency: num('aEmergency'),
+      deposit: num('aDeposit'),
+      stock: num('aStock'),
+      bond: num('aBond'),
+      pension: num('aPension'),
+      housing: num('aHousing')
+    };
+    var totalAssets = assets.cash + assets.emergency + assets.deposit + assets.stock + assets.bond + assets.pension + assets.housing;
+    var debt = hasDebt ? num('inDebt') : 0;
+    var debtRate = hasDebt ? rateNum('inDebtRate') : 0;
+    var netWorth = totalAssets - debt;
+
+    var emMonths = 6;
+    var emTarget = Math.round((fix + vari) * emMonths);
+    var liquid = assets.cash + assets.emergency;
+    var emGap = Math.max(0, emTarget - liquid);
+    var g1 = num('inG1'), g3 = num('inG3'), g10 = num('inG10');
+
+    return {
+      inc: inc, fix: fix, vari: vari, leak: leak, spend: spend, balance: balance, cap: cap, rate: rate,
+      assets: assets, totalAssets: totalAssets, debt: debt, debtRate: debtRate, netWorth: netWorth,
+      emMonths: emMonths, emTarget: emTarget, liquid: liquid, emGap: emGap,
+      g1: g1, g3: g3, g10: g10
+    };
+  }
+
+  function sumCardHtml(label, value, desc, cls, neg){
+    return '<div class="sum-card' + (cls ? ' ' + cls : '') + '">' +
+      '<div class="sl">' + label + '</div>' +
+      '<div class="sv"' + (neg ? ' style="color:var(--accent)"' : '') + '>' + fmtMan(value) + '</div>' +
+      '<div class="sd">' + desc + '</div></div>';
+  }
+  function renderStep1(m){
+    var bal = m.balance;
+    $('fixSumBadge').textContent = '고정비 합계 ' + fmtMan(m.fix);
+    $('fixSumBadge').classList.toggle('zero', m.fix <= 0);
+    $('varSumBadge').textContent = '변동비 합계 ' + fmtMan(m.vari);
+    $('varSumBadge').classList.toggle('zero', m.vari <= 0);
+    $('s1Stats').innerHTML =
+      '<div class="stat"><div class="sl">월 총 지출</div><div class="sv">' + fmtMan(m.spend) + '</div></div>' +
+      '<div class="stat"><div class="sl">쓰고 남는 돈</div><div class="sv" style="color:' + (bal >= 0 ? 'var(--ok)' : 'var(--warn)') + '">' + (bal > 0 ? '+' : '') + fmtMan(bal) + '</div></div>' +
+      '<div class="stat"><div class="sl">저축률</div><div class="sv" style="color:' + (m.rate >= 0 ? 'var(--text)' : 'var(--warn)') + '">' + m.rate + '%</div></div>' +
+      '<div class="stat"><div class="sl">어디 썼는지 모르는 돈 비중</div><div class="sv" style="color:var(--accent-ink)">' + (m.inc > 0 ? Math.round(m.leak / m.inc * 100) : 0) + '%</div></div>';
+
+    var base = Math.max(1, m.inc, m.spend);
+    $('s1Bar').innerHTML =
+      '<span style="width:' + Math.round(m.fix / base * 100) + '%;background:#475569"></span>' +
+      '<span style="width:' + Math.round(m.vari / base * 100) + '%;background:#D6453A"></span>' +
+      '<span style="width:' + Math.round(m.leak / base * 100) + '%;background:#FFD21F"></span>' +
+      '<span style="width:' + Math.round(m.cap / base * 100) + '%;background:#0E8A5F"></span>';
+  }
+
+  function renderStep2(m){
+    var surDesc;
+    if (m.balance < 0){
+      surDesc = '지출이 소득보다 ' + fmtMan(Math.abs(m.balance)) + ' 많아요';
+    } else {
+      surDesc = '월 실수령 − 월 총지출 · 저축률 ' + m.rate + '%';
     }
-    var isaAmt = Math.round(shortAmt * 0.35);
-    var pensionAmt = Math.round(longAmt * 0.7);
-    var irpAmt = Math.max(0, longAmt - pensionAmt);
-    var g1=num('inG1'), g3=num('inG3'), g10=num('inG10');
+    $('assetSummary').innerHTML =
+      sumCardHtml('총자산', m.totalAssets, '가진 돈 전체 합계', '', false) +
+      sumCardHtml('부채', m.debt, '학자금·신용대출 등', '', false) +
+      sumCardHtml('순자산', m.netWorth, '총자산 − 부채', 'net', m.netWorth < 0) +
+      sumCardHtml('이번 달 쓰고 남는 돈', m.cap, surDesc, m.balance >= 0 ? 'sur' : '', false);
 
-    return { inc:inc, fix:fix, vari:vari, leak:leak, spend:spend, cap:cap, rate:rate,
-      cash:cash, debt:debt, debtRate:debtRate, highDebt:highDebt, emTarget:emTarget, emGap:emGap, emMonths:emMonths, emHold:emHold,
-      debtExtra:debtExtra, emAmt:emAmt, shortAmt:shortAmt, longAmt:longAmt, isaAmt:isaAmt, pensionAmt:pensionAmt, irpAmt:irpAmt,
-      g1:g1, g3:g3, g10:g10 };
+    var baseA = Math.max(1, m.totalAssets);
+    var barHtml = '';
+    var legHtml = '';
+    ASSET_DEFS.forEach(function(a){
+      var v = m.assets[a.key];
+      barHtml += '<span style="width:' + Math.round(v / baseA * 100) + '%;background:' + a.color + '"></span>';
+      legHtml += '<span><i style="background:' + a.color + '"></i>' + a.label + ' <b>' + fmtMan(v) + '</b></span>';
+    });
+    $('assetBar').innerHTML = barHtml;
+    $('assetLegend').innerHTML = legHtml;
+  }
+
+  function goalDesc(label, textId, numId){
+    var t = $(textId).value.trim();
+    var raw = $(numId).value.trim();
+    var amt = raw === '' ? '금액 미정' : fmtMan(num(numId));
+    return '- ' + label + ': ' + (t || '(아직 입력 전)') + ' / 대략 금액 ' + amt;
+  }
+
+  function goalShort(textId, numId){
+    var t = $(textId).value.trim();
+    var raw = $(numId).value.trim();
+    if (!t && raw === '') return '(아직 입력 전)';
+    var amt = raw === '' ? '금액 미정' : '대략 ' + fmtMan(num(numId));
+    return (t ? "'" + t + "'" : '목표') + ' (' + amt + ')';
+  }
+
+  function buildProfile(m, rules, opts){
+    opts = opts || {};
+    var worry = $('inWorry').value.trim();
+    var lines = [
+      '[AI MONEY PROFILE]',
+      '',
+      '■ 기본정보',
+      '- 상황: 사회초년생 직장인',
+      '- 월 평균 실수령 소득: ' + fmtMan(m.inc),
+      '',
+      '■ 월 현금흐름',
+      '- 고정비: ' + fmtMan(m.fix) + ' / 변동비: ' + fmtMan(m.vari) + ' / 어디에 썼는지 모르는 돈: ' + fmtMan(m.leak),
+      '- 월 총지출: ' + fmtMan(m.spend) + ' / 쓰고 남는 돈(저축여력): ' + fmtMan(m.cap) + ' (저축률 ' + m.rate + '%)',
+      '',
+      '■ 현재 자산·부채 (만 원)',
+      '- 수시입출금/보유 여유자금: ' + fmtMan(m.assets.cash),
+      '- 목적성 비상금(CMA·파킹통장 등): ' + fmtMan(m.assets.emergency),
+      '- 예금·적금: ' + fmtMan(m.assets.deposit),
+      '- 주식·ETF: ' + fmtMan(m.assets.stock),
+      '- 채권·RP 등: ' + fmtMan(m.assets.bond),
+      '- 연금저축·IRP(노후): ' + fmtMan(m.assets.pension),
+      '- 청약·기타: ' + fmtMan(m.assets.housing),
+      '- 총자산: ' + fmtMan(m.totalAssets),
+      '- 부채: ' + fmtMan(m.debt) + (m.debt > 0 ? ' (평균 연 금리 ' + m.debtRate + '%)' : ' (없음)'),
+      '- 순자산(총자산 − 부채): ' + fmtMan(m.netWorth),
+      '',
+      '■ 나의 머니룰',
+      rules.length ? rules.map(function(r){ return '- ' + r; }).join('\n') : '- (아직 선택 전)'
+    ];
+    if (!opts.noGoals){
+      lines.push(
+        '',
+        '■ 나의 목표',
+        goalDesc('1년 목표(현금·비상금)', 'inG1Text', 'inG1'),
+        goalDesc('3년 목표(보증금 등 자산)', 'inG3Text', 'inG3'),
+        goalDesc('10년 목표(순자산)', 'inG10Text', 'inG10'),
+        '- 현재 가장 큰 고민: ' + (worry || '(아직 입력 전)')
+      );
+    }
+    if (!opts.noRequest){
+      lines.push(
+        '',
+        '[요청]',
+        'AI 자산컨설턴트 프로젝트 지침대로 [표 1개 + 핵심 요약 7줄 이내 + 지금 당장 할 행동 1개]로 답해줘.'
+      );
+    }
+    return lines.join('\n').replace(/\n{3,}/g, '\n\n');
+  }
+
+  function buildPlanPrompt(m, rules){
+    var base = buildProfile(m, rules, { noGoals: true, noRequest: true });
+    var worry = $('inWorry').value.trim();
+    return [
+      '[내 프로필 + 1·3·10년 자산플랜 리포트 요청]',
+      '',
+      base,
+      '',
+      '■ 나의 1·3·10년 목표',
+      goalDesc('1년 목표(현금·비상금)', 'inG1Text', 'inG1'),
+      goalDesc('3년 목표(보증금 등 자산)', 'inG3Text', 'inG3'),
+      goalDesc('10년 목표(순자산)', 'inG10Text', 'inG10'),
+      '- 현재 가장 큰 고민: ' + (worry || '(아직 입력 전)'),
+      '',
+      '[요청]',
+      '위 내 자산·소득 프로필과 AI 자산컨설턴트 프로젝트 지침을 기준으로, 아래 4개 섹션의 "1·3·10년 자산플랜 리포트" 형식으로만 작성해줘.',
+      '1. 한눈에 보는 현재 진단 (표: 현재 순자산 / 월 실수령 / 월 지출 / 월 저축여력 / 저축률)',
+      '2. 1년 · 3년 · 10년 자산플랜 로드맵 (표: 기간 / 목표 / 예상 필요액 / 월 저축 필요액 / 수익률 0% 기준 가능 여부 / 핵심 계좌·전략 · 계산식 1줄씩)',
+      '3. 월급날 자동이체 배분표 (표: 통장·계좌 / 월 금액 / 비중 / 이유 1줄)',
+      '4. 이번 주 바로 실행할 액션 TOP 3 (체크리스트 3줄)',
+      '- 목표에 "금액 미정"이 있으면 내 소득·지출에 맞는 현실적인 목표 금액을 먼저 제안해줘.',
+      '- 부족하거나 빠듯하면 기간 연장안과 우선순위 조정안 2개를 짧게 덧붙여줘.',
+      '- 금지: 뻔한 응원·교과서식 원론·특정 금융사/종목 추천'
+    ].join('\n');
+  }
+
+  function buildAdvPrompts(m, rules){
+    var ruleText = rules.length ? rules.join(' / ') : '(아직 정한 원칙 없음)';
+    return [
+      '내 AI 자산컨설턴트야. 내 이번 달 숫자는 월 실수령 ' + fmtMan(m.inc) + ', 고정비 ' + fmtMan(m.fix) + ', 변동비 ' + fmtMan(m.vari) + ', 어디에 썼는지 모르는 돈 ' + fmtMan(m.leak) + '이야(쓰고 남는 돈 ' + fmtMan(m.cap) + ').\n1) 내 소비 중 새기 쉬운 곳 TOP 3를 짚어줘.\n2) 어디에 썼는지 모르는 돈을 줄이기 위한 1주일 기록 방법을 3줄로 알려줘.\n3) 생활을 너무 조이지 않으면서 월 5만 원 더 남기는 현실적인 행동 1가지만 제안해줘.',
+      '내 AI 자산컨설턴트야. 지금 쓰고 남는 돈은 ' + fmtMan(m.cap) + ', 비상금 부족분은 ' + fmtMan(m.emGap) + ', 부채는 ' + fmtMan(m.debt) + ' (평균 연 금리 ' + m.debtRate + '%)야. ISA·연금저축·IRP 중 무엇부터 채우는 게 좋을지 표로 비교해줘. 세액공제·납입한도는 "공식자료 확인 필요"라고 표시하고, 이번 달에 넣을 1순위 1가지만 알려줘.',
+      '내 AI 자산컨설턴트야. 내 비상금 목표는 생활비 기준 ' + m.emMonths + '개월치 ' + fmtMan(m.emTarget) + '이고, 지금 비상금으로 쓸 수 있는 돈은 ' + fmtMan(m.liquid) + ' (부족분 ' + fmtMan(m.emGap) + ')이야.\n1) 이 목표가 내 생활비에 맞는지 점검해줘.\n2) 부족분을 채우는 데 몇 개월 걸리는지 수익률 0% 기준으로 계산해줘.\n3) 비상금 통장 관리 방법을 3줄로 알려줘.',
+      '내 AI 자산컨설턴트야. 내 현재 총자산은 ' + fmtMan(m.totalAssets) + ', 순자산은 ' + fmtMan(m.netWorth) + ', 월 쓰고 남는 돈은 ' + fmtMan(m.cap) + '이야. 1년 뒤·3년 뒤 전세 보증금 마련이나 주택 매수 자금 계획을 세운다면 수익률 0% 기준으로 얼마나 모이는지 표로 보여줘. 무리한 조건이면 기간 연장안과 목표 조정안 2개를 비교해줘.',
+      '내 AI 자산컨설턴트야. 연봉협상이나 보너스·성과급이 들어올 때 내 머니룰(' + ruleText + ')에 맞게 어떻게 배분하면 좋을지 알려줘. 비상금·단기 목표·노후 계좌로 나눌 비율을 표로 제안하고, 세금은 "공식자료 확인 필요"라고 표시해줘.',
+      '내 AI 자산컨설턴트야. 내 1년 목표(현금·비상금)는 ' + goalShort('inG1Text', 'inG1') + '이야. 지금 쓰고 남는 돈 ' + fmtMan(m.cap) + '으로 수익률 0% 기준 몇 개월이 걸리는지 계산해줘. 목표가 빠듯하면 목표 금액을 줄이는 안과 기간을 늘리는 안을 표로 비교하고, 이번 주에 할 행동 1개를 알려줘.'
+    ];
+  }
+
+  function paydayNumText(id){
+    var raw = $(id).value.trim();
+    if (!raw) return '(아직 입력 전)';
+    var v = Number(raw);
+    if (isNaN(v)) return '(아직 입력 전)';
+    return fmtMan(Math.max(0, v));
+  }
+
+  function buildPaydayPrompt(){
+    var issue = $('mIssue').value.trim();
+    return [
+      '[월급날 업데이트 요청]',
+      '내 AI 자산컨설턴트야, 이번 달 월급날 점검이야.',
+      '',
+      '■ 이번 달 숫자',
+      '- 이번 달 실수령액: ' + paydayNumText('mIncome'),
+      '- 이번 달 총지출: ' + paydayNumText('mSpend'),
+      '- 이번 달 총자산: ' + paydayNumText('mAssets'),
+      '- 달라진 이슈/목표: ' + (issue || '(아직 입력 전)'),
+      '',
+      '[요청]',
+      '1) 프로젝트에 저장된 지난달 기준과 비교해서 [지난달 → 이번 달 → 변화] 표 1개로 보여줘.',
+      '2) 이번 달 저축률과 쓰고 남는 돈(저축여력)을 계산해줘. (수익률 0% 원금 기준)',
+      '3) 내 머니룰과 부채·비상금 상황에 비춰 이번 달 주의할 점 1가지를 알려줘.',
+      '4) 다음 달 월급날에 바로 할 행동 1개를 추천해줘.',
+      '5) 답변은 핵심 7줄 이내로 짧게 쓰고, 마지막 줄에 [변경이력] 한 줄을 꼭 남겨줘.'
+    ].join('\n');
+  }
+
+  function renderStep3(m){
+    var rules = getSelectedRules();
+    $('planRequestBox').textContent = buildPlanPrompt(m, rules);
+  }
+
+  function renderStep4(m){
+    var rules = getSelectedRules();
+    var adv = buildAdvPrompts(m, rules);
+    $('advPromptBox').textContent = adv[selectedAdv] || adv[0];
+  }
+
+  function renderStep5(){
+    $('paydayPromptBox').textContent = buildPaydayPrompt();
+    $('quarterPromptBox').textContent = QUARTER_PROMPT;
+    $('yearPromptBox').textContent = YEAR_PROMPT;
   }
 
   function renderAll(){
     var m = calcModel();
-    var neg = m.inc - m.spend;
-    $('s1Stats').innerHTML =
-      '<div class="stat"><div class="sl">월 총 지출</div><div class="sv">'+fmtMan(m.spend)+'</div></div>'+
-      '<div class="stat"><div class="sl">저축여력</div><div class="sv" style="color:'+(neg>=0?'var(--ok)':'var(--warn)')+'">'+(neg>=0?'+':'')+fmtMan(neg)+'</div></div>'+
-      '<div class="stat"><div class="sl">현재 저축률</div><div class="sv">'+m.rate+'%</div></div>'+
-      '<div class="stat"><div class="sl">누수 비중</div><div class="sv" style="color:var(--accent-ink)">'+(m.inc>0?Math.round(m.leak/m.inc*100):0)+'%</div></div>';
-
-    var base = Math.max(1, m.inc, m.spend);
-    $('s1Bar').innerHTML =
-      '<span style="width:'+Math.round(m.fix/base*100)+'%;background:#475569"></span>'+
-      '<span style="width:'+Math.round(m.vari/base*100)+'%;background:#D6453A"></span>'+
-      '<span style="width:'+Math.round(m.leak/base*100)+'%;background:#FFD21F"></span>'+
-      '<span style="width:'+Math.round(m.cap/base*100)+'%;background:#0E8A5F"></span>';
-
-    var leakPrompt =
-      '나는 사회초년생이야. 월 실수령 '+m.inc+'만 원 중 고정비 '+m.fix+'만 원, 변동비 '+m.vari+'만 원, 어디 썼는지 모르는 돈이 '+m.leak+'만 원이야.\n'+
-      '1) 현재 저축률 '+m.rate+'%가 어떤 수준인지 2줄로 평가해줘.\n'+
-      '2) 변동비·누수에서 줄이기 쉬운 TOP 3와 주간 체크법을 5줄 이내로 알려줘.\n'+
-      '3) 내 생활을 너무 조이지 않고 월 10만 원 더 남기는 현실적인 행동 1가지만 제안해줘.';
-
-    // Debt alert
-    var dAlert = $('debtAlertBox');
-    if (m.highDebt){
-      dAlert.classList.remove('hide');
-      dAlert.innerHTML = '<b>고금리 부채 주의 (연 '+m.debtRate+'%)</b> · 투자 수익은 확정되지 않지만, 이자 '+m.debtRate+'%는 확정 비용이에요. 비상금 최소 확보 후 <b>선상환 우선 배분</b>으로 자동 조정했어요.';
-    } else dAlert.classList.add('hide');
-
-    $('s2CapBadge').textContent = '저축여력 '+fmtMan(m.cap)+' 기준';
-    var allocHtml =
-      '<div class="alloc-row"><div><div class="at">① 생활비 통장</div><div class="ad">고정비 '+m.fix+' + 변동비 '+m.vari+' + 누수 '+m.leak+'</div></div><div class="av">'+fmtMan(m.spend)+'</div></div>'+
-      '<div class="alloc-row"><div><div class="at">② 비상금 통장 (목표 '+fmtMan(m.emTarget)+')</div><div class="ad">'+(m.emGap>0?'부족분 '+fmtMan(m.emGap)+' 우선 적립':'목표 달성! 추가 적립 생략 가능')+'</div></div><div class="av" style="color:var(--ok)">'+fmtMan(m.emAmt)+'</div></div>';
-    if (m.debtExtra > 0){
-      allocHtml += '<div class="alloc-row"><div><div class="at">★ 고금리 부채 추가상환 (연 '+m.debtRate+'%)</div><div class="ad">확정 이자 절감 우선 (대출 '+fmtMan(m.debt)+')</div></div><div class="av" style="color:var(--bad)">'+fmtMan(m.debtExtra)+'</div></div>';
-    }
-    allocHtml +=
-      '<div class="alloc-row"><div><div class="at">③ 단기 목표 통장 (1~3년)</div><div class="ad">예적금 중심 · ISA 예시 '+fmtMan(m.isaAmt)+'</div></div><div class="av" style="color:var(--blue)">'+fmtMan(m.shortAmt)+'</div></div>'+
-      '<div class="alloc-row"><div><div class="at">④ 장기·노후 통장 (10년+)</div><div class="ad">'+(m.longAmt===0?'비상금 완료 전 투자 보류 규칙 적용 중':'연금저축 예시 '+fmtMan(m.pensionAmt)+' · IRP 예시 '+fmtMan(m.irpAmt))+'</div></div><div class="av">'+fmtMan(m.longAmt)+'</div></div>';
-    $('allocList').innerHTML = allocHtml;
-
-    $('sysPromptBox').textContent = SYS_PROMPT;
-    $('projSysPromptBox').textContent = PROJ_SYS_PROMPT;
-
-    var rules = getSelectedRules();
-    var profileLines = [
-      '[AI MONEY PROFILE]',
-      '',
-      '■ 기본정보 (10만 원 단위 반올림 · 익명)',
-      '- 연차/상황: 사회초년생 신입사원',
-      '- 월 평균 실수령 소득: '+m.inc+'만 원',
-      '',
-      '■ 월 현금흐름',
-      '- 월 고정비: '+m.fix+'만 원 / 변동비: '+m.vari+'만 원 / 미파악 누수: '+m.leak+'만 원',
-      '- 저축여력: '+m.cap+'만 원 (현재 저축률 '+m.rate+'%)',
-      '',
-      '■ 통장쪼개기 · 절세계좌 월 배분 (안)',
-      '- 생활비: '+m.spend+'만 / 비상금: '+m.emAmt+'만 (목표 '+m.emMonths+'개월치 '+m.emTarget+'만)',
-      (m.debtExtra>0 ? '- 고금리 부채 선상환: '+m.debtExtra+'만\n' : '') +
-      '- 단기(1~3년): '+m.shortAmt+'만 (ISA 예시 '+m.isaAmt+'만)',
-      '- 장기(10년+): '+m.longAmt+'만 (연금저축 예시 '+m.pensionAmt+'만 · IRP 예시 '+m.irpAmt+'만)',
-      '',
-      '■ 현재 자산 · 부채',
-      '- 보유 현금·예적금: '+m.cash+'만 원',
-      '- 부채: '+m.debt+'만 원 (평균 연 금리 '+m.debtRate+'%)',
-      '- 순자산(자산 - 부채): '+(m.cash - m.debt)+'만 원',
-      '',
-      '■ 나의 MONEY RULE',
-      rules.length ? rules.map(function(r){ return '- '+r; }).join('\n') : '- (미선택)',
-      '',
-      '■ 나의 누적 목표',
-      '- 1년 뒤(현금): '+m.g1+'만 원',
-      '- 3년 뒤(자산): '+m.g3+'만 원',
-      '- 10년 뒤(순자산): '+m.g10+'만 원',
-      '- 현재 가장 큰 고민: '+($('inWorry').value.trim() || '저축과 부채 상환 우선순위'),
-      '',
-      '[요청]',
-      '규칙대로 [표 1개 + 7줄 이내 요약 + 지금 당장 할 행동 1개]로 답해줘.',
-      '부족한 정보가 있으면 추측하지 말고 최대 3개까지만 먼저 질문해줘.'
-    ];
-    var profileText = profileLines.join('\n').replace(/\n{3,}/g,'\n\n');
-    $('profilePromptBox').textContent = profileText;
-
-    $('turn2PromptBox').textContent =
-      '질문해준 내용 답변할게!\n'+
-      '1) 부채 금리·만기: 연 '+m.debtRate+'% / (남은 만기 예: 5년)\n'+
-      '2) 큰 지출 예정(1~2년): (예: 전세보증금 / 없음)\n'+
-      '3) 자동이체 가능일: 매월 월급날 다음 날\n\n'+
-      '이 조건 반영해서 앞의 1·3·10년 표에서 달라진 숫자만 고치고, 내가 이번 주에 실행할 1가지만 다시 정리해줘.';
-
-    // STEP 4: TRUE CUMULATIVE PATH VERIFIER (fixes independent-goal bug!)
-    var netNow = m.cash - m.debt;
-    var seg1Gap = Math.max(0, m.g1 - m.cash);
-    var seg1Need = seg1Gap / 12;
-    var afterY1Asset = Math.max(m.cash, m.g1);
-    var seg2Gap = Math.max(0, m.g3 - afterY1Asset);
-    var seg2Need = seg2Gap / 24; // remaining 2 years (year 1 -> year 3)
-    var afterY3Net = Math.max(afterY1Asset, m.g3) - m.debt; // conservative: debt unchanged unless paid down
-    var seg3Gap = Math.max(0, m.g10 - afterY3Net);
-    var seg3Need = seg3Gap / 84; // remaining 7 years (year 3 -> year 10)
-
-    $('verifyTableWrap').innerHTML =
-      '<table><thead><tr><th>누적 구간</th><th class="num">구간 추가 목표</th><th class="num">기간</th><th class="num">월 필요(0%)</th><th>판정</th></tr></thead><tbody>'+
-      '<tr><td>0 → 1년 (현금)</td><td class="num">+'+fmtMan(seg1Gap)+'</td><td class="num">12개월</td><td class="num"><b>'+seg1Need.toFixed(1)+'만</b></td><td>'+(m.cap>=seg1Need?'✅ 가능':'⚠️ 조정')+'</td></tr>'+
-      '<tr><td>1 → 3년 (자산)</td><td class="num">+'+fmtMan(seg2Gap)+'</td><td class="num">24개월</td><td class="num"><b>'+seg2Need.toFixed(1)+'만</b></td><td>'+(m.cap>=seg2Need?'✅ 가능':'⚠️ 조정')+'</td></tr>'+
-      '<tr><td>3 → 10년 (순자산*)</td><td class="num">+'+fmtMan(seg3Gap)+'</td><td class="num">84개월</td><td class="num"><b>'+seg3Need.toFixed(1)+'만</b></td><td>'+(m.cap>=seg3Need?'✅ 가능':'⚠️ 조정')+'</td></tr>'+
-      '</tbody></table>';
-
-    var worstNeed = Math.max(seg1Need, seg2Need, seg3Need);
-    $('verifyMsg').innerHTML = '<b>누적 경로 검증</b> (*3→10년은 부채 '+fmtMan(m.debt)+' 상환분까지 반영한 보수적 기준)<br>' +
-      (m.cap >= worstNeed
-        ? '현재 월 저축여력(<b>'+fmtMan(m.cap)+'</b>)으로 세 구간 모두 수익률 0% 기준 연결 달성 가능해요!'
-        : '가장 빡빡한 구간에 월 <b>'+worstNeed.toFixed(1)+'만 원</b>이 필요한데 현재 여력은 <b>'+fmtMan(m.cap)+'</b>이에요. 아래 <b>[조정안 2개]</b> 프롬프트로 기간·목표를 다듬어 보세요.');
-
-    $('advPromptBox').textContent = selectedAdv === 5 ? leakPrompt : ADV_PROMPTS[selectedAdv];
-
-    // STEP 5: Project guides & monthly diff template
-    $('platGuide').innerHTML = PLAT_GUIDES[selectedPlat].map(function(it){
-      return '<div class="sg-item"><b>'+it.n+'.</b>'+it.t+'</div>';
-    }).join('');
-
-    var todayStr = new Date().toISOString().slice(0,10);
-    $('projFileBox').textContent = profileText.split('[요청]')[0].trim() + '\n\n' +
-      '■ 변경 이력 (Changelog)\n'+
-      '- '+todayStr+': 최초 기준선 저장 (저축여력 '+m.cap+'만 / 저축률 '+m.rate+'% / 부채금리 '+m.debtRate+'%)';
-
-    $('monthlyCheckBox').textContent =
-      '[월간 업데이트 · 달라진 숫자만]\n'+
-      '- 월 평균 실수령: (변화 없으면 유지 / 현재 '+m.inc+'만)\n'+
-      '- 고정비: (현재 '+m.fix+'만)\n'+
-      '- 변동비: (현재 '+m.vari+'만)\n'+
-      '- 미파악 누수: (현재 '+m.leak+'만)\n'+
-      '- 이번 달 특이사항: (예: 경조사 20만 / 성과급 50만)\n\n'+
-      '기존 기준선과 비교해 [이전 → 이번 달 → 변화폭] 표로 보여주고, 다음 달 행동 1가지만 제안해줘.';
+    renderStep1(m);
+    renderStep2(m);
+    renderStep3(m);
+    renderStep4(m);
+    renderStep5(m);
   }
 
   function goStep(idx){
     if (idx > unlocked) return;
     currentStep = idx;
-    for (var i=0; i<5; i++){
-      $('step'+i).classList.toggle('hide', i !== idx);
-      var pill = $('nav'+i);
+    for (var i = 0; i < 5; i++){
+      $('step' + i).classList.toggle('hide', i !== idx);
+      var pill = $('nav' + i);
       pill.disabled = i > unlocked;
       pill.classList.toggle('active', i === idx);
       pill.classList.toggle('done', i < unlocked && i !== idx);
     }
-    $('pbarFill').style.width = ((idx+1)*20) + '%';
+    $('pbarFill').style.width = ((idx + 1) * 20) + '%';
     renderAll();
-    window.scrollTo({ top:0, behavior:'smooth' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   function unlockNext(fromIdx){
     if (unlocked < fromIdx + 1) unlocked = fromIdx + 1;
@@ -722,60 +990,137 @@ td.num,th.num{text-align:right}
     showToast('STEP ' + (fromIdx + 2) + ' 열렸어요!');
   }
 
-  for (var i=0; i<5; i++){
-    (function(k){ $('nav'+k).addEventListener('click', function(){ goStep(k); }); })(i);
+  /* ---------- events ---------- */
+  for (var i = 0; i < 5; i++){
+    (function(k){
+      $('nav' + k).addEventListener('click', function(){ goStep(k); });
+    })(i);
   }
-  $('trackA').addEventListener('click', function(){ track='A'; $('trackA').classList.add('selected'); $('trackB').classList.remove('selected'); $('trackAPane').classList.remove('hide'); $('trackBPane').classList.add('hide'); });
-  $('trackB').addEventListener('click', function(){ track='B'; $('trackB').classList.add('selected'); $('trackA').classList.remove('selected'); $('trackBPane').classList.remove('hide'); $('trackAPane').classList.add('hide'); });
 
-  $('btnLoadSample1').addEventListener('click', function(){
-    $('inIncome').value=250; $('inFixed').value=80; $('inVar').value=95; $('inLeak').value=25;
-    $('inCash').value=300; $('inDebt').value=600; $('inDebtRate').value=1.7;
-    $('inG1').value=500; $('inG3').value=2000; $('inG10').value=10000;
-    renderAll(); showToast("샘플 '신입 다람' 숫자를 불러왔어요");
+  $('trackA').addEventListener('click', function(){
+    track = 'A';
+    $('trackA').classList.add('selected');
+    $('trackB').classList.remove('selected');
+    $('trackAPane').classList.remove('hide');
+    $('trackBPane').classList.add('hide');
+  });
+  $('trackB').addEventListener('click', function(){
+    track = 'B';
+    $('trackB').classList.add('selected');
+    $('trackA').classList.remove('selected');
+    $('trackBPane').classList.remove('hide');
+    $('trackAPane').classList.add('hide');
   });
 
-  ['inIncome','inFixed','inVar','inLeak','inCash','inDebt','inDebtRate','inEmMonths','inStyle','inCustomRule','inG1','inG3','inG10','inWorry'].forEach(function(id){
+  $('btnSample').addEventListener('click', function(){
+    $('inInc').value = 290;
+    var fixSample = { fxRent:55, fxUtil:10, fxTel:6, fxIns:8, fxSub:3, fxTrans:8, fxOther:5 };
+    var varSample = { vrFood:35, vrCafe:18, vrShop:15, vrFun:12, vrGift:5, vrCare:5, vrOther:5 };
+    Object.keys(fixSample).forEach(function(id){ $(id).value = fixSample[id]; });
+    Object.keys(varSample).forEach(function(id){ $(id).value = varSample[id]; });
+    $('inLeak').value = 15;
+    $('aCash').value = 300;
+    $('aEmergency').value = 400;
+    $('aDeposit').value = 500;
+    $('aStock').value = 200;
+    $('aBond').value = 0;
+    $('aPension').value = 100;
+    $('aHousing').value = 200;
+    $('inDebt').value = '';
+    $('inDebtRate').value = '';
+    setDebtMode(false);
+    $('inG1Text').value = '유럽여행 + 비상금 모으기';
+    $('inG1').value = 500;
+    $('inG3Text').value = '전세 보증금 마련';
+    $('inG3').value = 2000;
+    $('inG10Text').value = '순자산 1억 만들기';
+    $('inG10').value = 10000;
+    $('inWorry').value = '월급날마다 카드값으로 다 빠져나가 저축을 못 하고 있어요';
+    renderAll();
+    showToast("샘플 '신입 다람' 숫자를 채웠어요");
+  });
+
+  function setDebtMode(yes){
+    hasDebt = !!yes;
+    $('debtNo').classList.toggle('selected', !hasDebt);
+    $('debtYes').classList.toggle('selected', hasDebt);
+    $('debtFields').classList.toggle('hide', !hasDebt);
+    renderAll();
+  }
+  $('debtNo').addEventListener('click', function(){ setDebtMode(false); });
+  $('debtYes').addEventListener('click', function(){ setDebtMode(true); });
+
+  $('ruleChips').addEventListener('click', function(e){
+    var target = e.target;
+    var xBtn = target && target.closest ? target.closest('.chip-x') : null;
+    if (xBtn){
+      var idx = Number(xBtn.getAttribute('data-idx'));
+      if (!isNaN(idx) && idx >= 0 && idx < customRules.length){
+        customRules.splice(idx, 1);
+        renderCustomChips();
+        renderAll();
+        showToast('원칙을 지웠어요');
+      }
+      return;
+    }
+    var chip = target && target.closest ? target.closest('.chip[data-rule]') : null;
+    if (chip){
+      chip.classList.toggle('active');
+      renderAll();
+    }
+  });
+  $('btnAddRule').addEventListener('click', addCustomRule);
+  $('inCustomRule').addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){
+      e.preventDefault();
+      addCustomRule();
+    }
+  });
+
+  var step1BindIds = ['inInc','inLeak'].concat(
+    FIX_ITEMS.map(function(it){ return it.id; }),
+    VAR_ITEMS.map(function(it){ return it.id; })
+  );
+  step1BindIds.concat(['aCash','aEmergency','aDeposit','aStock','aBond','aPension','aHousing','inDebt','inDebtRate','inG1Text','inG1','inG3Text','inG3','inG10Text','inG10','inWorry','mIncome','mSpend','mAssets','mIssue']).forEach(function(id){
     $(id).addEventListener('input', renderAll);
     $(id).addEventListener('change', renderAll);
   });
-  document.querySelectorAll('#ruleChips .chip').forEach(function(ch){
-    ch.addEventListener('click', function(){ ch.classList.toggle('active'); renderAll(); });
-  });
-  document.querySelectorAll('#advChips .chip').forEach(function(ch){
+
+  Array.prototype.forEach.call(document.querySelectorAll('#advChips .chip'), function(ch){
     ch.addEventListener('click', function(){
-      selectedAdv = Number(ch.dataset.adv);
-      document.querySelectorAll('#advChips .chip').forEach(function(c){ c.classList.toggle('active', c===ch); });
+      selectedAdv = Number(ch.getAttribute('data-adv'));
+      Array.prototype.forEach.call(document.querySelectorAll('#advChips .chip'), function(c){
+        c.classList.toggle('active', c === ch);
+      });
       renderAll();
     });
   });
-  document.querySelectorAll('#platChips .chip').forEach(function(ch){
-    ch.addEventListener('click', function(){
-      selectedPlat = ch.dataset.plat;
-      document.querySelectorAll('#platChips .chip').forEach(function(c){ c.classList.toggle('active', c===ch); });
-      renderAll();
-    });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function(btn){
+    btn.addEventListener('click', function(){ copyFrom(btn.getAttribute('data-copy')); });
   });
-  document.querySelectorAll('[data-copy]').forEach(function(btn){ btn.addEventListener('click', function(){ copyFrom(btn.dataset.copy); }); });
+
+  $('btnLoadCurrentMonth').addEventListener('click', function(){
+    var m = calcModel();
+    $('mIncome').value = m.inc ? m.inc : '';
+    $('mSpend').value = m.spend ? m.spend : '';
+    $('mAssets').value = m.totalAssets ? m.totalAssets : '';
+    renderAll();
+    showToast('STEP 1·2에 적은 숫자를 가져왔어요');
+  });
+
+  $('btnStartStep1').addEventListener('click', function(){
+    var target = $('step1Card');
+    if (target && target.scrollIntoView){ target.scrollIntoView({ behavior:'smooth', block:'start' }); }
+  });
 
   $('doneStep0').addEventListener('click', function(){ unlockNext(0); });
   $('doneStep1').addEventListener('click', function(){ unlockNext(1); });
   $('doneStep2').addEventListener('click', function(){ unlockNext(2); });
   $('doneStep3').addEventListener('click', function(){ unlockNext(3); });
 
-  $('btnCopySummary').addEventListener('click', function(){
-    var m = calcModel();
-    var txt = '[직장인 재테크 첫걸음 실습 요약]\n'+
-      '- 월 실수령 '+m.inc+'만 / 지출 '+m.spend+'만 / 저축여력 '+m.cap+'만 ('+m.rate+'%)\n'+
-      '- 부채 '+m.debt+'만 (연 '+m.debtRate+'%)\n'+
-      '- 배분: 생활비 '+m.spend+' / 비상금 '+m.emAmt+(m.debtExtra>0?' / 고금리부채 '+m.debtExtra:'')+' / 단기 '+m.shortAmt+' / 장기 '+m.longAmt+' (만 원)\n'+
-      '- 누적 목표(1/3/10년): '+m.g1+' / '+m.g3+' / '+m.g10+'만 원\n'+
-      '- 나의 원칙: '+getSelectedRules().join(', ');
-    if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(txt).then(function(){ showToast('실습 요약본을 복사했어요!'); }, function(){ fallbackCopy(txt); });
-    } else fallbackCopy(txt);
-  });
-
+  $('guidePromptBox').textContent = PROJECT_GUIDE;
+  $('capturePromptBox').textContent = CAPTURE_PROMPT;
+  renderCustomChips();
   renderAll();
 })();
 </script>
