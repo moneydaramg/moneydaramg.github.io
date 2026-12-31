@@ -44,7 +44,7 @@ function applyDealToCalc(rate, kind){
   "operatingSystem": "Web",
   "inLanguage": "ko-KR",
   "isAccessibleForFree": true,
-  "dateModified": "2026-12-31",
+  "dateModified": "2027-01-01",
   "description": "선납이연 계산기로 선납이연 1 6 5·6-1-5·1-11·6-6 방식의 세후 이자를 비교하고, 새마을금고·신협 특판 적금 목록, 신협 세금우대 1.4%·5.9%·9.5% 세율, 예금담보대출 이자와 지점 안전 신호등까지 한 화면에서 확인하는 예적금 도구입니다.",
   "featureList": [
     "선납이연 1 6 5·6-1-5·1-11·6-6 방식별 세후 이자 비교",
@@ -1653,6 +1653,51 @@ function applyDealToCalc(rate, kind){
 
   const DEFAULT_SPECIAL_RATES = [
     {
+      id: "yeongnam-dentist-cu-261231",
+      name: "영남치과기공사신협 정기예탁금",
+      branch: "영남치과기공사신협 (부산 연제)",
+      type: "예금",
+      rate: "연 4.46%",
+      term: "12개월",
+      monthsList: [12],
+      channel: "비대면 (스마트폰)",
+      limit: "한도 소진 시 종료",
+      condition: "12/31 전체·신협 12개월 1위 신규(기본 4.00%) · 2026.06 공시 4등급 주의(순자본 -0.87%·총자본 -0.92%·연체율 8.59%·순고정이하 1.35%)",
+      grade: "4등급 위험",
+      gradeLevel: "danger",
+      status: "open"
+    },
+    {
+      id: "seocheon-nh-13m-261231",
+      name: "서천농협 정기예탁금 특판",
+      branch: "서천농협 (충남 서천)",
+      type: "예금",
+      rate: "연 4.35%",
+      term: "13개월",
+      monthsList: [13],
+      channel: "비대면 / 방문 (NH콕뱅크·영업점)",
+      limit: "~2027/01/30 (D-29 · 한도 소진 시 종료)",
+      condition: "12/31 농협 특판 1위 신규(13개월 4.35%) · 2024년말 공시 1등급(순자본 8.07%·순고정이하 0.64%·연체율 0.42%, 클린뱅크 인증)",
+      grade: "1등급",
+      gradeLevel: "safe",
+      status: "open"
+    },
+    {
+      id: "gwangtan-nh-13m-261231",
+      name: "광탄농협 정기예탁금 특판",
+      branch: "광탄농협 (경기 파주)",
+      type: "예금",
+      rate: "연 4.23%",
+      term: "13개월",
+      monthsList: [13],
+      channel: "비대면 / 방문 (NH콕뱅크·영업점)",
+      limit: "~2027/01/31 (D-30 · 한도 소진 시 종료)",
+      condition: "12/31 농협 특판 2위 신규(13개월 4.23%) · 2025.06 공시 2등급(순자본 9.21%·순고정이하 6.37%·유동성 115.08%)",
+      grade: "2등급",
+      gradeLevel: "safe",
+      status: "open"
+    },
+    {
       id: "geumchon-nh-4m-261230",
       name: "금촌농협 정기예탁금 특판",
       branch: "금촌농협 (경기 파주)",
@@ -1661,11 +1706,11 @@ function applyDealToCalc(rate, kind){
       term: "4개월",
       monthsList: [4],
       channel: "비대면 / 방문 (NH콕뱅크·영업점)",
-      limit: "~2026/12/31 (D-DAY 오늘 마감 · 한도 소진 시 종료)",
-      condition: "12/30 농협 특판 1위 신규(4개월 4.50% 재오픈) · 2025년말 공시 1등급(순자본 8.12%·유동성 100.27%)",
+      limit: "한도 소진·목록 제외 (12/31 확인)",
+      condition: "12/31 특판 종료(NH콕뱅크 TOP5 목록 제외 확인) · 4개월 4.50% 마감 · 2025년말 공시 1등급(순자본 8.12%)",
       grade: "1등급",
       gradeLevel: "safe",
-      status: "open"
+      status: "closed"
     },
     {
       id: "namgwangju-nh-12m-261230",
@@ -1676,11 +1721,11 @@ function applyDealToCalc(rate, kind){
       term: "12개월",
       monthsList: [12],
       channel: "비대면 / 방문 (NH콕뱅크·영업점)",
-      limit: "~2026/12/31 (D-DAY 오늘 마감 · 한도 소진 시 종료)",
-      condition: "12/30 농협 특판 2위 신규(창구도 4.48%) · 2025년 공시 2등급(자본 921억·2026.06 순익 31.2억)",
+      limit: "한도 소진·목록 제외 (12/31 확인)",
+      condition: "12/31 특판 종료(NH콕뱅크 TOP5 목록 제외 확인) · 12개월 4.50% 마감 · 2025년 공시 2등급(자본 921억)",
       grade: "2등급",
       gradeLevel: "safe",
-      status: "open"
+      status: "closed"
     },
     {
       id: "bukyung-nh-14m-261230",
@@ -1691,11 +1736,11 @@ function applyDealToCalc(rate, kind){
       term: "14개월",
       monthsList: [14],
       channel: "비대면 (NH콕뱅크·인터넷뱅킹)",
-      limit: "~2027/01/29 (D-29 · 한도 소진 시 종료)",
-      condition: "12/30 농협 특판 3위 신규(앱 우대 0.50%p 포함·창구 3.90%) · 2025.06 공시 2등급(순자본 11.20%·자본 2,212억 경남 1위)",
+      limit: "한도 소진·목록 제외 (12/31 09시 확인)",
+      condition: "12/31 09시 NH콕뱅크 TOP5 목록 제외 확인 · 14개월 4.40% 마감(가입 전 앱 확인) · 2025.06 공시 2등급(순자본 11.20%)",
       grade: "2등급",
       gradeLevel: "safe",
-      status: "open"
+      status: "closed"
     },
     {
       id: "gujwa-nh-16m-2612",
@@ -1722,7 +1767,7 @@ function applyDealToCalc(rate, kind){
       monthsList: [12],
       channel: "비대면 (스마트폰)",
       limit: "한도 소진 시 종료",
-      condition: "12/30 신협 12개월 3위(전일 4.42%→4.32%, 기본 4.00%+우대 0.32%p) · 2026.06 공시 3등급 주의(순자본 2.41%·연체율 5.26%·순고정이하 3.03%)",
+      condition: "12/31 신협 TOP5 목록 제외 확인(직전 4.32%, 기본 4.00%+우대 0.32%p) · 2026.06 공시 3등급 주의(순자본 2.41%·연체율 5.26%)",
       grade: "3등급 주의",
       gradeLevel: "warn",
       status: "open"
@@ -1781,7 +1826,7 @@ function applyDealToCalc(rate, kind){
       term: "16~18개월",
       monthsList: [16, 17, 18],
       channel: "비대면 / 방문 (NH콕뱅크·영업점 확인)",
-      limit: "~2027/01/27 (D-27 · 한도 소진 시 종료)",
+      limit: "~2027/01/27 (D-26 · 한도 소진 시 종료)",
       condition: "12/28 농협 특판 공시 신규 확인 · 16~18개월 연 4.40% · 최신 개별 등급 공시 확인",
       grade: "공시 확인",
       gradeLevel: "neutral",
@@ -1991,7 +2036,7 @@ function applyDealToCalc(rate, kind){
       term: "9개월",
       monthsList: [9],
       channel: "비대면 / 방문 (NH콕뱅크·영업점 확인)",
-      limit: "~2027/01/13 (D-13 · 한도 소진 시 종료)",
+      limit: "~2027/01/13 (D-12 · 한도 소진 시 종료)",
       condition: "12/23 농협 특판 TOP5(9개월 확정) · 2025.06 공시 2등급(순자본 8.58%·유동성 122.34%·순고정이하 6.01%)",
       grade: "2등급",
       gradeLevel: "safe",
@@ -2111,11 +2156,11 @@ function applyDealToCalc(rate, kind){
       term: "9~10개월",
       monthsList: [9, 10],
       channel: "비대면 / 방문 (NH콕뱅크·인터넷·영업점)",
-      limit: "100만 원 이상 (D-DAY 오늘 마감 · 한도 소진 시 종료)",
-      condition: "12/21 신규 · 기본 2.883%+특판 1.517%p+비대면 0.10%p(창구 4.40%) · 2024년말 수신 9,136억 · 경영등급 공시 확인",
+      limit: "12/31 판매 마감 (종료)",
+      condition: "12/31 판매기간 종료 마감 · 9~10개월 4.50% (창구 4.40%) · 경영등급 공시 확인",
       grade: "공시 확인",
       gradeLevel: "neutral",
-      status: "open"
+      status: "closed"
     },
     {
       id: "yulmyeon-nh-2612",
@@ -2202,7 +2247,7 @@ function applyDealToCalc(rate, kind){
       monthsList: [12],
       channel: "비대면 (신협ON뱅크)",
       limit: "한도 소진 시 종료",
-      condition: "12/30 경제나침반 기준 신협 12개월 1위 복귀(기본 3.70%) · 2026.06 공시 3등급 주의(순자본 1.90%·연체율 9.78%)",
+      condition: "12/31 경제나침반 기준 신협 12개월 2위(기본 3.70%) · 2026.06 공시 3등급 주의(순자본 1.90%·연체율 9.78%)",
       grade: "3등급 주의",
       gradeLevel: "warn",
       status: "open"
@@ -2426,11 +2471,11 @@ function applyDealToCalc(rate, kind){
       term: "12개월",
       monthsList: [12],
       channel: "비대면 (NH콕뱅크)",
-      limit: "월 30~50만 원 · 총 10억/100좌",
-      condition: "가입대상 제한 없음 · 한도 소진 시 조기 마감 (~12/31)",
+      limit: "12/31 판매 마감 (종료)",
+      condition: "12/31 판매기간 종료 마감 · 월 30~50만 원 · 총 10억/100좌",
       grade: "1등급",
       gradeLevel: "safe",
-      status: "open"
+      status: "closed"
     },
     {
       id: "samcheonpo-sh-2612",
@@ -2516,11 +2561,11 @@ function applyDealToCalc(rate, kind){
       term: "9개월 (12개월 4.0%)",
       monthsList: [9],
       channel: "비대면 (광주와뱅크)",
-      limit: "5,000억 한도 (~12/31)",
-      condition: "12개월보다 9개월 금리가 더 높은 단기 역전 특판",
+      limit: "12/31 판매 마감 (종료)",
+      condition: "12/31 판매기간 종료 마감 · 12개월보다 9개월 금리가 높던 단기 역전 특판",
       grade: "1금융권",
       gradeLevel: "safe",
-      status: "open"
+      status: "closed"
     },
     {
       id: "woori-vip-6m-2612",
@@ -2628,7 +2673,7 @@ function applyDealToCalc(rate, kind){
   }
 
   function renderSpecialRates() {
-    const updatedAt = localStorage.getItem("special_updated_at") || "2026-12-31 00:05 KST";
+    const updatedAt = localStorage.getItem("special_updated_at") || "2027-01-01 00:09 KST";
     document.getElementById("specialUpdatedBadge").textContent = updatedAt;
 
     let list = DEFAULT_SPECIAL_RATES;
