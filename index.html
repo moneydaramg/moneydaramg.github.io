@@ -728,6 +728,7 @@
         <div class="hero-cta" style="margin-top:22px">
           <a class="btn btn-y" href="http://pf.kakao.com/_cHnDX" target="_blank" rel="noopener">교육 문의하기 <span class="arr">→</span></a>
           <a class="btn btn-o" href="https://moneydaramg.github.io/moneyballground-program-guide.pdf" target="_blank" rel="noopener">프로그램 안내서 PDF</a>
+          <a class="btn btn-o" href="https://booking.kakao.com/detail/ticket/963156" target="_blank" rel="noopener">기업·기관 강의 사전 문의 예약</a>
         </div>
       </div>
       <div class="contact-card">
@@ -797,16 +798,10 @@
     </a>
     <p class="dash-note reveal" style="margin-top:16px">🤝 최근 브랜드 협업 — <b>스위치원</b> 브랜드 쇼츠 2편 <a href="https://www.youtube.com/shorts/Z1tCBqbvn7Y" target="_blank" rel="noopener" style="border:none;font-weight:800">금투자편</a> · <a href="https://www.youtube.com/shorts/ERlCmep86Rs" target="_blank" rel="noopener" style="border:none;font-weight:800">환테크편</a> (2026.12)</p>
     <div class="class-grid">
-      <article class="class-card live tilt reveal" id="classFree">
-        <span class="badge"> 개인 클래스 &amp; 펀딩</span>
-        <h3>12/29(화) 20:00 무료 라이브<br>내 연봉으로 가능한 내집마련 · 피터팬클래스에서 신청</h3>
-        <p>무료 특강은 피터팬클래스에서 신청을 받습니다. 유료 클래스나 새 펀딩은 채널과 리틀리에서 먼저 알립니다.</p>
-        <a class="btn btn-w" href="https://peterpanclass.com/free/?idx=44" target="_blank" rel="noopener">피터팬클래스에서 신청 <span class="arr">→</span></a>
-      </article>
-      <article class="class-card live tilt reveal" id="classPaid" hidden>
+      <article class="class-card live tilt reveal" id="classPaid">
         <span class="badge"> 피터팬클래스 1기 정규반</span>
         <h3>피터팬클래스 1기 정규반<br>4주 라이브 · 매주 30분 라이브 머니클리닉</h3>
-        <p>무료 라이브에서 이어지는 4주 정규반입니다. 프리미엄 1:1 맞춤형 머니코칭은 선착순 20명 한정으로 운영합니다. 자세한 일정과 신청 안내는 리틀리에서 확인하세요.</p>
+        <p>12/29 무료 라이브 특강에 이어 1월에 개강하는 4주 정규반입니다. 프리미엄 1:1 맞춤형 머니코칭은 선착순 20명 한정으로 운영합니다. 자세한 일정과 신청 안내는 리틀리에서 확인하세요.</p>
         <a class="btn btn-w" href="https://litt.ly/money_daramg" target="_blank" rel="noopener">피터팬클래스 1기 일정·신청 안내 <span class="arr">→</span></a>
       </article>
       <article class="class-card wadiz tilt reveal">
@@ -851,6 +846,7 @@
 <footer class="site-foot"><div class="wrap"><div class="foot">
       <nav class="foot-links" aria-label="바로 가기">
         <a class="foot-kakao" href="http://pf.kakao.com/_cHnDX" target="_blank" rel="noopener">교육 문의</a>
+        <a href="https://booking.kakao.com/detail/ticket/963156" target="_blank" rel="noopener">강의 사전 문의 예약</a>
         <a href="https://moneydaramg.github.io/onboarding/">신입사원 교육</a>
         <a href="https://moneydaramg.github.io/moneyballground-program-guide.pdf" target="_blank" rel="noopener">안내서 PDF</a>
         <a href="https://moneydaramg.github.io/hub/" target="_blank" rel="noopener">개인용 무료 툴·자료실 — 머다 허브</a>
@@ -888,19 +884,6 @@
   <a href="http://pf.kakao.com/_cHnDX" target="_blank" rel="noopener" aria-label="카카오톡으로 교육 문의"><img src="logo.png" alt="">교육 문의하기 <span aria-hidden="true">→</span></a>
 </div>
 
-<script>
-/* #personal 피터팬클래스 카드 자동 전환 — 2026-12-31 00:00 KST부터 무료 라이브(12/29) 카드 → 피터팬클래스 1기 정규반 카드 */
-(function(){
-  var cut = new Date('2026-12-31T00:00:00+09:00').getTime();
-  if (Date.now() < cut) return;
-  var free = document.getElementById('classFree');
-  var paid = document.getElementById('classPaid');
-  if (!free || !paid) return;
-  free.hidden = true;
-  paid.hidden = false;
-  paid.classList.add('in');
-})();
-</script>
 <script src="assets/js/main.js" defer></script>
 </body>
 </html>
