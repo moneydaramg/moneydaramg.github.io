@@ -44,7 +44,7 @@ function applyDealToCalc(rate, kind){
   "operatingSystem": "Web",
   "inLanguage": "ko-KR",
   "isAccessibleForFree": true,
-  "dateModified": "2027-01-02",
+  "dateModified": "2027-01-03",
   "description": "선납이연 계산기로 선납이연 1 6 5·6-1-5·1-11·6-6 방식의 세후 이자를 비교하고, 새마을금고·신협 특판 적금 목록, 신협 세금우대 1.4%·5.9%·9.5% 세율, 예금담보대출 이자와 지점 안전 신호등까지 한 화면에서 확인하는 예적금 도구입니다.",
   "featureList": [
     "선납이연 1 6 5·6-1-5·1-11·6-6 방식별 세후 이자 비교",
@@ -1661,7 +1661,7 @@ function applyDealToCalc(rate, kind){
       term: "18~23개월",
       monthsList: [18, 19, 20, 21, 22, 23],
       channel: "비대면 / 방문 (NH콕뱅크·영업점)",
-      limit: "~2027/01/03 (D-1 · 한도 소진 시 종료)",
+      limit: "~2027/01/03 (오늘 마감 D-Day · 한도 소진 시 종료)",
       condition: "1/1 농협 특판·전체 1위 신규(앱 우대 없이 4.40%) · 2025년말 공시 2등급(순자본 8.89%·BIS 15.26%·유동성 108.40%·연체율 5.23%)",
       grade: "2등급",
       gradeLevel: "safe",
@@ -1691,7 +1691,7 @@ function applyDealToCalc(rate, kind){
       term: "12개월",
       monthsList: [12],
       channel: "비대면 / 방문 (NH콕뱅크·영업점)",
-      limit: "~2027/01/31 (D-29 · 한도 소진 시 종료)",
+      limit: "~2027/01/31 (D-28 · 한도 소진 시 종료)",
       condition: "1/1 농협 특판 2위 신규(앱 우대 0.1%p 포함, 창구 4.20%) · 최신 개별 등급 공시 확인",
       grade: "공시 확인",
       gradeLevel: "neutral",
@@ -1736,7 +1736,7 @@ function applyDealToCalc(rate, kind){
       term: "13개월",
       monthsList: [13],
       channel: "비대면 / 방문 (NH콕뱅크·영업점)",
-      limit: "~2027/01/31 (D-29 · 한도 소진 시 종료)",
+      limit: "~2027/01/31 (D-28 · 한도 소진 시 종료)",
       condition: "12/31 농협 특판 2위 신규(13개월 4.23%) · 2025.06 공시 2등급(순자본 9.21%·순고정이하 6.37%·유동성 115.08%)",
       grade: "2등급",
       gradeLevel: "safe",
@@ -1871,7 +1871,7 @@ function applyDealToCalc(rate, kind){
       term: "16~18개월",
       monthsList: [16, 17, 18],
       channel: "비대면 / 방문 (NH콕뱅크·영업점 확인)",
-      limit: "~2027/01/27 (D-25 · 한도 소진 시 종료)",
+      limit: "~2027/01/27 (D-24 · 한도 소진 시 종료)",
       condition: "12/28 농협 특판 공시 신규 확인 · 16~18개월 연 4.40% · 최신 개별 등급 공시 확인",
       grade: "공시 확인",
       gradeLevel: "neutral",
@@ -2081,7 +2081,7 @@ function applyDealToCalc(rate, kind){
       term: "9개월",
       monthsList: [9],
       channel: "비대면 / 방문 (NH콕뱅크·영업점 확인)",
-      limit: "~2027/01/13 (D-11 · 한도 소진 시 종료)",
+      limit: "~2027/01/13 (D-10 · 한도 소진 시 종료)",
       condition: "12/23 농협 특판 TOP5(9개월 확정) · 2025.06 공시 2등급(순자본 8.58%·유동성 122.34%·순고정이하 6.01%)",
       grade: "2등급",
       gradeLevel: "safe",
@@ -2718,7 +2718,7 @@ function applyDealToCalc(rate, kind){
   }
 
   function renderSpecialRates() {
-    const updatedAt = localStorage.getItem("special_updated_at") || "2027-01-02 00:07 KST";
+    const updatedAt = localStorage.getItem("special_updated_at") || "2027-01-03 00:09 KST";
     document.getElementById("specialUpdatedBadge").textContent = updatedAt;
 
     let list = DEFAULT_SPECIAL_RATES;
